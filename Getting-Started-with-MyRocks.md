@@ -1,6 +1,5 @@
-### Download Facebook MySQL 5.6
-
-### Build from source
+### Download Facebook MySQL 5.6, then build from source
+See [[Build Steps | Build-Steps]]
 
 ### Set up my.cnf
 To enable RocksDB storage engine, you need to set at least the following parameters in my.cnf.
