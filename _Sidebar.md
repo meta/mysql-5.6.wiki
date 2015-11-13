@@ -7,3 +7,4 @@ Installation
 * [[Build Steps | Build-Steps]]
 
 Internals  
+* [[MyRocks data dictionary format| MyRocks-data-dictionary-format]]
