@@ -1,8 +1,9 @@
-'''Contents'''
-* [[Getting-Started-with-MyRocks | Getting Started]]
-* '''Overview''' 
+Overview
+* [[Getting-Started-with-MyRocks | Getting Started with MyRocks]]
 * [[MyRocks-advantages-over-InnoDB | MyRocks Advantages over InnoDB]]
 * [[MyRocks-limitations | MyRocks Limitations]]
-* '''Installation'''
+
+Installation
 * [[Build-Steps | Build Steps]]
-* '''Internals'''  
+
+Internals  
