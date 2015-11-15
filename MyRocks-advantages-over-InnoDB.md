@@ -16,7 +16,9 @@ On the other hand, RocksDB is LSM database, and is very well designed for reduci
 
  RocksDB compresses by page, which is same as InnoDB, but after compressed page is not aligned to OS sector. If the page could be compressed to 30%, it exactly uses 30% space, not aligned to 50%.
 
- RocksDB stores data into "SST" (Sorted String Table) files. SST files are compressed and it’s aligned to OS page size. But original SST file size is much larger than page size (2MB by default), so alignment overhead is negligible.
+ RocksDB stores data into "SST" (Sorted String Table) files. RocksDB has block (can be configured by rocksdb_block_size, 4KB by default), but block is not aligned to OS sector. SST file is aligned to OS sector size, but SST size is much larger than page size (2MB by default), so alignment overhead is negligible.
+
+ As a side effect, single block read I/O request may end up reading two consecutive blocks. If you carefully look at iostat r/s and rMB/s, you'll notice I/O unit size is slightly bigger than block size. Hopefully this won't cause performance problem on both HDD and Flash.
 
 ![Compression in MyRocks](https://drive.google.com/uc?id=0B1lu97m8-haWdmM0WkFYRlZPZ0E)
 Fig 2: Compression in MyRocks
