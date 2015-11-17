@@ -12,3 +12,4 @@ Backup
 
 Internals  
 * [[MyRocks data dictionary format| MyRocks-data-dictionary-format]]
+* [[MyRocks record format | MyRocks-record-format]]
