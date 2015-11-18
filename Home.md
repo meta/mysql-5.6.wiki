@@ -8,3 +8,8 @@ Our repository is based on [WebscaleSQL's 5.6](https://github.com/webscalesql/we
 ## DocStore
 DocStore is a JSON-styled document database built using MySQL. At the foundation we are enhancing MySQL to support efficient storage and querying of document data.
 
+## Additional Statistics
+New performance data and statistics information have been added to the InnoDB storage engine. Among them are new new Information Schema tables and additional slow query log data.
+
+## Other Improvements
+Support for features such as defragmentation and compression in InnoDB (some of which are already in WebscaleSQL).
