@@ -6,11 +6,26 @@ MyRocks
     * [[Getting Started with MyRocks | Getting-Started-with-MyRocks]]
     * [[MyRocks Advantages over InnoDB | MyRocks-advantages-over-InnoDB]]
     * [[MyRocks Limitations | MyRocks-limitations]]
+    * [[New server variables supported | New-mysqld-server-variables]]
+* Transaction
+    * [[Row locking | row-locking]]
+    * [[Transaction isolation | transaction-isolation]]
+    * [[Configuring crash safe slave | configuring-crash-safe-slave]]
+    * [[Configuring crash safe master | configuring-crash-safe-master]]
 * Backup
     * [[Logical backup with mysqldump | Logical-backup-with-mysqldump]]
     * [[Physical backup with myrockshotbackup | Physical-backup-with-myrockshotbackup]]
 * Performance Tuning
+    * [[Data loading | data-loading]]
+    * [[Schema design | schema-design]]
     * [[my.cnf settings | my.cnf-tuning]]
+* Monitoring
+    * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
+    * [[New server status returned | New-mysqld-server-status]]
+    * [[Information Schema | New-mysqld-information-schema-tables]]
+* Migration
+    * [[Migrating from InnoDB | migrating-from-innodb]]
+    * [[Replicating from official MySQL 5.6 to Facebook MySQL 5.6 | replicating-from-oracle-5.6]]
 * Internals
     * [[MyRocks data dictionary format| MyRocks-data-dictionary-format]]
     * [[MyRocks record format | MyRocks-record-format]]
