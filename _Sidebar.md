@@ -2,9 +2,10 @@ Installation
 * [[Build Steps | Build-Steps]]
 
 MyRocks
-* [[Getting Started with MyRocks | Getting-Started-with-MyRocks]]
-* [[MyRocks Advantages over InnoDB | MyRocks-advantages-over-InnoDB]]
-* [[MyRocks Limitations | MyRocks-limitations]]
+* Overview
+    * [[Getting Started with MyRocks | Getting-Started-with-MyRocks]]
+    * [[MyRocks Advantages over InnoDB | MyRocks-advantages-over-InnoDB]]
+    * [[MyRocks Limitations | MyRocks-limitations]]
 * Backup
     * [[Logical backup with mysqldump | Logical-backup-with-mysqldump]]
     * [[Physical backup with myrockshotbackup | Physical-backup-with-myrockshotbackup]]
