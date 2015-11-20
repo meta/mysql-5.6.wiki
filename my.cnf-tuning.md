@@ -63,3 +63,9 @@ rocksdb_checksums_pct=5
 * Cache
  * Do not set block_cache at rocksdb_default_cf_options (block_based_table_factory). If you do provide a block cache size on a default column family, the same cache is NOT reused for all such column families.
  * Consider setting shared write buffer size (db_write_buffer_size)
+
+
+
+### Verifying parameters
+To verify if configurations are set correctly, view LOG file and search parameter name. LOG file is located at $datadir/.rocksdb/LOG.
+
