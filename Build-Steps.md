@@ -20,6 +20,12 @@ If you need a debug build, run cmake as follows.
 cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=1
 ```
 
+# Running mtr tests
+```
+cd mysql-test
+./mysql-test-run.pl --mem --async-client --parallel=16 --fast --max-test-fail=1000 --retry=0 --force --mysqld=--rocksdb --mysqld=--default-storage-engine=rocksdb --mysqld=--skip-innodb --mysqld=--default-tmp-storage-engine=MyISAM --suite=rocksdb
+```
+
 # Installing linkbench
 ```
 sudo apt-get install openjdk-7-jdk maven
