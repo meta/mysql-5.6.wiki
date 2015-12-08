@@ -5,7 +5,6 @@ On a fresh AWS Ubuntu 14.04.2 LTS instance:
 sudo apt-get update
 sudo apt-get install g++ cmake libbz2-dev libaio-dev bison zlib1g-dev libbz2-dev libsnappy-dev 
 sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev libssl-dev liblz4-dev gdb git
-sudo ln -s  /usr/lib/x86_64-linux-gnu/libz.so /usr/lib/libz.so
 ```
 
 ```
@@ -13,10 +12,13 @@ git clone https://github.com/facebook/mysql-5.6.git
 cd mysql-5.6
 git submodule init
 git submodule update
-cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL:STRING=system -DWITH_ZLIB:STRING=system -DMYSQL_MAINTAINER_MODE=1
+cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0
 make -j8
 ```
-If you need a release build, omit the ``-DCMAKE_BUILD_TYPE=Debug`` from the above line.
+If you need a debug build, run cmake as follows.
+```
+cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=1
+```
 
 # Installing linkbench
 ```
