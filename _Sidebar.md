@@ -14,7 +14,7 @@ MyRocks
     * [[Configuring crash safe master | configuring-crash-safe-master]]
 * Backup
     * [[Logical backup with mysqldump | Logical-backup-with-mysqldump]]
-    * [[Physical backup with myrockshotbackup | Physical-backup-with-myrockshotbackup]]
+    * [[Physical backup with myrocks_hotbackup | Physical-backup-with-myrocks_hotbackup]]
 * Performance Tuning
     * [[Data loading | data-loading]]
     * [[Schema design | schema-design]]
