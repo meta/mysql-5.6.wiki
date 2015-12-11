@@ -29,6 +29,7 @@ MyRocks
 * Internals
     * [[MyRocks data dictionary format| MyRocks-data-dictionary-format]]
     * [[MyRocks record format | MyRocks-record-format]]
+    * [[MyRocks optimizer stats | MyRocks-optimizer-stats]]
 
 DocStore
 
