@@ -1,4 +1,4 @@
-Every LSM table (sst file) contains data which might belong to multiple SQL indexes. To compute optimizer stats, we store the following information per index, per sst file:
+Every sst file contains data which belongs to multiple SQL indexes. To compute optimizer stats, we store the following information per index, per sst file:
 - number of rows
 - size of the index on disk (ie compressed)
 - raw data size
@@ -8,6 +8,6 @@ Since SST files are immutable, this data is computed once, stored in a file and 
 
 To approximate a number of records between two keys, MyRocks gets an approximate data size between such two keys. Then, this gets divided by the on-disk data size of the entire table and multiplied by the total number of rows.
 
-Memtable-only indexes.
+For indexes which are located in memtable and haven't been flushed to disk a special logic is implemented. Each record is aproximated at 100 bytes to get a number of rows from the size data occupies in memtable.
 
-Adding stats for the same index from different files is a good approximation, but has some issues.
+Adding stats for the same index from different files is a good approximation, but it has some issues. Multiple sst files might contain different values for the same key. Some of these values might be delete markers (ie tombstones). For instance, after massive deletes an LSM tree might contain both values and tombstones for each key.
