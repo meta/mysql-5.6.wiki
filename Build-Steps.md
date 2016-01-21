@@ -3,10 +3,17 @@
 On a fresh AWS Ubuntu 14.04.2 LTS instance:
 ```
 sudo apt-get update
-sudo apt-get install g++ cmake libbz2-dev libaio-dev bison zlib1g-dev libbz2-dev libsnappy-dev 
+sudo apt-get install g++ cmake libbz2-dev libaio-dev bison zlib1g-dev libsnappy-dev 
 sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev libssl-dev liblz4-dev gdb git
 ```
 
+On Fedora and perhaps Redhat:
+```
+sudo yum install cmake gcc-c++ bzip2-devel libaio-devel bison zlib-devel snappy-devel
+sudo yum install gflags-devel readline-devel ncurses-devel openssl-devel lz4-devel gdb git
+```
+
+Then setup the git repository:
 ```
 git clone https://github.com/facebook/mysql-5.6.git
 cd mysql-5.6
