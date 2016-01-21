@@ -2,7 +2,8 @@ Default MyRocks configurations are optimized for short transactions, and not opt
 
 If there is no other database client accesses to the instance (i.e. initial data loading), the following my.cnf parameters are useful to make data loading faster.
 ```
-rocksdb_bulk_load=1
+rocksdb_skip_unique_check=1
+rocksdb_commit_in_the_middle=1
 rocksdb_write_disable_wal=1
 rocksdb_max_background_flushes=40
 rocksdb_max_background_compactions=40
@@ -14,8 +15,8 @@ These configurations are very optimized for data loading (LOAD DATA or INSERT wi
 
 After loading data, cleanly shutdown the instance and restart mysqld with normal configurations.
 
-With rocksdb_bulk_load enabled, MyRocks inserts rows as follows.
-* Skips unique constraint checking. In other words, you have to make sure by yourself that source data doesn't break unique constraint. If violating unique constraint, older rows are silently overwritten by newer rows with the same key.
-* Implicitly commits every rocksdb_bulk_load_size records (default is 1,000). If your data loading fails in the middle of the statement (LOAD DATA or bulk INSERT), rows are not entirely rolled back, but some of rows are stored in the table. To restart data loading, you'll need to truncate the table and loading data again.
+If rocksdb_skip_unique_check is enabled, MyRocks skips unique constraint checking. In other words, you have to make sure by yourself that source data doesn't break unique constraint. If violating unique constraint, older rows are silently overwritten by newer rows with the same key. REPLACE and INSERT ON DUPLICATE KEY UPDATE statements are not allowed with this option (errors are returned).
 
-If you are loading large data without enabling rocksdb_bulk_load, please make sure transaction size is small enough. All modifications of the ongoing transactions are kept in memory.
+If rocksdb_commit_in_the_middle is enabled, MyRocks implicitly commits every rocksdb_bulk_load_size records (default is 1,000). If your data loading fails in the middle of the statement (LOAD DATA or bulk INSERT), rows are not entirely rolled back, but some of rows are stored in the table. To restart data loading, you'll need to truncate the table and loading data again.
+
+If you are loading large data without enabling rocksdb_skip_unique_check and rocksdb_commit_in_the_middle, please make sure transaction size is small enough. All modifications of the ongoing transactions are kept in memory.
