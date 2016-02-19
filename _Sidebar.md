@@ -4,7 +4,7 @@ Installation
 MyRocks
 * Overview
     * [[Getting Started with MyRocks | Getting-Started-with-MyRocks]]
-    * [[How to report bugs and ask for help? | Report-Bugs-Ask-For-Help]] 
+    * [[How to report bugs and ask for help? | Reporting-bugs-and-asking-for-help]] 
     * [[MyRocks Advantages over InnoDB | MyRocks-advantages-over-InnoDB]]
     * [[MyRocks Limitations | MyRocks-limitations]]
     * [[New server variables supported | New-mysqld-server-variables]]
@@ -38,4 +38,3 @@ MySQL/InnoDB Enhancements
 * [[New server variables supported | New-mysqld-server-variables]]
 * [[New server status returned | New-mysqld-server-status]]
 * [[Information Schema | New-mysqld-information-schema-tables]]
-
