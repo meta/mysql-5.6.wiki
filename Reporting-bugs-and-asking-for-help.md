@@ -17,9 +17,9 @@ Armed with all that information the only left to do is to create a new issue!
 
 ### Asking for help
 
-If you have any questions about the design decisions or you notice something weird with the product or have a proposal for the new API call which will help you then a preferred way for communication is to use the Facebook group associatied with the particular product.
+If you have any questions about the design decisions or you notice something weird with the product or have a proposal for the new API call which will help you then a preferred way for communicating is to use the Facebook group associated with the particular product.
 
 * MySQL: [MySQL on RocksDB (Public)](https://www.facebook.com/groups/mysqlonrocksdb/)
 * RocksDB: [RocksDB Developers Public](https://www.facebook.com/groups/rocksdb.dev/)
 
-Members of our engineering teams are part of the groups relevant to their area of expertise and are more than willing to help you and work through various issues.
+Members of our engineering teams are part of the groups relevant to their area of expertise and are more than willing to help you to debug and work through various issues.
