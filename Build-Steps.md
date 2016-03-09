@@ -27,6 +27,18 @@ If you need a debug build, run cmake as follows.
 cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=1
 ```
 
+# Adding compression libraries
+RocksDB itself supports multiple compression algorithms. By default, MyRocks only links Zlib.
+You can add Snappy, BZip2, LZ4, and ZSTD libraries. You need to set environment variables to support them at compile time.
+```
+# assume libsnappy.a is located at /usr/lib/
+export WITH_SNAPPY=/usr
+cmake ...
+make ...
+```
+You need to set WITH_BZ2, WITH_LZ4, WITH_ZSTD to support BZip2, LZ4, and ZSTD.
+
+
 # Running mtr tests
 ```
 cd mysql-test
