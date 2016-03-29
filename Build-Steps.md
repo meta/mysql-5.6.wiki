@@ -1,3 +1,23 @@
+# Supported platforms
+
+The subset of platforms we officially support is following:
+
+* CentOS 6.x
+
+Compiler toolsets we verify our builds internally is the following:
+
+* gcc 4.8.x
+* gcc 4.9.x
+
+Best effort is made to support the following OS-s:
+
+* Ubuntu 14.04.4 LTS
+* Ubuntu 15.10
+
+We haven't tried building MySQL with Clang.
+
+If you're using any other platform then we would appreciate your help with getting MyRocks compiling and working there!
+
 # Installing on Ubuntu 14.04.2 LTS
 
 On a fresh AWS Ubuntu 14.04.2 LTS instance:
