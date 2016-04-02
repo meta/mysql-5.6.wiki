@@ -23,17 +23,23 @@ If you're using any other platform then we would appreciate your help with getti
 
 # Installing on Ubuntu 14.04.2 LTS
 
+## Setting up prerequisites
+
 On a fresh AWS Ubuntu 14.04.2 LTS instance:
 ```
 sudo apt-get update
-sudo apt-get install g++ cmake libbz2-dev libaio-dev bison zlib1g-dev libsnappy-dev 
-sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev libssl-dev liblz4-dev gdb git
+sudo apt-get install g++ cmake libbz2-dev libaio-dev bison \
+zlib1g-dev libsnappy-dev 
+sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev \
+libssl-dev liblz4-dev gdb git
 ```
 
 On Fedora and perhaps Redhat:
 ```
-sudo yum install cmake gcc-c++ bzip2-devel libaio-devel bison zlib-devel snappy-devel
-sudo yum install gflags-devel readline-devel ncurses-devel openssl-devel lz4-devel gdb git
+sudo yum install cmake gcc-c++ bzip2-devel libaio-devel bison \
+zlib-devel snappy-devel
+sudo yum install gflags-devel readline-devel ncurses-devel \
+openssl-devel lz4-devel gdb git
 ```
 
 Then setup the git repository:
@@ -42,14 +48,23 @@ git clone https://github.com/facebook/mysql-5.6.git
 cd mysql-5.6
 git submodule init
 git submodule update
-cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1
+cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
+-DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1
 make -j8
 ```
-If you need a debug build, run cmake as follows.
-```
-cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=1
-```
 
+## Different build types
+
+* If you need a debug build, run CMake as follows.
+```
+cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system \
+-DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=1
+```
+* If you want to produce a UBSan build then now you can do this by adding the following option to CMake command-line:
+
+```
+-DWITH_UBSAN=1
+```
 # Adding compression libraries
 RocksDB itself supports multiple compression algorithms. By default, MyRocks only links Zlib.
 You can add Snappy, BZip2, LZ4, and ZSTD libraries. You need to set environment variables to support them at compile time.
@@ -65,7 +80,10 @@ You need to set WITH_BZ2, WITH_LZ4, WITH_ZSTD to support BZip2, LZ4, and ZSTD.
 # Running mtr tests
 ```
 cd mysql-test
-./mysql-test-run.pl --mem --async-client --parallel=16 --fast --max-test-fail=1000 --retry=0 --force --mysqld=--rocksdb --mysqld=--default-storage-engine=rocksdb --mysqld=--skip-innodb --mysqld=--default-tmp-storage-engine=MyISAM --suite=rocksdb
+./mysql-test-run.pl --mem --async-client --parallel=16 --fast \
+--max-test-fail=1000 --retry=0 --force --mysqld=--rocksdb \
+--mysqld=--default-storage-engine=rocksdb --mysqld=--skip-innodb \
+--mysqld=--default-tmp-storage-engine=MyISAM --suite=rocksdb
 ```
 
 # Installing linkbench
