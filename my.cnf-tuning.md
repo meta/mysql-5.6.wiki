@@ -1,4 +1,4 @@
-### Full MyRocks configuration example:
+### Full MyRocks configuration example for uses other than linkbench
 ```
 [mysqld]
 rocksdb
@@ -6,18 +6,44 @@ default-storage-engine=rocksdb
 skip-innodb
 default-tmp-storage-engine=MyISAM
 
-log-bin
-binlog-format=ROW
-sync-binlog=0
-
-datadir=/data/mysql/3306
-rocksdb_wal_dir=/txlogs/3306
 rocksdb_max_open_files=-1
 rocksdb_max_background_compactions=16
 rocksdb_max_total_wal_size=4G
 rocksdb_max_background_flushes=4
-rocksdb_block_size=8192
-rocksdb_block_cache_size=12G
+rocksdb_block_size=16384
+rocksdb_block_cache_size=32G
+rocksdb_table_cache_numshardbits=6
+
+# rate limiter
+rocksdb_bytes_per_sync=4194304
+rocksdb_wal_bytes_per_sync=4194304
+rocksdb_rate_limiter_bytes_per_sec=104857600 #100MB/s
+
+# triggering compaction if there are many sequential deletes
+rocksdb_compaction_sequential_deletes=1800
+rocksdb_compaction_sequential_deletes_window=2000
+
+rocksdb_default_cf_options=write_buffer_size=128m;target_file_size_base=32m;max_bytes_for_level_base=512m;
+level0_file_num_compaction_trigger=4;level0_slowdown_writes_trigger=10;level0_stop_writes_trigger=15;max_write_buffer_number=4;
+compression_per_level=kNoCompression:kNoCompression:kNoCompression:kZlibCompression:kZlibCompression:kZlibCompression:kZlibCompression;
+compression_opts=-14:1:0;
+block_based_table_factory={cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=1};level_compaction_dynamic_level_bytes=true;optimize_filters_for_hits=true
+```
+
+### Full MyRocks configuration example for linkbench
+```
+[mysqld]
+rocksdb
+default-storage-engine=rocksdb
+skip-innodb
+default-tmp-storage-engine=MyISAM
+
+rocksdb_max_open_files=-1
+rocksdb_max_background_compactions=16
+rocksdb_max_total_wal_size=4G
+rocksdb_max_background_flushes=4
+rocksdb_block_size=16384
+rocksdb_block_cache_size=32G
 rocksdb_table_cache_numshardbits=6
 
 # rate limiter
@@ -34,12 +60,6 @@ level0_file_num_compaction_trigger=4;level0_slowdown_writes_trigger=10;level0_st
 compression_per_level=kNoCompression:kNoCompression:kNoCompression:kZlibCompression:kZlibCompression:kZlibCompression:kZlibCompression;
 compression_opts=-14:1:0;
 block_based_table_factory={cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=0};level_compaction_dynamic_level_bytes=true;optimize_filters_for_hits=true;memtable_prefix_bloom_bits=41943040;memtable_prefix_bloom_probes=6;prefix_extractor=capped:12
-
-# enabling row checksums for 5% keys/values
-rocksdb_store_checksums=1
-rocksdb_verify_checksums=1
-rocksdb_checksums_pct=5
-
 ```
 
 
@@ -68,4 +88,3 @@ rocksdb_checksums_pct=5
 
 ### Verifying parameters
 To verify if configurations are set correctly, view LOG file and search parameter name. LOG file is located at $datadir/.rocksdb/LOG.
-
