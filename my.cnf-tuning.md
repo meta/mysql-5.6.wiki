@@ -1,4 +1,4 @@
-### Full MyRocks configuration example for uses other than linkbench
+### MyRocks configuration example for uses other than linkbench
 ```
 [mysqld]
 rocksdb
@@ -30,7 +30,7 @@ compression_opts=-14:1:0;
 block_based_table_factory={cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=1};level_compaction_dynamic_level_bytes=true;optimize_filters_for_hits=true
 ```
 
-### Full MyRocks configuration example for linkbench
+### MyRocks configuration example for linkbench
 ```
 [mysqld]
 rocksdb
