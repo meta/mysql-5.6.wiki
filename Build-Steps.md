@@ -60,6 +60,11 @@ make -j8
 cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system \
 -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=1
 ```
+* If you want to produce a TSan build then now you can do this by adding the following option to CMake command-line:
+
+```
+-DWITH_TSAN=1
+```
 * If you want to produce a UBSan build then now you can do this by adding the following option to CMake command-line:
 
 ```
