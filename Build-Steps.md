@@ -13,6 +13,7 @@ Best effort is made to support the following OS-s:
 
 * Ubuntu 14.04.4 LTS
 * Ubuntu 15.10
+* Ubuntu 16.04 LTS
 
 ## Known problems
 
