@@ -9,6 +9,10 @@ Compiler toolsets we verify our builds internally are the following:
 * gcc 4.8.x
 * gcc 4.9.x
 
+Best effort is made to support additional compilers:
+
+* Clang 3.8.0
+
 Best effort is made to support the following OS-s:
 
 * Ubuntu 14.04.4 LTS
@@ -70,6 +74,12 @@ cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system \
 
 ```
 -DWITH_UBSAN=1
+```
+
+* If you want to build with Clang (verified on Ubuntu 16.04 LTS) then you can do this by adding the following switches to the CMake command-line:
+
+```
+-DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 ```
 # Adding compression libraries
 RocksDB itself supports multiple compression algorithms. By default, MyRocks only links Zlib.
