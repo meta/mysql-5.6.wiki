@@ -21,7 +21,7 @@ Best effort is made to support the following OS-s:
 
 ## Known problems
 
-* We haven't tried building MySQL with Clang.
+* We haven't tried building MySQL with Clang internally on CentOS.
 * Compiling with DTrace enabled on Fedora fails (works fine with Ubuntu 15.10 though).
 
 If you're using any other platform then we would appreciate your help with getting MyRocks compiling and working there!
