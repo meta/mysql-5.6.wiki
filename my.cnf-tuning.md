@@ -5,9 +5,12 @@ rocksdb
 default-storage-engine=rocksdb
 skip-innodb
 default-tmp-storage-engine=MyISAM
+binlog_format=ROW
+collation-server=latin1_bin
 
 rocksdb_max_open_files=-1
-rocksdb_max_background_compactions=16
+rocksdb_base_background_compactions=1
+rocksdb_max_background_compactions=8
 rocksdb_max_total_wal_size=4G
 rocksdb_max_background_flushes=4
 rocksdb_block_size=16384
@@ -20,10 +23,19 @@ rocksdb_wal_bytes_per_sync=4194304
 rocksdb_rate_limiter_bytes_per_sec=104857600 #100MB/s
 
 # triggering compaction if there are many sequential deletes
-rocksdb_compaction_sequential_deletes=1800
-rocksdb_compaction_sequential_deletes_window=2000
+rocksdb_compaction_sequential_deletes_count_sd=1
+rocksdb_compaction_sequential_deletes=199999
+rocksdb_compaction_sequential_deletes_window=200000
 
-rocksdb_default_cf_options=write_buffer_size=128m;target_file_size_base=32m;max_bytes_for_level_base=512m;level0_file_num_compaction_trigger=4;level0_slowdown_writes_trigger=10;level0_stop_writes_trigger=15;max_write_buffer_number=4;compression_per_level=kNoCompression:kNoCompression:kNoCompression:kZlibCompression:kZlibCompression:kZlibCompression:kZlibCompression;compression_opts=-14:1:0;block_based_table_factory{cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=1};level_compaction_dynamic_level_bytes=true;optimize_filters_for_hits=true
+# row checksums
+rocksdb_store_checksums=1
+rocksdb_verify_checksums=1
+rocksdb_checksums_pct=5
+
+# read free replication
+rocksdb_rpl_lookup_rows=0
+
+rocksdb_default_cf_options=write_buffer_size=128m;target_file_size_base=32m;max_bytes_for_level_base=512m;level0_file_num_compaction_trigger=4;level0_slowdown_writes_trigger=10;level0_stop_writes_trigger=15;max_write_buffer_number=4;compression_per_level=kNoCompression:kNoCompression:kNoCompression:kZlibCompression:kZlibCompression:kZlibCompression:kZlibCompression;compression_opts=-14:6:0;block_based_table_factory{cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=1};level_compaction_dynamic_level_bytes=true;optimize_filters_for_hits=true
 ```
 
 ### MyRocks configuration example for linkbench
@@ -33,9 +45,12 @@ rocksdb
 default-storage-engine=rocksdb
 skip-innodb
 default-tmp-storage-engine=MyISAM
+binlog_format=ROW
+collation-server=latin1_bin
 
 rocksdb_max_open_files=-1
-rocksdb_max_background_compactions=16
+rocksdb_base_background_compactions=1
+rocksdb_max_background_compactions=8
 rocksdb_max_total_wal_size=4G
 rocksdb_max_background_flushes=4
 rocksdb_block_size=16384
@@ -48,10 +63,19 @@ rocksdb_wal_bytes_per_sync=4194304
 rocksdb_rate_limiter_bytes_per_sec=104857600 #100MB/s
 
 # triggering compaction if there are many sequential deletes
-rocksdb_compaction_sequential_deletes=1800
-rocksdb_compaction_sequential_deletes_window=2000
+rocksdb_compaction_sequential_deletes_count_sd=1
+rocksdb_compaction_sequential_deletes=199999
+rocksdb_compaction_sequential_deletes_window=200000
 
-rocksdb_default_cf_options=write_buffer_size=128m;target_file_size_base=32m;max_bytes_for_level_base=512m;level0_file_num_compaction_trigger=4;level0_slowdown_writes_trigger=10;level0_stop_writes_trigger=15;max_write_buffer_number=4;compression_per_level=kNoCompression:kNoCompression:kNoCompression:kZlibCompression:kZlibCompression:kZlibCompression:kZlibCompression;compression_opts=-14:1:0;block_based_table_factory{cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=0};level_compaction_dynamic_level_bytes=true;optimize_filters_for_hits=true;memtable_prefix_bloom_bits=41943040;memtable_prefix_bloom_probes=6;prefix_extractor=capped:12
+# row checksums
+rocksdb_store_checksums=1
+rocksdb_verify_checksums=1
+rocksdb_checksums_pct=5
+
+# read free replication
+rocksdb_rpl_lookup_rows=0
+
+rocksdb_default_cf_options=write_buffer_size=128m;target_file_size_base=32m;max_bytes_for_level_base=512m;level0_file_num_compaction_trigger=4;level0_slowdown_writes_trigger=10;level0_stop_writes_trigger=15;max_write_buffer_number=4;compression_per_level=kNoCompression:kNoCompression:kNoCompression:kZlibCompression:kZlibCompression:kZlibCompression:kZlibCompression;compression_opts=-14:6:0;block_based_table_factory{cache_index_and_filter_blocks=1;filter_policy=bloomfilter:10:false;whole_key_filtering=0};level_compaction_dynamic_level_bytes=true;optimize_filters_for_hits=true;memtable_prefix_bloom_bits=41943040;memtable_prefix_bloom_probes=6;prefix_extractor=capped:12
 ```
 
 
@@ -59,7 +83,7 @@ rocksdb_default_cf_options=write_buffer_size=128m;target_file_size_base=32m;max_
 * Compression
  * Set kNoCompression (or kSnappyCompression) on L0-1 or L0-2
  * If using zlib compression, set kZlibCompression on other levels
- * If using zlib compression, set compression level accordingly. The above example (compression_opts=-14:1:0) uses zlib compression level 1.
+ * If using zlib compression, set compression level accordingly. The above example (compression_opts=-14:1:0) uses zlib compression level 6.
 * Data blocks, files and compactions
  * Set level_compaction_dynamic_level_bytes=true
  * Set proper rocksdb_block_size (default 4096). Larger block size will reduce space but increase CPU overhead because MyRocks has to uncompress many more bytes. There is a trade-off between space and CPU usage.
