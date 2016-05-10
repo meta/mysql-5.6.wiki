@@ -8,6 +8,7 @@ MyRocks
     * [[MyRocks Advantages over InnoDB | MyRocks-advantages-over-InnoDB]]
     * [[MyRocks Limitations | MyRocks-limitations]]
     * [[New server variables supported | New-mysqld-server-variables]]
+    * [[MyRocks Coding Conventions | MyRocks-Coding-Conventions]]
 * Transaction
     * [[Row locking | row-locking]]
     * [[Transaction isolation | transaction-isolation]]
