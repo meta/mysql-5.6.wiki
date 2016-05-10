@@ -1,1 +1,1 @@
-MyRocks code follows the baseline [MySQL Coding Conventions](http://dev.mysql.com/doc/internals/en/coding-guidelines.html), with several refinements (see `/storage/rocksdb/README` file for details).
+MyRocks (RocksDB-based storage engine plugin) code follows the baseline [MySQL Coding Conventions](http://dev.mysql.com/doc/internals/en/coding-guidelines.html), with several refinements (see `/storage/rocksdb/README` file for details).
