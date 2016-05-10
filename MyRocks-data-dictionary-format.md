@@ -10,7 +10,7 @@ There are some concepts to help to understand MyRocks data dictionary.
 
 1. Table Name => internal index id mappings
 
-  key: RDBSE_KEYDEF::DDL_ENTRY_INDEX_START_NUMBER(0x1) + dbname.tablename
+  key: Rdb_key_def::DDL_ENTRY_INDEX_START_NUMBER(0x1) + dbname.tablename
 
   value: version + {global_index_id}*n_indexes_of_the_table
 
@@ -20,7 +20,7 @@ There are some concepts to help to understand MyRocks data dictionary.
 
 2. Index information
 
-  key: RDBSE_KEYDEF::INDEX_INFO(0x2) + global_index_id
+  key: Rdb_key_def::INDEX_INFO(0x2) + global_index_id
 
   value: version, index_type, key_value_format_version
 
@@ -30,7 +30,7 @@ There are some concepts to help to understand MyRocks data dictionary.
 
 3. CF id => CF flags
 
-  key: RDBSE_KEYDEF::CF_DEFINITION(0x3) + cf_id
+  key: Rdb_key_def::CF_DEFINITION(0x3) + cf_id
 
   value: version, {is_reverse_cf, is_auto_cf}
 
@@ -38,7 +38,7 @@ There are some concepts to help to understand MyRocks data dictionary.
 
 4. Binlog entry (updated at commit)
 
-  key: RDBSE_KEYDEF::BINLOG_INFO_INDEX_NUMBER (0x4)
+  key: Rdb_key_def::BINLOG_INFO_INDEX_NUMBER (0x4)
 
   value: version, {binlog_name,binlog_pos,binlog_gtid}
 
@@ -48,7 +48,7 @@ There are some concepts to help to understand MyRocks data dictionary.
 
 5. Ongoing drop index entry
 
-  key: RDBSE_KEYDEF::DDL_DROP_INDEX_ONGOING(0x5) + global_index_id
+  key: Rdb_key_def::DDL_DROP_INDEX_ONGOING(0x5) + global_index_id
 
   value: version
 
@@ -56,7 +56,7 @@ There are some concepts to help to understand MyRocks data dictionary.
 
 6. index stats
 
-  key: RDBSE_KEYDEF::INDEX_STATISTICS(0x6) + global_index_id
+  key: Rdb_key_def::INDEX_STATISTICS(0x6) + global_index_id
 
   value: version, {materialized PropertiesCollector::IndexStats}
 
@@ -64,7 +64,7 @@ There are some concepts to help to understand MyRocks data dictionary.
 
 7. Current maximum index id
 
-  key: RDBSE_KEYDEF::CURRENT_MAX_INDEX_ID(0x7)
+  key: Rdb_key_def::CURRENT_MAX_INDEX_ID(0x7)
 
   value: version, current max index id
 
