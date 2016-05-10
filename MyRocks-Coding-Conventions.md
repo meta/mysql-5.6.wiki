@@ -1,0 +1,1 @@
+MyRocks code follows the baseline [http://dev.mysql.com/doc/internals/en/coding-guidelines.html](MySQL Coding Conventions), with several refinements (see `/storage/rocksdb/README` file for details).
