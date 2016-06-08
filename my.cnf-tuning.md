@@ -83,7 +83,7 @@ rocksdb_default_cf_options=write_buffer_size=128m;target_file_size_base=32m;max_
 * Compression
  * Set kNoCompression (or kSnappyCompression) on L0-1 or L0-2
  * If using zlib compression, set kZlibCompression on other levels
- * If using zlib compression, set compression level accordingly. The above example (compression_opts=-14:1:0) uses zlib compression level 6.
+ * If using zlib compression, set compression level accordingly. The above example (compression_opts=-14:1:0) uses zlib compression level 1.
 * Data blocks, files and compactions
  * Set level_compaction_dynamic_level_bytes=true
  * Set proper rocksdb_block_size (default 4096). Larger block size will reduce space but increase CPU overhead because MyRocks has to uncompress many more bytes. There is a trade-off between space and CPU usage.
