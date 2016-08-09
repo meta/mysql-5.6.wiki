@@ -7,6 +7,7 @@ skip-innodb
 default-tmp-storage-engine=MyISAM
 binlog_format=ROW
 collation-server=latin1_bin
+transaction-isolation=READ-COMMITTED
 
 rocksdb_max_open_files=-1
 rocksdb_base_background_compactions=1
@@ -42,6 +43,7 @@ skip-innodb
 default-tmp-storage-engine=MyISAM
 binlog_format=ROW
 collation-server=latin1_bin
+transaction-isolation=READ-COMMITTED
 
 rocksdb_max_open_files=-1
 rocksdb_base_background_compactions=1
@@ -72,6 +74,10 @@ rocksdb_override_cf_options=cf_link_pk={prefix_extractor=capped:20};rev:cf_link_
 
 
 ### Tuning Tips
+* Character Sets
+ * MyRocks gives better performance with case sensitive collations (latin1_bin, utf8_bin, binary).
+* Transaction
+ * Read Committed isolation level is recommended. MyRocks's transaction isolation implementation is different from InnoDB, but close to PostgreSQL. Default tx isolation in PostgreSQL is Read Committed.
 * Compression
  * Set kNoCompression (or kSnappyCompression) on L0-1 or L0-2
  * If using zlib compression, set kZlibCompression at the bottommost level (bottommost_compression).
