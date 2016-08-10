@@ -1,9 +1,9 @@
-# Server Variables
+# MyRocks Server Variables
 A large number of the parameters which can be used to tune RocksDB have been exported out as server variables through the MyRocks storage engine. In addition, some parameters can be enabled to help speed up loading and creating new MyRocks tables for testing.
 
 The following is a list of parameters which MyRocks currently supports.
 
-**rocksdb** : Enables or disables the MyRocks plugin.
+* **rocksdb** : Enables or disables the MyRocks plugin.
 * **rocksdb-WAL-size-limit-MB** : Sets the limit on the total size of the archived write ahead log (WAL) files.
 * **rocksdb-WAL-ttl-seconds** : Sets a limit on the max time an archived WAL file is retained.
 * **rocksdb-advise-random-on-open** : Sets a hint of random access to the filesystem when a data file is opened.
@@ -87,3 +87,55 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-write-disable-wal** : Disables logging data to the WAL files. Useful for bulk loading.
 * **rocksdb-write-ignore-missing-column-families** : If true, then writes to column families that do not exist is ignored by RocksDB.
 * **rocksdb-write-sync** : Enables RocksDB to issue sync requests when flushing data out.
+
+# SQL Server Variables
+### <a name="protocolmode"></a>--protocol-mode=value
+ 		 
+The current server protocol mode, which can be set dynamically.
+
+<table><tbody>
+<tr>
+<th> Command-Line Format </th>
+<td> --protocol-mode=name </td>
+</tr>
+<tr>
+<th> Option-File Format </th>
+<td> protocol-mode </td>
+</tr>
+<tr>
+<th> Option Sets Variable </th>
+<td> Yes, protocol_mode </td>
+</tr>
+<tr>
+<th> Variable Name </th>
+<td> protocol_mode </td>
+</tr>
+<tr>
+<th> Variable Scope </th>
+<td> Global, Session </td>
+</tr>
+<tr>
+<th> Dynamic Variable </th>
+<td> Yes </td>
+</tr>
+<tr>
+<th> Type </th>
+<td> Enum </td>
+</tr>
+<tr>
+<th> Default </th>
+<td> "" </td>
+</tr>
+<tr>
+<th> Valid Values </th>
+<td>
+		 
+<ul>
+<li><tt>""</tt>
+<p>Default behaviour.</li>
+<li><tt>"MINIMAL_OBJECT_NAMES_IN_RESULT_SET_METADATA"</tt>
+<p>Minimal metadata includes only the column name in the Result Set Metadata.</li>
+</ul>
+</td>
+</tr>
+</tbody></table>
