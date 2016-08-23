@@ -10,6 +10,7 @@ log-slave-updates
 relay_log_recovery=1
 gtid_mode=ON
 enforce_gtid_consistency=ON
+slave_gtid_mode=[ON | OPTIMIZED]
 ```
 
 When not using GTID
