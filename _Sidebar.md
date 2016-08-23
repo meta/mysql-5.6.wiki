@@ -34,6 +34,10 @@ MyRocks
     * [[MyRocks optimizer stats | MyRocks-optimizer-stats]]
 
 DocStore
+* Overview
+* New Syntax
+* Built-in Functions
+* Secondary Index Support
 
 MySQL/InnoDB Enhancements
 * [[New server variables supported | New-mysqld-server-variables]]
