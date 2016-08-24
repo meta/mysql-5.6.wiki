@@ -9,4 +9,4 @@ New server status codes returned by mysqld in the Facebook branch by the new MyR
 
 New server status codes returned by mysqld in the Facebook branch by the InnoDB storage engine:
 
-*
+* `HA_ERR_FAILED_TO_LOCK_REC_NOWAIT = 193' --> returned when failed to lock a record and didn't wait
