@@ -34,10 +34,13 @@ MyRocks
     * [[MyRocks optimizer stats | MyRocks-optimizer-stats]]
 
 DocStore
-* Overview
-* New Syntax
-* Built-in Functions
-* Secondary Index Support
+* [[Document column type | new-document-column-type]]
+* Document Path: a new way to query JSON
+    * [[Basic Usage | docpath-basic-usage]]
+    * [[Wildcards for Array objects | json-wildcards-for-array]]
+    * [[Partial Update Syntax | partial-update-syntax]]
+    * [[Secondary Index on JSON keys | json-secondary-index]]
+* [[Built-in Functions for JSON documents | json-buildin-func]]
 
 MySQL/InnoDB Enhancements
 * [[New server variables supported | New-mysqld-server-variables]]
