@@ -37,9 +37,10 @@ DocStore
 * [[Document column type | Document-column-type]]
 * Document Path: a new way to query JSON
     * [[Basic Usage | Document-Path-Basic-Usage]]
+    * [[Secondary Index on JSON keys | Secondary-Index-on-JSON keys]]
     * [[Wildcards for JSON Arrays | Wildcards-for-JSON-Arrays]]
     * [[Partial Update Syntax | Partial-Update-Syntax]]
-    * [[Secondary Index on JSON keys | Secondary-Index-on-JSON keys]]
+    * [[Operators for Documents | Operators-for-documents]]
 * [[Built-in Functions for JSON documents | Builtin-Functions-for-JSON-documents]]
 
 MySQL/InnoDB Enhancements
