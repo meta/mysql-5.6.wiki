@@ -7,7 +7,7 @@ New server status codes returned by mysqld in the Facebook branch by the new MyR
 * `HA_ERR_ROCKSDB_TOO_MANY_LOCKS       =  (HA_ERR_LAST+3)` --> returned when the number of locks held reached `@@rocksdb_max_row_locks`
 
 
-New server status codes returned by mysqld in the Facebook branch by the InnoDB storage engine:
+New server status codes returned by mysqld in the Facebook branch by MySQL with InnoDB storage engine:
 
 * `HA_ERR_TMP_TABLE_MAX_FILE_SIZE_EXCEEDED = 192` --> returned when on-disk temp table is too large
 
