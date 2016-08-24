@@ -4,7 +4,7 @@ New server status codes returned by mysqld in the Facebook branch by the new MyR
 
 * `HA_ERR_ROCKSDB_PK_REQUIRED          =  (HA_ERR_LAST+2)` --> returned when the table must have a PRIMARY KEY
 
-* `HA_ERR_ROCKSDB_TOO_MANY_LOCKS       =  (HA_ERR_LAST+3)` --> returned when the number of locks held reached @@rocksdb_max_row_locks
+* `HA_ERR_ROCKSDB_TOO_MANY_LOCKS       =  (HA_ERR_LAST+3)` --> returned when the number of locks held reached `@@rocksdb_max_row_locks`
 
 
 New server status codes returned by mysqld in the Facebook branch by the InnoDB storage engine:
