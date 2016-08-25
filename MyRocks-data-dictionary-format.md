@@ -1,12 +1,11 @@
- MyRocks manages several internal information such as mappings between index id and column family id. MyRocks stores all data dictionary entries in a dedicated RocksDB column family named `__system__`. We call it System Column Family (System CF). System CF is separated from column families used by applications. For debugging purposes, MyRocks provides information_schema tables printing data dictionary entries.
+MyRocks manages a lot of internal information such as mappings between index id and column family id, inside what we call the `data dictionary`. MyRocks stores all data dictionary entries in a dedicated RocksDB column family named `__system__`. We call it the System Column Family (System CF). The System CF is separated from column families used by applications. For debugging purposes, MyRocks provides information_schema tables printing data dictionary entries.
 
-There are some concepts to help to understand MyRocks data dictionary.
-* Column Family ID: This is an ID of the column family in RocksDB. Each MyRocks index belongs to one column family. Multiple indexes can belong to one column family. So there is a 1:N mapping between column family and indexes. Column family name can be specified by setting index COMMENT syntax.
-* Index ID: This is an internal auto-generated id inside MyRocks. New index id is assigned whenever creating a new index. Index id is assigned when creating a new index. Index id is sequentially incremented and never reused across different indexes. This means you can not create more than 2^32 indexes within the same MyRocks instance in total.
-* Global Index ID: Column Family ID + Index ID.
+Here are some concepts to help to understand MyRocks data dictionary.
+* **Column Family ID**: This is an ID of the column family in RocksDB. Each MyRocks index belongs to one column family. Multiple indexes can belong to one column family. So there is a 1:N mapping between column family and indexes. Column family name can be specified by setting index COMMENT syntax.
+* **Index ID**: This is an internal auto-generated id inside MyRocks. A new index id is assigned whenever creating a new index. Index id is assigned when creating a new index. Index id is sequentially incremented and never reused across different indexes. This means you can not create more than 2^32 indexes within the same MyRocks instance in total.
+* **Global Index ID**: Column Family ID + Index ID.
 
-
- Currently MyRocks has the following data dictionary data models.
+ # MyRocks Data Dictionary Models
 
 1. Table Name => internal index id mappings
 
