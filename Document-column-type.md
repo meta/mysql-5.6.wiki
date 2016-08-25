@@ -34,6 +34,6 @@ create table t2 engine=innodb as select * from t1;
 Below is a list of properties and current limitations of document column type.
 
 * JSON inserted into document column are always validated
-* Internally we convert JSON into a binary format. So white spaces in the input JSON will not matter and will be removed in storage. (Also See FBSON design doc.)
+* Internally we convert JSON into a binary format. So white spaces in the input JSON will not matter and will be removed in storage.
 * The max size of a document column is up to 16MB.
 * A document column cannot be part of a primary index.
