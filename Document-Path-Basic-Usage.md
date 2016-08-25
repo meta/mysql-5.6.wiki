@@ -15,7 +15,7 @@ The syntax is as follows:
 In general we can use document paths in a SQL query where a column or an expression can be used. Below are some examples of document path usage in queries.
 
 * Document path in projection list (with alias) and where condition. Note we use backquote for the key that contains a space.
-```
+```sql
 select doc.address.`street name` 
 from t1 where doc.children.2 like "Gary";
 
@@ -24,12 +24,12 @@ from t1 where cast(doc.address.zipcode as unsigned) = 94403;
 ```
 
 * Document path in a function
-```
+```sql
 select id from t1 where substring(test.t1.doc.name, 1, 4) like "Jack";
 ```
 
 * Document path in order-by. By default order-by will treat document path as string values. You can also add **type hints** (int, double, and string) to the order-by list.
-```
+```sql
 select id, doc.address.zipcode
 from t1 order by doc.address.zipcode;
 
@@ -43,7 +43,7 @@ from t1 order by state, zipcode;
 ```
 
 * Document path in aggregate queries
-```
+```sql
 select count(*) as cnt, doc.address.state as state
 from t1 group by state
 having cnt >= 1;
@@ -55,7 +55,7 @@ order by zipcode as int desc;
 ```
 
 * Document path in sub-queries and UNION queries
-```
+```sql
 select count(doc.address.state) from (
   select doc.address
   from t1
@@ -79,7 +79,7 @@ select doc.address.state from (
 ```
 
 * Document path in JOIN queries
-```
+```sql
 select addr.zipcode from (
   select t2.id, t1.doc.address as addr, t1.doc.name as name1, t2.doc.name as name2
   from t1 join t2
@@ -88,7 +88,7 @@ select addr.zipcode from (
 ```
 
 * Document path in a view
-```
+```sql
 create algorithm = merge view v1 as
 select doc.address as addr from t1;
 
@@ -98,9 +98,9 @@ select addr.zipcode from v1;
 
 ## Additional properties of document path 
 
-* Any document key that is not in in [0-9,a-z,A-Z,$_] needs to be in backquotes, e.g. doc.`street name`, just as database identifiers.
+* Any document key that is not in in `[ 0-9,a-z,A-Z,$_ ]` needs to be in backquotes, e.g. <code>doc.\`street name\`</code>, just as database identifiers.
 * A number, e.g. 3, could be either a key name, or an array index, depending on the object pointed to by the document path.
 * We use the following order to disambiguate dot-separated identifiers during parsing:
-    * db_name.table_name.col_name.[document path]
-    * table_name.col_name.[document path]
-    * col_name.[document path]
+    * `db_name.table_name.col_name.[document path]`
+    * `table_name.col_name.[document path]`
+    * `col_name.[document path]`
