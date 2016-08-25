@@ -35,7 +35,7 @@ MyRocks
 
 DocStore
 * [[Document column type | Document-column-type]]
-* Document Path: a new way to query JSON
+* Document Path: a new way to query JSON data
     * [[Basic Usage | Document-Path-Basic-Usage]]
     * [[Secondary Index on JSON keys | Secondary-Index-on-JSON keys]]
     * [[Wildcards for JSON Arrays | Wildcards-for-JSON-Arrays]]
