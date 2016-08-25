@@ -24,7 +24,7 @@ MyRocks
 * Monitoring
     * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
     * [[New server status returned | New-mysqld-server-status]]
-    * [[Information Schema | New-mysqld-information-schema-tables]]
+    * [[Information Schema | Information-schema]]
 * Migration
     * [[Migrating from InnoDB | migrating-from-innodb]]
     * [[Replicating from official MySQL 5.6 to Facebook MySQL 5.6 | replicating-from-oracle-5.6]]
