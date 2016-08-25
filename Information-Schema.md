@@ -27,6 +27,9 @@ SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_GLOBAL_INFO;
 
 
 # rocksdb_ddl
+
+Rocksdb_ddl contains information about the currently existing tables/indexes contained in RocksDB.
+
 ```
 CREATE TABLE t1 (i1 INT, i2 INT, PRIMARY KEY (i1)) ENGINE = ROCKSDB;
 CREATE TABLE t2 (a int, b int, c int, d int, e int,
@@ -56,9 +59,18 @@ mysql> select * from information_schema.rocksdb_ddl;
 +--------------+----------------------+----------------+------------+---------------+--------------+------------+-------------------+-----------+
 ```
 
-# rocksdb_cfstats
+* **TABLE_SCHEMA** - database for index entry
+* **TABLE_NAME** - table for index entry
+* **PARTITION_NAME** - partition name, if any
+* **INDEX_NAME** - index name
+* **COLUMN_FAMILY** - column family the index belongs to
+* **INDEX_NUMBER** - index number
+* **INDEX_TYPE** - primary, secondary, or hidden index (corresponds to 1,2,3)
+* **KV_FORMAT_VERSION** - format version of the key and value
+* **CF** - column family corresponding to index
 
-> See rocksdb.show_engine test case for more usage examples.
+# rocksdb_cfstats
+Contains statistics about currently existing column families.
 
 ```
 CREATE TABLE t1 (i INT, PRIMARY KEY (i) COMMENT 'cf_t1') ENGINE = ROCKSDB;
@@ -98,6 +110,7 @@ mysql> select * from information_schema.rocksdb_cfstats;
 ```
 
 # rocksdb_dbstats
+Provides information about the database such as background errors, number of snapshots currently open, how long the current snapshot has been open, and block cache usage.
 
 ```
 mysql> SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_DBSTATS;
@@ -112,6 +125,7 @@ mysql> SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_DBSTATS;
 ```
 
 # rocksdb_perf_context
+Contains performance statistics for RocksDB.
 > See rocksdb.perf_context test case for more usage examples.
 
 ```
@@ -168,8 +182,6 @@ mysql> SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_PERF_CONTEXT WHERE TABLE_NAME = 
 | test         | t1         | NULL           | IO_RANGE_SYNC_NANOS             |     0 |
 | test         | t1         | NULL           | IO_LOGGER_NANOS                 |     0 |
 +--------------+------------+----------------+---------------------------------+-------+
-43 rows in set (0.00 sec)
-
 
 mysql> SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_PERF_CONTEXT_GLOBAL;
 +---------------------------------+-------+
@@ -219,20 +231,17 @@ mysql> SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_PERF_CONTEXT_GLOBAL;
 | IO_RANGE_SYNC_NANOS             |     0 |
 | IO_LOGGER_NANOS                 |     0 |
 +---------------------------------+-------+
-43 rows in set (0.00 sec)
 ```
 
 
 # rocksdb_cf_options
-> See rocksdb.cf_options test case for more usage examples.
+Information about the options set for each column family.
 
-way too many options to list, see rocksdb cf options for full list.
+> See https://github.com/facebook/rocksdb/blob/master/examples/rocksdb_option_file_example.ini for a full list of available options.
 
 ```
-create table t1 (a int,
-                primary key (a) comment 'cf1') engine=rocksdb;
-create table t2 (a int,
-                primary key (a) comment 'cf2') engine=rocksdb;
+create table t1 (a int, primary key (a) comment 'cf1') engine=rocksdb;
+create table t2 (a int, primary key (a) comment 'cf2') engine=rocksdb;
 
 select cf_name, option_type, value
   from information_schema.rocksdb_cf_options
@@ -271,17 +280,16 @@ SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_INDEX_FILE_MAP
 WHERE INDEX_NUMBER =
     (SELECT INDEX_NUMBER FROM INFORMATION_SCHEMA.ROCKSDB_DDL
      WHERE TABLE_NAME = 't1' AND INDEX_NAME = "PRIMARY");
-
-*************************** 1. row ***************************
-      COLUMN_FAMILY: 0
-       INDEX_NUMBER: 260
-           SST_NAME: 000023.sst
-           NUM_ROWS: 5
-          DATA_SIZE: 65
-      ENTRY_DELETES: 0
-ENTRY_SINGLEDELETES: 0
-       ENTRY_MERGES: 0
-       ENTRY_OTHERS: 0
++---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+
+| COLUMN_FAMILY | INDEX_NUMBER | SST_NAME   | NUM_ROWS | DATA_SIZE | ENTRY_DELETES | ENTRY_SINGLEDELETES | ENTRY_MERGES | ENTRY_OTHERS |
++---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+
+|             0 |          260 | 000023.sst |        5 |        65 |             0 |                   0 |            0 |            0 |
++---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+
 ```
+   *   **COLUMN_FAMILY** => the index's column family contained in the SST file
+   *   **INDEX_NUMBER** => the index id contained in the SST file
+   *   **SST_NAME** => the name of the SST file containing some indexes
+   *   **NUM_ROWS** => the number of entries of this index id in this SST file
+   *   **DATA_SIZE** => the data size stored in this SST file for this index id
 
 
