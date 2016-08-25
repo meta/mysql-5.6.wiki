@@ -1,6 +1,6 @@
 To store JSON documents, we introduce a new column type "document". For example, you can create a table with a document column, just like any other column types.
 
-```
+```sql
 -- the tables below will work for all test cases on this wiki
 create table t1 (
     id int(8),
