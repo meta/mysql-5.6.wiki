@@ -112,24 +112,27 @@ Default Cache Capacity: 0
 There are 4 distinct parts of the RocksDB engine status.
 
 ### DB Stats
-This section provides information on overall statistics of the databases. Most of the fields are self explanatory but are listed here.
+This section provides information on overall statistics of the databases. Most of the fields are self explanatory but are listed here. 
 
 *  Uptime - in seconds, the total time the system has been up.
 *  Interval refers to the length of the last statistics collection period.
-*  Cumulative Writes - Total number of PUTs(writes) into RocksDB engine.
+
+*  Write Status - Total number of write batches, the total number of keys in those batches, the size of the writes and the write throughput are reported.
+*  WAL - On a PUT, the record will also be written to Write Ahead Log. Total number of writes to WAL, the
+throughput and the number of fsync/fdatasync that happened are also reported.
 *  Keys - Total number of keys in the RocksDB engine.
 *  Ingest - Total Data ingested and ingestion rate in MBytes per second.
-*  WAL - Write Ahead Log statistics, e.g. how many writes to the WAL, How many fsync/fdatasync calls made
-to the WAL. 
-* Average number of Writes per sync ( this shows how many writes might be lost on a crash ).
+* Average number of Writes per sync for WAL ( this gives a rough idea of how many writes might be lost on a crash ).
 
 There is information also on stalls encountered in the engine.
+The above statistics are reported on a cumulative and interval basis.
 
 ### Read Latency section
 
 This section lists the latency of reads encountered for the different levels of the LSM in RocksDB
-(Log Structured Merge Tree). When keys are found in higher levels, the P99 latencies go up,
-since more number of SST files will need to be read, and more binary searches need to be done.
+(Log Structured Merge Tree).
+
+Typical latencies can be in the low microseconds, as keys are found in the memtable and block cache, but if there is a cache miss or a key is found in lower levels, the latencies go up. This is because more number of SST files will need to be read, and more binary searches need to be done.
 
 ### Column Family Compaction Statistics section.
 
@@ -142,3 +145,8 @@ The first subsection lists the count and size of the files @ each level for the 
 * Rnp1(GB) - refers to read volume at output level.
 
 Followed the levelized output, is general compaction statistics for that column family.
+
+### Memory statistics section
+
+* MemTable Unflushed - Size of memtable that has not been flushed to SST files.
+* Cache Total - Size of block cache 
