@@ -89,47 +89,448 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-write-sync** : Enables RocksDB to issue sync requests when flushing data out.
 
 # SQL Server Variables
-### <a name="protocolmode"></a>--protocol-mode=value
- 		 
-The current server protocol mode, which can be set dynamically.
 
 <table><tbody>
 <tr>
-<th> Command-Line Format </th>
-<td> --protocol-mode=name </td>
+<th>Variable Name</th>
+<th>Description</th>
+<th>Scope</th>
+<th>Dynamic</th>
+<th>Type</th>
+<th>Default</th>
+<th>Possible values</th>
+</tr>
+
+<tr>
+<td>ADMIN_PORT</td>
+<td>Port number to use for connections from admin.</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
 </tr>
 <tr>
-<th> Option-File Format </th>
-<td> protocol-mode </td>
+<td>ADMISSION_CONTROL_FILTER</td>
+<td>Commands that are skipped in admission control checks. The legal values are: ALTER, BEGIN, COMMIT, CREATE, DELETE, DROP, INSERT, LOAD, SELECT, SET, REPLACE, ROLLBACK, TRUNCATE, UPDATE and empty string</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>SET</td>
+<td>NULL</td>
+<td>NULL</td>
 </tr>
 <tr>
-<th> Option Sets Variable </th>
-<td> Yes, protocol_mode </td>
+<td>ALLOW_DOCUMENT_TYPE</td>
+<td>Allows document type when parsing queries, creating and altering tables.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
 </tr>
 <tr>
-<th> Variable Name </th>
-<td> protocol_mode </td>
+<td>ALLOW_NONCURRENT_DB_RW</td>
+<td>Switch to allow/deny reads and writes to a table not in the current database.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ENUM</td>
+<td>NULL</td>
+<td>NULL</td>
 </tr>
 <tr>
-<th> Variable Scope </th>
-<td> Global, Session </td>
+<td>BINLOG_FILE_BASEDIR</td>
+<td>Path to binlog file base directory.</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
 </tr>
 <tr>
-<th> Dynamic Variable </th>
-<td> Yes </td>
+<td>BINLOG_INDEX_BASEDIR</td>
+<td>Path to binlog index base directory.</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
 </tr>
 <tr>
-<th> Type </th>
-<td> Enum </td>
+<td>BLOCK_CREATE_MEMORY</td>
+<td>Blocks creation of non-temporary Memory tables outside of mysql schema.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
 </tr>
 <tr>
-<th> Default </th>
-<td> "" </td>
+<td>BLOCK_CREATE_MYISAM</td>
+<td>Blocks creation of non-temporary MyISAM tables outside of mysql schema.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
 </tr>
 <tr>
-<th> Valid Values </th>
+<td>BLOCK_CREATE_NO_PRIMARY_KEY</td>
+<td>Block creation of non-temp tables without primary key outside of mysqlschema.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>DISABLE_TRIGGER</td>
+<td>Disable triggers for the session.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>DISABLE_WORKING_SET_SIZE</td>
+<td>Do not maintain working set size if on</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>ENABLE_GTID_MODE_ON_NEW_SLAVE_WITH_OLD_MASTER</td>
+<td>This should be used only for testing purposes. This option allows enabling gtid_mode on new slave replicating from a old master which is not gtid compatible</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>EXPAND_FAST_INDEX_CREATION</td>
+<td>Enable/disable improvements to the InnoDB fast index creation functionality.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>GAP_LOCK_EXCEPTIONS</td>
+<td>List of tables (using regex) that are excluded from gap lock detection.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>GAP_LOCK_LOG_FILE</td>
+<td>Log file path where queries using Gap Lock are written. gap_lock_write_log needs to be turned on to write logs</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>GAP_LOCK_RAISE_ERROR</td>
+<td>Raising an error when executing queries relying on Gap Lock. Default is false.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>GAP_LOCK_WRITE_LOG</td>
+<td>Writing to gap_lock_log_file when executing queries relying on Gap Lock. Default is false.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>GENERAL_QUERY_THROTTLING_LIMIT</td>
+<td>Start throttling queries if running threads high.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>GTID_PRECOMMIT</td>
+<td>If true, all auto generated gtid will be added into gtid_executed set before flushing binlog from cache to file.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HAVE_STATEMENT_TIMEOUT</td>
+<td>have_statement_timeout</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_BINLOG_FSYNC</td>
+<td>Step size of the Histogram which is used to track binlog fsync latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_BINLOG_GROUP_COMMIT</td>
+<td>Step size of the histogram used in tracking number of threads involved in the binlog group commit</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_CONNECTION_CREATE</td>
+<td>Step size of the Histogram which is used to track connection create latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_DDL_COMMAND</td>
+<td>Step size of the Histogram which is used to track DDL command latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_DELETE_COMMAND</td>
+<td>Step size of the Histogram which is used to track delete command latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_HANDLER_COMMAND</td>
+<td>Step size of the Histogram which is used to track handler command latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_INSERT_COMMAND</td>
+<td>Step size of the Histogram which is used to track insert command latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_OTHER_COMMAND</td>
+<td>Step size of the Histogram which is used to track other command latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_SELECT_COMMAND</td>
+<td>Step size of the Histogram which is used to track select command latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_TRANSACTION_COMMAND</td>
+<td>Step size of the Histogram which is used to track transaction command latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HISTOGRAM_STEP_SIZE_UPDATE_COMMAND</td>
+<td>Step size of the Histogram which is used to track update command latencies.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>HLL_DATA_SIZE_LOG2</td>
+<td>This argument is used to generate the hashtable. Increasing the data_size will increase the accuracy while consuming more memory. A value of k will imply a standard error of roughly (104/sqrt(2^k)) percent, and use O(2^k) memory.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>LOG_COLUMN_NAMES</td>
+<td>Writes column name information in table map log events.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>LOG_DATAGRAM</td>
+<td>Enable logging queries to a unix local datagram socket</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>LOG_DATAGRAM_USECS</td>
+<td>Log queries longer than log-datagram-usecs to a unix local datagram socket</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>LOG_GLOBAL_VAR_CHANGES</td>
+<td>All the value changes of global variables will be logged into server log when this is set to TRUE.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>LOG_GTID_UNSAFE_STATEMENTS</td>
+<td>When turned on, logs the gtid unsafe statements in the error log</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>LOG_ONLY_QUERY_COMMENTS</td>
+<td>Writes only the comments part at the beginning of the query in Rows_query_log_events.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>MAX_RUNNING_QUERIES</td>
+<td>The maximum number of running queries allowed for a database. If this value is 0, no such limits are applied.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>MAX_STATEMENT_TIME</td>
+<td>Kill SELECT statement that takes over the specified number of milliseconds</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>MAX_WAITING_QUERIES</td>
+<td>The maximum number of waiting queries allowed for a database.If this value is 0, no such limits are applied.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>NET_COMPRESSION_LEVEL</td>
+<td>Compression level for compressed master/slave protocol (when enabled) and client connections (when requested). 0 is no compression (for testing), 1 is fastest, 9 is slowest, 6 is default.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PART_SCAN_MAX</td>
+<td>The optimizer will scan up to this many partitions for data to estimate rows before resorting to a rough approximation based on the data gathered up to that point.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PEAK_LAG_SAMPLE_RATE</td>
+<td>The rate of sampling replayed events on slave to determine the peak replication lag over some period.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PEAK_LAG_TIME</td>
+<td>The time frame peak lag is measured within, in seconds.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PER_USER_SESSION_VAR_DEFAULT_VAL</td>
+<td>Per user session variable default value</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PROCESS_CAN_DISABLE_BIN_LOG</td>
+<td>Allow PROCESS to disable bin log, not just SUPER</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>PROTOCOL_MODE</td>
+<td>Syntax: protocol-mode=mode. See the manual for the complete list of valid protocol modes</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ENUM</td>
+<td>""</td>
 <td>
-		 
 <ul>
 <li><tt>""</tt>
 <p>Default behaviour.</li>
@@ -138,4 +539,248 @@ The current server protocol mode, which can be set dynamically.
 </ul>
 </td>
 </tr>
+<tr>
+<td>RANGE_OPTIMIZER_MAX_MEM_SIZE</td>
+<td>Maximum amount of memory used by the range optimizer to allocate predicates during range analysis. The larger the number, more memory may be consumed during range analysis. If the value is too low to completed range optimization of a query, index range scan will not be considered for this query. A value of 0 means range optimizer does not have any cap on memory.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>RBR_IDEMPOTENT_TABLES</td>
+<td>slave_exec_mode is set to IDEMPOTENT for these list of tables. The table names are assumed to be separated by commas. Note this will take effect only after restarting slave sql thread.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>READ_ONLY_ERROR_MSG_EXTRA</td>
+<td>Set this variable to print out extra error information, which will be appended to read_only error messages.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>READ_ONLY_SLAVE</td>
+<td>Blocks disabling read_only if the server is a slave. This is helpful in asserting that read_only is never disabled on a slave. Slave with read_only=0 may generate new GTID on its own breaking replication or may cause a split brain.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>RESET_SECONDS_BEHIND_MASTER</td>
+<td>When TRUE reset Seconds_Behind_Master to 0 when SQL thread catches up to the IO thread. This is the original behavior but also causes reported lag to flip-flop between 0 and the real lag when the IO thread is the bottleneck.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>RPL_EVENT_BUFFER_SIZE</td>
+<td>The size of the preallocated event buffer for slave connections that avoids calls to malloc &amp; free for events smaller than this.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>RPL_READ_SIZE</td>
+<td>The size for reads done from the binlog and relay log.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>RPL_RECEIVE_BUFFER_SIZE</td>
+<td>The size of input buffer for the socket used during receving events from a master.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>RPL_SEND_BUFFER_SIZE</td>
+<td>The size of output buffer for the socket used during sending events to a slave.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SELECT_INTO_FILE_FSYNC_SIZE</td>
+<td>Do an fsync to disk when the buffer grows by these many bytes for SELECT INTO OUTFILE</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SELECT_INTO_FILE_FSYNC_TIMEOUT</td>
+<td>The timeout/sleep in milliseconds after each fsync with SELECT INTO OUTFILE</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SEND_ERROR_BEFORE_CLOSING_TIMED_OUT_CONNECTION</td>
+<td>Send error before closing connections due to timeout.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SESSION_TRACK_GTIDS</td>
+<td>Controls the amount of global transaction ids to be included in the response packet sent by the server.(Default: OFF).</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ENUM</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SLAVE_GTID_INFO</td>
+<td>Whether SQL threads update mysql.slave_gtid_info table. If this value is OPTIMIZED, updating the table is done inside storage engines to avoid MySQL layer's performance overhead</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ENUM</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SLAVE_RUN_TRIGGERS_FOR_RBR</td>
+<td>Modes for how triggers in row-base replication on slave side will be executed. Legal values are NO (default), YES and LOGGING. NO means that trigger for RBR will not be running on slave. YES and LOGGING means that triggers will be running on slave, if there was not triggers running on the master for the statement. LOGGING also means results of that the executed triggers work will be written to the binlog.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ENUM</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SLOW_LOG_IF_ROWS_EXAMINED_EXCEED</td>
+<td>Log queries that examine more than slow_log_if_rows_examined_exceed rows to file.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SOCKET_UMASK</td>
+<td>Socket umask</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>STR</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SQL_ASYNC_COMMIT</td>
+<td>sql_async_commit</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SQL_LOG_BIN_TRIGGERS</td>
+<td>The row changes generated by execution of triggers are not logged inbinlog if this option is FALSE. Default is TRUE.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>SUPER_READ_ONLY</td>
+<td>Enable read_only, and also block writes by users with the SUPER privilege</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>TMP_TABLE_MAX_FILE_SIZE</td>
+<td>The max size of a file to use for a temporary table. Raise an error when this is exceeded. 0 means no limit.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>TMP_TABLE_RPL_MAX_FILE_SIZE</td>
+<td>The max size of a file to use for a temporary table for replication threads. Raise an error when this is exceeded. 0 means no limit.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>UNIQUE_CHECK_LAG_RESET_THRESHOLD</td>
+<td>Stop enabling skip_unique_check when lag drops below this threshold.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>UNIQUE_CHECK_LAG_THRESHOLD</td>
+<td>Automatically enable skip_unique_check when lag exceeds this threshold (0 [default] to disable, only affects RocksDB).</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>USE_DB_UUID</td>
+<td>If set, MySQL uses database UUID while generating the GTID for a transaction on that database. UUID of a database must be set either while creating the database or using an alter command. If no UUID is associated with a database, server_uuid is used.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>WORKING_DURATION</td>
+<td>The period of time for which we want working set size statistics</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+<tr>
+<td>WRITE_QUERY_THROTTLING_LIMIT</td>
+<td>Start throttling writes if running mutation queries high.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>NULL</td>
+<td>NULL</td>
+</tr>
+
 </tbody></table>
