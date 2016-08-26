@@ -25,3 +25,14 @@ create table t1 (
 
 select a from t1 order by a limit 5;
 ```
+
+# Avoid non-covering Secondary Index Scan
+Both InnoDB and MyRocks use a clustered index and secondary index lookup/scan format. (Read more here https://dev.mysql.com/doc/refman/5.7/en/innodb-index-types.html)
+
+In MyRocks, the clustered index is typically the primary key for the table (a hidden primary key is auto-generated if one is not specified explicitly).  This means that lookups by primary key are single step reads, e.g. `SELECT * FROM t1 WHERE pk = 1`.
+
+Secondary keys in  MyRocks contain both the memcomparable format of the secondary key followed by the primary key. Again, more information on key format can be found here: https://github.com/facebook/mysql-5.6/wiki/MyRocks-record-format#memcomparable-format.  Because of this format, if queries using the secondary key touch only the secondary key + primary key fields, there is no need to read the clustered index (no extra lookup), as all the information needed is contained within the key itself already.  This is also known as the covering index/keyread optimization.
+
+The important insight is when designing the secondary keys of a table, to maximize index lookup/scan efficiency, you should try to avoid non-covering secondary index scans as they will be more expensive (extra lookup to get the rest of the fields from PK).
+
+ 
