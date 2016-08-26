@@ -2,16 +2,16 @@
 
 The subset of platforms we officially support is following:
 
-* CentOS 6.x
+* CentOS 6.8
+* CentOS 7.2.x
 
 Compiler toolsets we verify our builds internally are the following:
 
-* gcc 4.8.x
-* gcc 4.9.x
-
-Best effort is made to support additional compilers:
-
-* Clang 3.8.0
+* gcc 4.8.1
+* gcc 4.9.0
+* gcc 5.4.0
+* gcc 6.1.0
+* Clang 3.9.0
 
 Best effort is made to support the following OS-s:
 
@@ -21,8 +21,7 @@ Best effort is made to support the following OS-s:
 
 ## Known problems
 
-* We haven't tried building MySQL with Clang internally on CentOS.
-* Compiling with DTrace enabled on Fedora fails (works fine with Ubuntu 15.10 though).
+* Compiling with DTrace enabled on Fedora is not supported (works fine with Ubuntu 15.10 though).
 
 If you're using any other platform then we would appreciate your help with getting MyRocks compiling and working there!
 
