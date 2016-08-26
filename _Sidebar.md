@@ -19,7 +19,7 @@ MyRocks
     * [[Physical backup with myrocks_hotbackup | Physical-backup-with-myrocks_hotbackup]]
 * Performance Tuning
     * [[Data loading | data-loading]]
-    * [[Schema design | schema-design]]
+    * [[Schema Design | schema-design]]
     * [[my.cnf settings | my.cnf-tuning]]
 * Monitoring
     * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
