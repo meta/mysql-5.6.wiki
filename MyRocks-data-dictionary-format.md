@@ -7,7 +7,7 @@ Here are some concepts to help to understand MyRocks data dictionary.
 
  # MyRocks Data Dictionary Models
 
-1. Table Name => internal index id mappings
+1. **Table Name => internal index id mappings**
 
   key: Rdb_key_def::DDL_ENTRY_INDEX_START_NUMBER(0x1) + dbname.tablename
 
@@ -17,7 +17,7 @@ Here are some concepts to help to understand MyRocks data dictionary.
   Version is internal data dictionary version (currently hard coded as 0x1) and uses 2 bytes. Dictionary id is 4 bytes, and global index id is 8 bytes.
   
 
-2. Index information
+2. **Index information**
 
   key: Rdb_key_def::INDEX_INFO(0x2) + global_index_id
 
@@ -27,7 +27,7 @@ Here are some concepts to help to understand MyRocks data dictionary.
   index_type is 1 byte. Currently it is used to differentiate primary key and secondary keys.
   key_value_format_version is 2 bytes. The version number will be increased when format is changed. This is for keeping compatibility easier.
 
-3. CF id => CF flags
+3. **CF id => CF flags**
 
   key: Rdb_key_def::CF_DEFINITION(0x3) + cf_id
 
@@ -35,7 +35,7 @@ Here are some concepts to help to understand MyRocks data dictionary.
 
   A row is inserted when new column family is created. When dropping a column family, matched row is removed. cf_flags is 4 bytes in total. Currently only two bits are used.
 
-4. Binlog entry (updated at commit)
+4. **Binlog entry (updated at commit)**
 
   key: Rdb_key_def::BINLOG_INFO_INDEX_NUMBER (0x4)
 
@@ -45,7 +45,7 @@ Here are some concepts to help to understand MyRocks data dictionary.
   If binary log was disabled, this entry was not updated.
   Binlog name and binlog gtid are two byte length encoded, and not null terminated. Binlog pos is 4 bytes.
 
-5. Ongoing drop index entry
+5. **Ongoing drop index entry**
 
   key: Rdb_key_def::DDL_DROP_INDEX_ONGOING(0x5) + global_index_id
 
@@ -53,7 +53,7 @@ Here are some concepts to help to understand MyRocks data dictionary.
 
   This data dictionary entry was introduced to support "Fast drop/truncate table" feature in MyRocks. When dropping a table (indexes), MyRocks adds target indexes into this data dictionary then a client gets reply very quickly -- without waiting for completing drop table. MyRocks background schedules a compaction filter, periodically checking rows, and if all of rows associated with the index were removed, it deletes the index id from this data dictionary.
 
-6. index stats
+6. **Index Statistics**
 
   key: Rdb_key_def::INDEX_STATISTICS(0x6) + global_index_id
 
@@ -61,7 +61,7 @@ Here are some concepts to help to understand MyRocks data dictionary.
 
   This data dictionary is added/updated/deleted if index statistics need to be changed.
 
-7. Current maximum index id
+7. **Current maximum index id**
 
   key: Rdb_key_def::CURRENT_MAX_INDEX_ID(0x7)
 
@@ -69,7 +69,7 @@ Here are some concepts to help to understand MyRocks data dictionary.
 
   This data dictionary is updated when creating a new index.
 
-8. Ongoing create index entry
+8. **Ongoing create index entry**
 
   key: Rdb_key_def::DDL_CREATE_INDEX_ONGOING(0x8) + global_index_id
 
