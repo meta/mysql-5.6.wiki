@@ -35,4 +35,4 @@ Secondary keys in  MyRocks contain both the memcomparable format of the secondar
 
 The important insight is when designing the secondary keys of a table, to maximize index lookup/scan efficiency, you should try to avoid non-covering secondary index scans as they will be more expensive (extra lookup to get the rest of the fields from PK).
 
- 
+ > Currently index only scans are not supported for certain collations, see https://github.com/facebook/mysql-5.6/issues/28 for progress on supporting these collations.
