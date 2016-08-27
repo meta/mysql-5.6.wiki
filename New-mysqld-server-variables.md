@@ -107,8 +107,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>READONLY</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - UINT_MAX32</td>
 </tr>
 <tr>
 <td>ADMISSION_CONTROL_FILTER</td>
@@ -116,8 +116,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>SET</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>"ALTER", "BEGIN", "COMMIT", "CREATE", "DELETE", "DROP", "INSERT", "LOAD", "SELECT", "SET", "REPLACE", "ROLLBACK", "TRUNCATE", "UPDATE"</td>
 </tr>
 <tr>
 <td>ALLOW_DOCUMENT_TYPE</td>
@@ -125,8 +125,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>ALLOW_NONCURRENT_DB_RW</td>
@@ -134,8 +134,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ENUM</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"ON", "LOG", "LOG_WARN", "OFF"</td>
+<td>"ON"</td>
 </tr>
 <tr>
 <td>BINLOG_FILE_BASEDIR</td>
@@ -143,8 +143,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>READONLY</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>BINLOG_INDEX_BASEDIR</td>
@@ -152,8 +152,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>READONLY</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>BLOCK_CREATE_MEMORY</td>
@@ -161,8 +161,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>BLOCK_CREATE_MYISAM</td>
@@ -170,8 +170,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>BLOCK_CREATE_NO_PRIMARY_KEY</td>
@@ -179,8 +179,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>DISABLE_TRIGGER</td>
@@ -188,8 +188,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>DISABLE_WORKING_SET_SIZE</td>
@@ -197,8 +197,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>ENABLE_GTID_MODE_ON_NEW_SLAVE_WITH_OLD_MASTER</td>
@@ -206,8 +206,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>READONLY</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>EXPAND_FAST_INDEX_CREATION</td>
@@ -215,8 +215,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>GAP_LOCK_EXCEPTIONS</td>
@@ -224,8 +224,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>GAP_LOCK_LOG_FILE</td>
@@ -233,8 +233,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>GAP_LOCK_RAISE_ERROR</td>
@@ -242,8 +242,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>GAP_LOCK_WRITE_LOG</td>
@@ -251,7 +251,7 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
+<td>false</td>
 <td>NULL</td>
 </tr>
 <tr>
@@ -260,8 +260,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - 10000</td>
 </tr>
 <tr>
 <td>GTID_PRECOMMIT</td>
@@ -269,16 +269,16 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>HAVE_STATEMENT_TIMEOUT</td>
 <td>have_statement_timeout</td>
 <td>GLOBAL</td>
 <td>READONLY</td>
-<td>NULL</td>
-<td>NULL</td>
+<td></td>
+<td></td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_BINLOG_FSYNC</td>
@@ -286,8 +286,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"16ms"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_BINLOG_GROUP_COMMIT</td>
@@ -295,8 +295,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>1</td>
+<td>1 - 1024</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_CONNECTION_CREATE</td>
@@ -304,8 +304,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"16ms"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_DDL_COMMAND</td>
@@ -313,8 +313,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"64ms"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_DELETE_COMMAND</td>
@@ -322,8 +322,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"64us"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_HANDLER_COMMAND</td>
@@ -331,8 +331,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"16ms"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_INSERT_COMMAND</td>
@@ -340,8 +340,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"128us"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_OTHER_COMMAND</td>
@@ -349,8 +349,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"16ms"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_SELECT_COMMAND</td>
@@ -358,8 +358,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"128us"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_TRANSACTION_COMMAND</td>
@@ -367,8 +367,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"16ms"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HISTOGRAM_STEP_SIZE_UPDATE_COMMAND</td>
@@ -376,8 +376,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"16ms"</td>
+<td>[double](us|ms|s)</td>
 </tr>
 <tr>
 <td>HLL_DATA_SIZE_LOG2</td>
@@ -385,8 +385,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>14</td>
+<td>1 - 32</td>
 </tr>
 <tr>
 <td>LOG_COLUMN_NAMES</td>
@@ -394,8 +394,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>LOG_DATAGRAM</td>
@@ -403,8 +403,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>LOG_DATAGRAM_USECS</td>
@@ -412,8 +412,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - ULONG_MAX</td>
 </tr>
 <tr>
 <td>LOG_GLOBAL_VAR_CHANGES</td>
@@ -421,8 +421,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>LOG_GTID_UNSAFE_STATEMENTS</td>
@@ -430,8 +430,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>true</td>
+<td></td>
 </tr>
 <tr>
 <td>LOG_ONLY_QUERY_COMMENTS</td>
@@ -439,8 +439,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>true</td>
+<td></td>
 </tr>
 <tr>
 <td>MAX_RUNNING_QUERIES</td>
@@ -448,8 +448,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - 100000</td>
 </tr>
 <tr>
 <td>MAX_STATEMENT_TIME</td>
@@ -457,8 +457,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - ULONG_MAX</td>
 </tr>
 <tr>
 <td>MAX_WAITING_QUERIES</td>
@@ -466,8 +466,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>100000</td>
 </tr>
 <tr>
 <td>NET_COMPRESSION_LEVEL</td>
@@ -475,8 +475,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>6</td>
+<td>0 - 9</td>
 </tr>
 <tr>
 <td>PART_SCAN_MAX</td>
@@ -484,8 +484,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>10</td>
+<td>1 - UINT_MAX32</td>
 </tr>
 <tr>
 <td>PEAK_LAG_SAMPLE_RATE</td>
@@ -493,8 +493,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>100</td>
+<td>1 - ULONG_MAX</td>
 </tr>
 <tr>
 <td>PEAK_LAG_TIME</td>
@@ -502,8 +502,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>60</td>
+<td>1 - ULONG_MAX</td>
 </tr>
 <tr>
 <td>PER_USER_SESSION_VAR_DEFAULT_VAL</td>
@@ -511,8 +511,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>""</td>
+<td>eg. "user1:user2:var1=var2"</td>
 </tr>
 <tr>
 <td>PROCESS_CAN_DISABLE_BIN_LOG</td>
@@ -520,8 +520,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>true</td>
+<td></td>
 </tr>
 <tr>
 <td>PROTOCOL_MODE</td>
@@ -530,14 +530,7 @@ The following is a list of parameters which MyRocks currently supports.
 <td>DYNAMIC</td>
 <td>ENUM</td>
 <td>""</td>
-<td>
-<ul>
-<li><tt>""</tt>
-<p>Default behaviour.</li>
-<li><tt>"MINIMAL_OBJECT_NAMES_IN_RESULT_SET_METADATA"</tt>
-<p>Minimal metadata includes only the column name in the Result Set Metadata.</li>
-</ul>
-</td>
+<td>"", "MINIMAL_OBJECT_NAMES_IN_RESULT_SET_METADATA"</td>
 </tr>
 <tr>
 <td>RANGE_OPTIMIZER_MAX_MEM_SIZE</td>
@@ -545,8 +538,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0 - ULONG_MAX</td>
+<td>1536000</td>
 </tr>
 <tr>
 <td>RBR_IDEMPOTENT_TABLES</td>
@@ -554,8 +547,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td></td>
+<td>"table1[,table2[...]]"</td>
 </tr>
 <tr>
 <td>READ_ONLY_ERROR_MSG_EXTRA</td>
@@ -563,8 +556,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>""</td>
+<td></td>
 </tr>
 <tr>
 <td>READ_ONLY_SLAVE</td>
@@ -572,8 +565,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>true</td>
+<td></td>
 </tr>
 <tr>
 <td>RESET_SECONDS_BEHIND_MASTER</td>
@@ -581,8 +574,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>true</td>
+<td></td>
 </tr>
 <tr>
 <td>RPL_EVENT_BUFFER_SIZE</td>
@@ -590,8 +583,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>1024 * 1024</td>
+<td>16 * 1024 - 128 * 1024 * 1024 (block size 1024)</td>
 </tr>
 <tr>
 <td>RPL_READ_SIZE</td>
@@ -599,8 +592,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>4096 * 2</td>
+<td>4096 * 2 - ULONG_MAX (block size 4096)</td>
 </tr>
 <tr>
 <td>RPL_RECEIVE_BUFFER_SIZE</td>
@@ -608,8 +601,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>2 * 1024 * 1024</td>
+<td>1024 - UINT_MAX (block size 1024)</td>
 </tr>
 <tr>
 <td>RPL_SEND_BUFFER_SIZE</td>
@@ -617,8 +610,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>2 * 1024 * 1024</td>
+<td>1024 - UINT_MAX (block size 1024)</td>
 </tr>
 <tr>
 <td>SELECT_INTO_FILE_FSYNC_SIZE</td>
@@ -626,8 +619,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - ULONG_MAX (block size 1024)</td>
 </tr>
 <tr>
 <td>SELECT_INTO_FILE_FSYNC_TIMEOUT</td>
@@ -635,8 +628,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - UINT_MAX</td>
 </tr>
 <tr>
 <td>SEND_ERROR_BEFORE_CLOSING_TIMED_OUT_CONNECTION</td>
@@ -644,8 +637,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>true</td>
+<td></td>
 </tr>
 <tr>
 <td>SESSION_TRACK_GTIDS</td>
@@ -653,8 +646,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ENUM</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"OFF"</td>
+<td>"OFF", "OWN_GTID"</td>
 </tr>
 <tr>
 <td>SLAVE_GTID_INFO</td>
@@ -662,8 +655,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ENUM</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"ON"</td>
+<td>"OFF", "ON", "OPTIMIZED"</td>
 </tr>
 <tr>
 <td>SLAVE_RUN_TRIGGERS_FOR_RBR</td>
@@ -671,8 +664,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ENUM</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"NO"</td>
+<td>"NO", "YES", "LOGGING"</td>
 </tr>
 <tr>
 <td>SLOW_LOG_IF_ROWS_EXAMINED_EXCEED</td>
@@ -680,8 +673,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - ULONG_MAX</td>
 </tr>
 <tr>
 <td>SOCKET_UMASK</td>
@@ -689,8 +682,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>READONLY</td>
 <td>STR</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>"0"</td>
+<td></td>
 </tr>
 <tr>
 <td>SQL_ASYNC_COMMIT</td>
@@ -698,8 +691,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>SQL_LOG_BIN_TRIGGERS</td>
@@ -707,8 +700,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>true</td>
+<td></td>
 </tr>
 <tr>
 <td>SUPER_READ_ONLY</td>
@@ -716,8 +709,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>TMP_TABLE_MAX_FILE_SIZE</td>
@@ -725,8 +718,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ULL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - ULONGLONG_MAX</td>
 </tr>
 <tr>
 <td>TMP_TABLE_RPL_MAX_FILE_SIZE</td>
@@ -734,8 +727,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>ULL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - ULONGLONG_MAX</td>
 </tr>
 <tr>
 <td>UNIQUE_CHECK_LAG_RESET_THRESHOLD</td>
@@ -743,8 +736,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>2</td>
+<td>1 - UINT_MAX</td>
 </tr>
 <tr>
 <td>UNIQUE_CHECK_LAG_THRESHOLD</td>
@@ -752,8 +745,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - UINT_MAX</td>
 </tr>
 <tr>
 <td>USE_DB_UUID</td>
@@ -761,8 +754,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>WORKING_DURATION</td>
@@ -770,8 +763,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ULONG</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>3600</td>
+<td>0 - 1 << 30</td>
 </tr>
 <tr>
 <td>WRITE_QUERY_THROTTLING_LIMIT</td>
@@ -779,8 +772,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>UINT</td>
-<td>NULL</td>
-<td>NULL</td>
+<td>0</td>
+<td>0 - 5000</td>
 </tr>
 
 </tbody></table>
