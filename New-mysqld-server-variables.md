@@ -88,6 +88,511 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-write-ignore-missing-column-families** : If true, then writes to column families that do not exist is ignored by RocksDB.
 * **rocksdb-write-sync** : Enables RocksDB to issue sync requests when flushing data out.
 
+# InnoDB Server Variables
+<table><tbody>
+<tr>
+<th>Variable Name</th>
+<th>Description</th>
+<th>Scope</th>
+<th>Dynamic</th>
+<th>Type</th>
+<th>Default</th>
+<th>Possible values</th>
+</tr>
+<tr>
+<td>INNODB_AIO_OLD_USECS</td>
+<td>AIO requests are scheduled in file offset order until they are this old.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>500000</td>
+<td>100000 - 5000000</td>
+</tr>
+<tr>
+<td>INNODB_AIO_OUTSTANDING_REQUESTS</td>
+<td>Maximum number of outstanding AIO requests. Stall aio requests submission ifthis is reached.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>256</td>
+<td>0</td>
+</tr>
+<tr>
+<td>INNODB_AIO_SLOW_USECS</td>
+<td>Count file read, write and fsync requests as slow that take this long to service. Slow requests are also reported in SHOW STATUS, SHOW INNODB STATUS and table stats.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>500000</td>
+<td>100000 - 5000000</td>
+</tr>
+<tr>
+<td>INNODB_ALLOW_IBUF_MERGES</td>
+<td>Allow insert buffer merges (for testing)</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>true</td>
+</tr>
+<tr>
+<td>INNODB_BUFFER_POOL_CHUNK_SIZE</td>
+<td>Unit size for memory allocation for buffer pool. 0 means not to use chunk allocation and buffer pool resize will be disabled. This is used to avoid memory copying when resizing buffer pool.</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>ULONG</td>
+<td>0</td>
+<td>0 - LONG_MAX (block size 1024 * 1024)</td>
+</tr>
+<tr>
+<td>INNODB_BUFFER_POOL_DUMP_PCT</td>
+<td>Dump only the hottest N% of each buffer pool, defaults to 100</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>100</td>
+<td>1 - 100</td>
+</tr>
+<tr>
+<td>INNODB_BUFFER_POOL_POPULATE</td>
+<td>Preallocate (pre-fault) the page frames required for the mapping established by the buffer pool memory region. Disabled by default.</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>BOOL</td>
+<td>false</td>
+</tr>
+<tr>
+<td>INNODB_BUFFER_POOL_RESIZING_TIMEOUT</td>
+<td>Buffer pool resizing timeout in seconds.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>10</td>
+<td>10 - 60 * 60 * 24</td>
+</tr>
+<tr>
+<td>INNODB_BUILD_PREV_VERSION_SLEEP</td>
+<td>Sleep this many milliseconds in row_vers_build_for_consistent_read.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>0</td>
+<td>0 - 60 * 1000</td>
+</tr>
+<tr>
+<td>INNODB_DEADLOCK_DETECT</td>
+<td>Enableds deadlock detection checking.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>true</td>
+</tr>
+<tr>
+<td>INNODB_DEFRAGMENT</td>
+<td>Enable/disable InnoDB defragmentation. When set to FALSE, all existing defragmentation will continue, and new defragmentation command will fail.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>true</td>
+</tr>
+<tr>
+<td>INNODB_DEFRAGMENT_FILL_FACTOR</td>
+<td>A number between [0.7, 1] that tells defragmentation how full it should fill a page. Default is 0.9. Number below 0.7 won't make much sense.This variable, together with innodb_defragment_fill_factor_n_recs, is introduced so defragmentation won't pack the page too full and cause page split on the next insert on every page. The variable indicating more defragmentation gain is the one effective.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>DOUBLE</td>
+<td>0.9</td>
+<td>0.7 - 1</td>
+</tr>
+<tr>
+<td>INNODB_DEFRAGMENT_FILL_FACTOR_N_RECS</td>
+<td>How many records of space defragmentation should leave on the page. This variable, together with innodb_defragment_fill_factor, is introduced so defragmentation won't pack the page too full and cause page split on the next insert on every page. The variable indicating more defragmentation gain is the one effective.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>20</td>
+<td>1 - 100</td>
+</tr>
+<tr>
+<td>INNODB_DEFRAGMENT_FREQUENCY</td>
+<td>Do not defragment a single index more than this number of time per second.This controls the number of time defragmentation thread can request X_LOCK on an index. Defragmentation thread will check whether 1/defragment_frequency (s) has passed since it worked on this index last time, and put the index back to the queue if not enough time has passed. The actual frequency can only be lower than this given number.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>100</td>
+<td>1 - 1000000</td>
+</tr>
+<tr>
+<td>INNODB_DEFRAGMENT_MAX_RUNTIME_PCT</td>
+<td>Do not defragment a single index more than this pct of clock time. This controls the amount of clock time defrag will consume while starving IO to the index under processing. This is achieved by leaving enough gap between scheduling of defrag to maintain the runtime percentage</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>50</td>
+<td>0 - 100</td>
+</tr>
+<tr>
+<td>INNODB_DEFRAGMENT_N_PAGES</td>
+<td>Number of pages considered at once when merging multiple pages to defragment</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>7</td>
+<td>2 - 32</td>
+</tr>
+<tr>
+<td>INNODB_DEFRAGMENT_PAUSE</td>
+<td>Pause InnoDB defragmentation. When set to TRUE, all existing defragmentation will be paused, and new defragmentation will queue up.Paused defragmentation commands will resume when this variable is set to FALSE again.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>FALSE</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_DEFRAGMENT_STATS_ACCURACY</td>
+<td>How many defragment stats changes there are before the stats are written to persistent storage. Set to 0 meaning disable defragment stats tracking.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>0</td>
+<td>0 - UINT_MAX</td>
+</tr>
+<tr>
+<td>INNODB_DOUBLEWRITE</td>
+<td>0=Disable InnoDB doublewrite buffer.1=Enable full doublewrite mode(default).2=Enable reduced doublewrite mode.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>1</td>
+<td>0 - 2</td>
+</tr>
+<tr>
+<td>INNODB_DUMP_CORE_WITHOUT_LARGE_MEM_BUF</td>
+<td>Dump core without large memory buffer. Default value is TRUE. Disable with --skip-innodb-dump-core-without-large-mem-buf.</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>BOOL</td>
+<td>true</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_ENABLE_SLAVE_UPDATE_TABLE_STATS</td>
+<td>If false, the replication slave thread will not do table stats updates. By default it is set to false</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_EVICTED_PAGES_SAMPLING_RATIO</td>
+<td>Sampling ratio of reporting ages of evicted pages.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>0</td>
+<td>0 - 1000000</td>
+</tr>
+<tr>
+<td>INNODB_FSYNC_FREQ</td>
+<td>The value of this variable determines how often InnoDB calls fsync when creating a new file. Default is to call fsync after every time the buffer (1MB) is written. Setting this value to zero would make InnoDB flush the file before closing it.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULL</td>
+<td>1 << 20</td>
+<td>0 - ULONG_MAX (block size 1 << 20)</td>
+</tr>
+<tr>
+<td>INNODB_HISTOGRAM_STEP_SIZE_ASYNC_READ</td>
+<td>Size of the histogram bins required for tracking async read latencies</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>"16us"</td>
+<td>[double](us|ms|s)</td>
+</tr>
+<tr>
+<td>INNODB_HISTOGRAM_STEP_SIZE_ASYNC_WRITE</td>
+<td>Size of the histogram bins required for tracking async write latencies</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>"16us"</td>
+<td>[double](us|ms|s)</td>
+</tr>
+<tr>
+<td>INNODB_HISTOGRAM_STEP_SIZE_DOUBLE_WRITE</td>
+<td>Size of the histogram bins required for tracking double latencies</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>"16us"</td>
+<td>[double](us|ms|s)</td>
+</tr>
+<tr>
+<td>INNODB_HISTOGRAM_STEP_SIZE_FILE_FLUSH_TIME</td>
+<td>Size of the histogram bins required for tracking flush times</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>"16ms"</td>
+<td>[double](us|ms|s)</td>
+</tr>
+<tr>
+<td>INNODB_HISTOGRAM_STEP_SIZE_FSYNC</td>
+<td>Size of the histogram bins required for tracking fsync latencies</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>"16ms"</td>
+<td>[double](us|ms|s)</td>
+</tr>
+<tr>
+<td>INNODB_HISTOGRAM_STEP_SIZE_LOG_WRITE</td>
+<td>Size of the histogram bins required for tracking log write latencies</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>"16us"</td>
+<td>[double](us|ms|s)</td>
+</tr>
+<tr>
+<td>INNODB_HISTOGRAM_STEP_SIZE_SYNC_READ</td>
+<td>Size of the histogram bins required for tracking sync read latencies</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>"16us"</td>
+<td>[double](us|ms|s)</td>
+</tr>
+<tr>
+<td>INNODB_HISTOGRAM_STEP_SIZE_SYNC_WRITE</td>
+<td>Size of the histogram bins required for tracking sync write latencies</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td>"16us"</td>
+<td>[double](us|ms|s)</td>
+</tr>
+<tr>
+<td>INNODB_IDLE_FLUSH_PCT</td>
+<td>Up to what percentage of dirty pages should be flushed when innodb finds it has spare resources to do so.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>100</td>
+<td>0 - 100</td>
+</tr>
+<tr>
+<td>INNODB_LOAD_TABLE_THREAD_NUM</td>
+<td>thread num of loading table file during crash recovery.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>10</td>
+<td>1 - 256</td>
+</tr>
+<tr>
+<td>INNODB_LRA_DEBUG</td>
+<td>When set to true, the purge thread stops until the logical read ahead sets this variable to TRUE. Used for testing edge cases regarding the purge thread and logical read ahead.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_LRA_N_SPACES</td>
+<td>Number of spaces a transaction can access before turning off LRA. Every time a transaction switch to a new space (or switching back to a previously accessed one), LRA will start prefetching from beginning of the index from scratch. Switching off LRA if too many spaces are scanned to avoid a possible performance hit.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>3</td>
+<td>1 - 16</td>
+</tr>
+<tr>
+<td>INNODB_LRA_PAGES_BEFORE_SLEEP</td>
+<td>This variable defines the number of node pointer records traversed while holding the index lock before releasing the index lock and sleeping for a short period of time so that the other threads get a chance to x-latch the index lock.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>1024</td>
+<td>128 - ULONG_MAX</td>
+</tr>
+<tr>
+<td>INNODB_LRA_SIZE</td>
+<td>The size (in MBs) of the total size of the pages that innodb will prefetch while scanning a table during this session. This is meant to be used only for table scans. The upper limit of this variable is 16384 which corresponds to prefetching 16GB of data. When set to max, this algorithm may use 100M memory.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>0</td>
+<td>0 - 16384</td>
+</tr>
+<tr>
+<td>INNODB_LRA_SLEEP</td>
+<td>The time LRA sleeps milliseconds before processing the next batch of lra_pages_before_sleep node pointer records.</td>
+<td>SESSION</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>50</td>
+<td>0 - 1000</td>
+</tr>
+<tr>
+<td>INNODB_LRU_MANAGER_MAX_SLEEP_TIME</td>
+<td>The maximum time limit for a single LRU tail flush iteration by the lru manager thread in miliseconds</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>1000</td>
+<td>0 - UINT_MAX32</td>
+</tr>
+<tr>
+<td>INNODB_MONITOR_GAPLOCK_QUERY</td>
+<td>Write queries that use gap lock for debugging to log file</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_MONITOR_GAPLOCK_QUERY_FILENAME</td>
+<td>File to write out the SQL queries that use gap lock</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>STR</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_MONITOR_GAPLOCK_QUERY_PRINT_VERBOSE</td>
+<td>Print gap lock information along with query</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_PAGE_CLEANER_ADAPTIVE_SLEEP</td>
+<td>Enable adaptive sleep time calculation for page cleaner thread</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_PREFIX_INDEX_CLUSTER_OPTIMIZATION</td>
+<td>Enable prefix optimization to sometimes avoid cluster index lookups.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_RECV_IBUF_OPERATIONS</td>
+<td>Enables ibuf record merging during crash recovery</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_SEGMENT_RESERVE_FACTOR</td>
+<td>If this value is x, then if the number of unused but reserved pages in a segment is less than reserved pages * x, and there are at least FSEG_FRAG_LIMIT used pages, then we allow a new empty extent to be added to the segment in fseg_alloc_free_page. Otherwise, we use unused pages of the segment.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>DOUBLE</td>
+<td>0.01</td>
+<td>0.0003 - 0.4</td>
+</tr>
+<tr>
+<td>INNODB_SIMULATE_COMP_FAILURES</td>
+<td>Simulate compression failures.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>0</td>
+<td>0 - 99</td>
+</tr>
+<tr>
+<td>INNODB_STATS_RECALC_THRESHOLD</td>
+<td>When automatically recalculate persistent statistics, the percentage of rows changed in the table that should trigger a recalculation.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>DOUBLE</td>
+<td>0.1</td>
+<td>0.001 - 1</td>
+</tr>
+<tr>
+<td>INNODB_SYNC_CHECKPOINT_LIMIT</td>
+<td>This is a percentage and is used to override the sync and async checkpoint limits. This is ignored when set to 0. Those limits determine when dirty pages are flushed to enforce fuzzy checkpoint constraints. Making this greater than 80 might reduce the dirty page flush rate. Assume that max_size is the sum of the transaction log file sizes, then the current code sets the sync checkpoint limit to 0.9 * 0.9 * (15/16) of max_size (about 75% of it) and the async limit to 0.9 * 0.9 * (7/8) of max size (about 70% of it). When this is set to a non-zero value, then the sync limit is set to (sync_checkpoint_limit/100) * 0.95 of max_size and the async limit is set to (sync_checkpoint_limit/100) * 0.90 of max_size. The impact of this is that you get the performance benefits of a larger transaction log file without making it larger.</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>ULONG</td>
+<td>0</td>
+<td>0 - 97</td>
+</tr>
+<tr>
+<td>INNODB_SYNC_POOL_SIZE</td>
+<td>The size of the shared sync pool buffer InnoDB uses to store system lockand condition variables.</td>
+<td>GLOBAL</td>
+<td>READONLY</td>
+<td>ULONG</td>
+<td>1024</td>
+<td>1 - 1024 * 1024</td>
+</tr>
+<tr>
+<td>INNODB_TRX_LOG_WRITE_BLOCK_SIZE</td>
+<td>Transaction log write block size. Configure this to be the size of the OS file system block size will reduce the extra read during log writes.Set to 0 to disable this feature.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULONG</td>
+<td>4096</td>
+<td>0 - 16384</td>
+</tr>
+<tr>
+<td>INNODB_TXLOG_INIT_RATE</td>
+<td>The value of this variable determines how fast (in bytes/s) InnoDB initializes the transaction log when creating a new fileSetting this value to 0 means no limit. Default is 128MB</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ULL</td>
+<td>1 << 27</td>
+<td>0 - ULONG_MAX (block size 1 << 20)</td>
+</tr>
+<tr>
+<td>INNODB_USE_FDATASYNC</td>
+<td>Use fdatasync instead of fsync if supported on this platform.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+<tr>
+<td>INNODB_ZLIB_STRATEGY</td>
+<td>This parameter determines the strategy to be used by zlib. Possible values are 0 (DEFAULT), 1 (FILTERED), 2 (HUFFMAN_ONLY), 3 (RLE = run length encoding), and 4 (FIXED = no dynamic huffman codes, faster decompression). This value should not be set to something other than 0 except for testing purposes. In the future we may add the ability to set this per table which should be more useful. Changing this dynamically may break xtrabackup and crash recovery.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>UINT</td>
+<td>0</td>
+<td>0 - 4</td>
+</tr>
+<tr>
+<td>INNODB_ZLIB_WRAP</td>
+<td>When this parameter is OFF, innodb tells zlib to not compute adler32 values for the compressed data by specifying a negative windowBits value for deflateInit2(). This reduces the size of the compressed data and saves CPU. See the documentation for deflateInit2() at http://zlib.net/manual.html for details. Changing this dynamically may break xtrabackup and crash recovery.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+
 # SQL Server Variables
 
 <table><tbody>
@@ -134,8 +639,8 @@ The following is a list of parameters which MyRocks currently supports.
 <td>SESSION</td>
 <td>DYNAMIC</td>
 <td>ENUM</td>
-<td>"ON", "LOG", "LOG_WARN", "OFF"</td>
 <td>"ON"</td>
+<td>"ON", "LOG", "LOG_WARN", "OFF"</td>
 </tr>
 <tr>
 <td>BINLOG_FILE_BASEDIR</td>
