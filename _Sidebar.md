@@ -27,7 +27,7 @@ MyRocks
     * [[New server status returned | New-mysqld-server-status]]
     * [[Information Schema | Information-schema]]
 * Migration
-    * [[Migrating from InnoDB | Migrating-from-innodb]]
+    * [[Migrating from InnoDB | Migrating from InnoDB to RocksDB]]
     * [[Replicating from official MySQL 5.6 to Facebook MySQL 5.6 | replicating-from-oracle-5.6]]
 * Internals
     * [[MyRocks data dictionary format| MyRocks-data-dictionary-format]]
