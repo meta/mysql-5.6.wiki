@@ -21,6 +21,7 @@ MyRocks
     * [[Data loading | data-loading]]
     * [[Schema Design | schema-design]]
     * [[my.cnf settings | my.cnf-tuning]]
+    * [[Read Free Replication | Read-Free-Replication]]
 * Monitoring
     * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
     * [[New server status returned | New-mysqld-server-status]]
