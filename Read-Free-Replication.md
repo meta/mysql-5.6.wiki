@@ -1,9 +1,16 @@
-MyRocks has a feature called "Read Free Replication", which significantly speeds up replication performance. This feature was inspired from TokuDB.
+MyRocks has a feature called "Read Free Replication", which significantly speeds up replication performance. This feature was inspired from TokuDB.  In addition there is a feature named "Skip Unique Checking"
 
-* rocksdb_rpl_lookup_rows - With "off", SQL thread reads old row images from binlog events, instead of reading rows on UPDATE and DELETE. This means MyRocks can avoid random reads on UPDATE and DELETE to find old rows. Needs Row Based Binary Logging. binlog_row_image must be FULL on master.
-* rocksdb_skip_unique_check - Skipping unique key check. Can be used from both master and slaves.
+Read Free Replication means that instead of reading the old data from the database during an UPDATE or DELETE, we can use information in the binlog and skip this step.  Skip Unique Checking means that we can disable the checks being done to make sure a PRIMARY or UNIQUE key doesn't already exist during an INSERT or UPDATE.  Both these features can improve performance but come with some potential problems.
 
-Read Free Replication has some limitations and has to be used carefully, otherwise some indexes might get corrupted. General rule of thumb is you should not directly insert/update/delete slaves, outside of replication. Here are two examples when secondary indexes get corrupted if you modify slaves directly.
+The settings to control these are the following:
+
+* rocksdb-read-free-rpl-tables=\<list_of_tables\> - Turn on the Read Free Replication for the specified list of tables.  This feature needs Row Based Binary Logging.  The binlog_row_image option must be FULL on master.
+* rocksdb_skip_unique_check=\<list_of_tables\> - This allows the unique key check to be skipped when replication is lagging and is used in conjunction with unique_check_lag_threshold/unique_check_lag_reset_threshold.  When these values are set and the lag on a slave goes high enough the system will stop doing unique key checks on the specified tables.
+* rocksdb_debug_skip_unique_check=\<on/off\> - This turns unique key checking on or off for the entire server.  Can be used from both master and slaves.
+
+The \<list_of_tables\> is a comma separated list that can include regular expressions.  For instance to indicate all tables you can use `.*`, or if you want all tables starting with workdb_ you could use `workdb_.*`.
+
+Read Free Replication has some limitations and has to be used carefully, otherwise some indexes might get corrupted. General rule of thumb is you should not directly insert/update/delete on slaves, outside of replication. Here are two examples when secondary indexes get corrupted if you modify slaves directly.
 
 1) secondary keys lose some rows
 ```
@@ -106,3 +113,5 @@ mysql> select i1 from t where i1=100;
 +------+
 1 row in set (0.00 sec)
 ```
+
+Similar to Read Free Replication, using Skip Unique Checks should be safe on a slave if not other modifications are allowed on the slave.  If changes are allowed on the slave, it would be possible to get incorrect data on the slave.  Turning on Skip Unique Checks on a master is not recommended unless you know with 100% certainty that the data being inserted does not already exist.
