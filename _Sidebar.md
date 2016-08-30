@@ -12,6 +12,7 @@ MyRocks
 * Transaction
     * [[Row locking | row-locking]]
     * [[Transaction isolation | transaction-isolation]]
+    * [[Crash Recovery | MyRocks-crash-recovery]]
     * [[Configuring crash safe slave | configuring-crash-safe-slave]]
     * [[Configuring crash safe master | configuring-crash-safe-master]]
 * Backup
