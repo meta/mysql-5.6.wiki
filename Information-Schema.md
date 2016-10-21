@@ -292,4 +292,25 @@ WHERE INDEX_NUMBER =
    *   **NUM_ROWS** => the number of entries of this index id in this SST file
    *   **DATA_SIZE** => the data size stored in this SST file for this index id
 
+#rocksdb_lock
 
+> information_schema.rocksdb_lock holds information about row locks currently being held by rocksdb. The output below shows a MyRocks server being hit with 20 clients from mysqlslap.
++------------------+----------------+--------------------------+
+| COLUMN_FAMILY_ID | TRANSACTION_ID | KEY                      |
++------------------+----------------+--------------------------+
+|                0 |         428664 | 0000010a0000000000000051 |
+|                0 |         428680 | 0000010a0000000000000060 |
+|                0 |         428682 | 0000010a0000000000000013 |
+|                0 |         428679 | 0000010a000000000000005e |
+|                0 |         428674 | 0000010a0000000000000033 |
+|                0 |         428675 | 0000010a0000000000000056 |
+|                0 |         428673 | 0000010a0000000000000001 |
+|                0 |         428662 | 0000010a0000000000000026 |
+|                0 |         428668 | 0000010a000000000000003c |
+|                0 |         428661 | 0000010a0000000000000039 |
+|                0 |         428663 | 0000010a000000000000003b |
++------------------+----------------+--------------------------+
+
+   *   **COLUMN_FAMILY_ID** => the column family id to which the lock applies
+   *   **TRANSACTION_ID** => the id of the Rocksdb transaction holding the lock
+   *   **KEY** => the key value being locked
