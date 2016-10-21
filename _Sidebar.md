@@ -19,9 +19,9 @@ MyRocks
     * [[Logical backup with mysqldump | Logical-backup-with-mysqldump]]
     * [[Physical backup with myrocks_hotbackup | Physical-backup-with-myrocks_hotbackup]]
 * Performance Tuning
+    * [[my.cnf settings | my.cnf-tuning]]
     * [[Data loading | data-loading]]
     * [[Schema Design | schema-design]]
-    * [[my.cnf settings | my.cnf-tuning]]
     * [[Read Free Replication | Read-Free-Replication]]
 * Monitoring
     * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
