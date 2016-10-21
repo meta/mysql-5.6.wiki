@@ -294,7 +294,9 @@ WHERE INDEX_NUMBER =
 
 #rocksdb_lock
 
+
 > information_schema.rocksdb_lock holds information about row locks currently being held by rocksdb. The output below shows a MyRocks server being hit with 20 clients from mysqlslap.
+
 ```
 +------------------+----------------+--------------------------+
 | COLUMN_FAMILY_ID | TRANSACTION_ID | KEY                      |
