@@ -6,7 +6,8 @@ First of all, thank you for taking the time and reporting any issues with the pr
 
 * Version of MyRocks: If you are using MyRocks directly from the FB MySQL branch then tell us what git hashes were used via `mysql -e 'show global status' | grep -i hash` and tell us the values for *git_hash* and *rocksdb_git_hash*. These are also written to the database error log.
 * Did you link with jemalloc, tcmalloc or glibc malloc? MyRocks performs much better with tcmalloc or jemalloc. If you aren't sure then try `nm /path/to/mysqld | grep -i jemalloc` and `nm /path/to/mysqld | grep -i tcmalloc`
-* If this is a performance problem then we frequently want to see the output from `mysql -e 'SHOW ENGINE ROCKSDB STATUS'` after mysqld has been running for a while. We also ask for configuration information returned by `mysql information_schema -e "select * from global_variables where variable_name like 'rocksdb%'"` and `mysql information_schema -e "select * from rocksdb_cf_options"` 
+* If this is a performance problem then we frequently want to see the output from `mysql -e 'SHOW ENGINE ROCKSDB STATUS'` after mysqld has been running for a while.
+* We usually ask for configuration information returned by `mysql information_schema -e "select * from global_variables where variable_name like 'rocksdb%'"` and `mysql information_schema -e "select * from rocksdb_cf_options"` 
 * In the worst case we might ask for information written to the RocksDB LOG file at `$datadir/.rocksdb/LOG`
 
 **Operating system used**. Getting this information varies between the OS-s, but generally you can do the following:
