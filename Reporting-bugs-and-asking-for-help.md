@@ -2,6 +2,13 @@
 
 First of all, thank you for taking the time and reporting any issues with the product you have experienced! Bug reports help us to improve the product and make things better for all the users. To make sure that we can investigate and fix any issues quickly, it will be very helpful to add the following information to the bug report:
 
+**Details about MyRocks**
+
+* Version of MyRocks: If you are using MyRocks directly from the FB MySQL branch then tell us what git hashes were used via `mysql -uroot -ppw -e 'show global status' | grep -i hash` and tell us the values for *git_hash* and *rocksdb_git_hash*. These are also written to the database error log.
+* Did you link with jemalloc, tcmalloc or glibc malloc? MyRocks performs much better with tcmalloc or jemalloc. If you aren't sure then try `nm /path/to/mysqld | grep -i jemalloc` and `nm /path/to/mysqld | grep -i tcmalloc`
+* If this is a performance problem then we frequently want to see the output from SHOW ENGINE ROCKSDB STATUS after mysqld has been running for a while.
+* In the worst case we might ask for information written to the RocksDB LOG file at `$datadir/.rocksdb/LOG`
+
 **Operating system used**. Getting this information varies between the OS-s, but generally you can do the following:
 * Linux: `uname -a` or depending on the particular distribution you may choose to include the output from `lsb_release -a` or `cat /etc/redhat-release` or `cat /etc/fedora-release` as well.
 * OS X: `uname -a`.
