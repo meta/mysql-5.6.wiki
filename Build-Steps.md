@@ -54,7 +54,7 @@ git submodule init
 git submodule update
 cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
 -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 \
--DENABLE_DTRACE=0
+-DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native"
 make -j8
 ```
 
