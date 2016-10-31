@@ -21,7 +21,7 @@ rocksdb_table_cache_numshardbits=6
 # rate limiter
 rocksdb_bytes_per_sync=4194304
 rocksdb_wal_bytes_per_sync=4194304
-rocksdb_rate_limiter_bytes_per_sec=104857600 #100MB/s
+rocksdb_rate_limiter_bytes_per_sec=104857600 #100MB/s. Increase if you're running on higher spec machines
 
 # triggering compaction if there are many sequential deletes
 rocksdb_compaction_sequential_deletes_count_sd=1
