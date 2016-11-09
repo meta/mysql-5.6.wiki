@@ -317,3 +317,49 @@ WHERE INDEX_NUMBER =
    *   **COLUMN_FAMILY_ID** => the column family id to which the lock applies
    *   **TRANSACTION_ID** => the id of the Rocksdb transaction holding the lock
    *   **KEY** => the key value being locked
+
+#rocksdb_trx
+
+> `information_schema.rocksdb_trx` holds information about outstanding transactions. The output below shows a MyRocks server being hit with 20 clients from mysqlslap.
+
+```
++----------------+---------+------+-------------+------------+-------------+----------------+----------------+--------------+-----------+------------------------+----------------------+
+| TRANSACTION_ID | STATE   | NAME | WRITE_COUNT | LOCK_COUNT | TIMEOUT_SEC | WAITING_TXN_ID | IS_REPLICATION | SKIP_TRX_API | READ_ONLY | HAS_DEADLOCK_DETECTION | NUM_ONGOING_BULKLOAD |
++----------------+---------+------+-------------+------------+-------------+----------------+----------------+--------------+-----------+------------------------+----------------------+
+|         138789 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138798 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138805 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138804 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138794 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138793 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138816 | STARTED |      |           0 |          0 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138815 | STARTED |      |           0 |          1 |           1 |         138789 |              0 |            0 |         0 |                      0 |                    0 |
+|         138785 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138802 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138800 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138790 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138817 | STARTED |      |           0 |          1 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138787 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138803 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138818 | STARTED |      |           0 |          0 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138808 | STARTED |      |           0 |          1 |           1 |         138802 |              0 |            0 |         0 |                      0 |                    0 |
+|         138807 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138791 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138792 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138806 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
+|         138809 | STARTED |      |           1 |          2 |           1 |              0 |              0 |            0 |         0 |                      0 |                    0 |
++----------------+---------+------+-------------+------------+-------------+----------------+----------------+--------------+-----------+------------------------+----------------------+
+```
+
+   *   **TRANSACTION_ID** => the RocksDB assigned transaction id
+   *   **STATE* => The state of the RocksDB transaction. One of [STARTED, AWAITING_PREPARE, PREPARED, AWAITING_COMMIT, COMMITED, AWAITING_ROLLBACK, ROLLEDBACK]
+   *   **NAME** => The name of the transaction. Only used in two-phase commit.
+   *   **WRITE_COUNT** => How many writes this transaction is making.
+   *   **LOCK_COUNT** => The number of row locks this transaction is holding.
+   *   **TIMEOUT_SEC** => The timeout period, in seconds, for this transaction.
+   *   **WAITING_TXN_ID** => The RocksDB ID of the transaction this transaction is waiting on.
+   *   **IS_REPLICATION** => Is this a replication thread.
+   *   **SKIP_TRX_API** => Is this a replication thread which skips RocksDB's transaction/locking layer.
+   *   **READ_ONLY** => Is a read-only transaction.
+   *   **HAS_DEADLOCK_DETECTION** => Does this transaction attempt to detect deadlocks.
+   *   **NUM_ONGOING_BULKLOAD** => Number of bulkloads this transaction is processing.
