@@ -352,7 +352,7 @@ WHERE INDEX_NUMBER =
 ```
 
    *   **TRANSACTION_ID** => the RocksDB assigned transaction id
-   *   **STATE* => The state of the RocksDB transaction. One of [STARTED, AWAITING_PREPARE, PREPARED, AWAITING_COMMIT, COMMITED, AWAITING_ROLLBACK, ROLLEDBACK]
+   *   **STATE** => The state of the RocksDB transaction. One of [STARTED, AWAITING_PREPARE, PREPARED, AWAITING_COMMIT, COMMITED, AWAITING_ROLLBACK, ROLLEDBACK]
    *   **NAME** => The name of the transaction. Only used in two-phase commit.
    *   **WRITE_COUNT** => How many writes this transaction is making.
    *   **LOCK_COUNT** => The number of row locks this transaction is holding.
