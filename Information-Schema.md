@@ -294,7 +294,6 @@ WHERE INDEX_NUMBER =
 
 #rocksdb_lock
 
-
 > `information_schema.rocksdb_lock` holds information about row locks currently being held by rocksdb. The output below shows a MyRocks server being hit with 20 clients from mysqlslap.
 
 ```
@@ -314,9 +313,9 @@ WHERE INDEX_NUMBER =
 |                0 |         428663 | 0000010a000000000000003b |
 +------------------+----------------+--------------------------+
 ```
-   *   **COLUMN_FAMILY_ID** => the column family id to which the lock applies
-   *   **TRANSACTION_ID** => the id of the Rocksdb transaction holding the lock
-   *   **KEY** => the key value being locked
+   *   **COLUMN_FAMILY_ID** => the column family id to which the lock applies.
+   *   **TRANSACTION_ID** => the id of the Rocksdb transaction holding the lock.
+   *   **KEY** => the key value being locked.
 
 #rocksdb_trx
 
@@ -351,7 +350,7 @@ WHERE INDEX_NUMBER =
 +----------------+---------+------+-------------+------------+-------------+----------------+----------------+--------------+-----------+------------------------+----------------------+
 ```
 
-   *   **TRANSACTION_ID** => the RocksDB assigned transaction id
+   *   **TRANSACTION_ID** => the RocksDB assigned transaction id.
    *   **STATE** => The state of the RocksDB transaction. One of [STARTED, AWAITING_PREPARE, PREPARED, AWAITING_COMMIT, COMMITED, AWAITING_ROLLBACK, ROLLEDBACK]
    *   **NAME** => The name of the transaction. Only used in two-phase commit.
    *   **WRITE_COUNT** => How many writes this transaction is making.
