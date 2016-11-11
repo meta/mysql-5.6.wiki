@@ -14,7 +14,8 @@ collation-server=latin1_bin (or utf8_bin, binary)
 log-bin
 binlog-format=ROW
 ```
-Currently, it is not allowed to enable both InnoDB and RocksDB storage engines at the same time, because it is hard to make it work in production.
+
+If you want to use both InnoDB and MyRocks within the same instance, set "allow-multiple-engines" and remove "skip-innodb" in my.cnf. Using mixed storage engines is not recommended in production, because it is not really transactional. But it is ok for experimental purposes.
 
 Statement based binary logging is allowed on replication slave, but not on master. This is because MyRocks does not support next-key locking.
 
