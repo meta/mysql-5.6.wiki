@@ -81,17 +81,18 @@ cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system \
 ```
 -DCMAKE_C_COMPILER=clang -DCMAKE_CXX_COMPILER=clang++
 ```
-# Adding compression libraries
-RocksDB itself supports multiple compression algorithms. By default, MyRocks only links Zlib.
-You can add Snappy, BZip2, LZ4, and ZSTD libraries. You need to set environment variables to support them at compile time.
+# Adding support for compression libraries
+
+RocksDB itself supports multiple compression algorithms. By default, MyRocks only links with Zlib. You can add support for Snappy, BZip2, LZ4, and ZSTD libraries as well. You will need to know where a static library (`.a` file) for a particular compression algorithm is located and then set an environment variable to require including the library at a compile time.
+
+Let's look at an example which assumes that we want to use Snappy. We know that `libsnappy.a` is located under `/usr/lib/x86_64-linux-gnu` and therefore we'll set `WITH_SNAPPY` as follows:
+
 ```
-# assume libsnappy.a is located at /usr/lib/
-export WITH_SNAPPY=/usr
+export WITH_SNAPPY=/usr/lib/x86_64-linux-gnu
 cmake ...
 make ...
 ```
-You need to set WITH_BZ2, WITH_LZ4, WITH_ZSTD to support BZip2, LZ4, and ZSTD.
-
+In a similar manner you can set `WITH_BZ2`, `WITH_LZ4`, and `WITH_ZSTD` to support BZip2, LZ4, and ZSTD.
 
 # Running mtr tests
 ```
