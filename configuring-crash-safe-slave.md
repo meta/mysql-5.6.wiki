@@ -11,6 +11,10 @@ relay_log_recovery=1
 gtid_mode=ON
 enforce_gtid_consistency=ON
 slave_gtid_mode=[ON | OPTIMIZED]
+sync-binlog=0
+rocksdb-flush-log-at-trx-commit=2
+rocksdb-enable-2pc=0
+rocksdb-wal-recovery-mode=2
 ```
 
 When not using GTID
@@ -19,8 +23,10 @@ When not using GTID
 log-bin
 relay_log_recovery=1
 relay_log_info_repository=TABLE
+sync-binlog=0
+rocksdb-flush-log-at-trx-commit=2
+rocksdb-enable-2pc=0
+rocksdb-wal-recovery-mode=2
 ```
-
-In both cases, do not change rocksdb_wal_recovery_mode from default value (2).
 
 With GTID enabled, Facebook MySQL stores GTID information into a new system table mysql.slave_gtid_info, and it does not use mysql.slave_relay_log_info table. These tables are created automatically by mysql_install_db.
