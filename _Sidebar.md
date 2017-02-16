@@ -22,6 +22,7 @@ MyRocks
     * [[my.cnf settings | my.cnf-tuning]]
     * [[Data loading | data-loading]]
     * [[Schema Design | schema-design]]
+    * [[Faster Deletes | Faster-Deletes]]
     * [[Read Free Replication | Read-Free-Replication]]
 * Monitoring
     * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
