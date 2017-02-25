@@ -19,6 +19,14 @@ If you want to use both InnoDB and MyRocks within the same instance, set "allow-
 
 Statement based binary logging is allowed on replication slave, but not on master. This is because MyRocks does not support next-key locking.
 
+In addition you may want to set some of the following settings (note - this is not exhaustive):
+```
+datadir=<location_for_data_files>
+socket=<socket_file>
+port=<port>
+sql_mode=<mode1>[,<mode2>]
+```
+
 ### Initialize database with mysql_install_db
 ```
 mysql_install_db --defaults-file=/path/to/my.cnf
