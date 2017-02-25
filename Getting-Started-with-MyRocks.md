@@ -9,7 +9,7 @@ rocksdb
 default-storage-engine=rocksdb
 skip-innodb
 default-tmp-storage-engine=MyISAM
-collation-server=latin1_bin (or utf8_bin, binary)
+collation-server=latin1_bin #(or utf8_bin, binary)
 
 log-bin
 binlog-format=ROW
