@@ -55,6 +55,9 @@ Here is an example.
     ) ENGINE=RocksDB DEFAULT COLLATE=latin1_bin; 
 ```
 The example shows some important features and limitations in MyRocks. For limitations, please read [[MyRocks Limitations | MyRocks-limitations]] for details. 
-* MyRocks data is stored in RocksDB, per index basis. RocksDB internally allocates "Column Family" to store indexes. By default, all data is stored into "default" column family. You can change column family by setting index comment. In this example, Primary Key is stored into "cf_link_pk" column family, and id1_type index data is stored into 'rev:cf_link_id1_type' column family.
-* MyRocks has a feature called "Reverse Column Family". Reverse Column Family is useful if the index is mainly used for descending scan (ORDER BY .. DESC). You can configure Reverse Column Family by setting "rev:" before the column family name. In this example, id1_type belongs to Reverse Column Family. 
+
+### Interpretation of `COMMENT` associated with key definitions
+
+* MyRocks data is stored in RocksDB, per index basis. RocksDB internally allocates a [column family](https://github.com/facebook/rocksdb/wiki/Column-Families) to store indexes. By default all data is stored into `default` column family. You can change the column family by setting index's `COMMENT` description. In the example above, the primary key is stored into `cf_link_pk` column family, and `id1_type` index data is stored into `rev:cf_link_id1_type` column family.
+* MyRocks has also a feature called reverse column family. Reverse column family is useful if the index is mainly used for descending scan (`ORDER BY ... DESC`). You can configure reverse column family by setting `rev:` before the column family name. In this example, `id1_type` belongs to a reverse column family. 
 
