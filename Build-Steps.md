@@ -40,7 +40,7 @@ libssl-dev liblz4-dev gdb git
 
 If you intend to run MTR tests, they use python and DBD::MySQL, so you'll need:
 ```
-sudo apt-get install -y python
+sudo apt-get install -y python python-mysqldb
 sudo apt-get install -y libdbd-mysql libdbi-perl libdbd-mysql-perl
 ```
 
