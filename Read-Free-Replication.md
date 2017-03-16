@@ -113,4 +113,6 @@ mysql> select i1 from t where i1=100;
 1 row in set (0.00 sec)
 ```
 
-Similar to Read Free Replication, using Skip Unique Checks (`set unique_checks=OFF`) should be safe on a slave if no other modifications are allowed on the slave.  If changes (other than replication) are allowed on the slave, it would be possible to get incorrect data on the slave.  Turning on Skip Unique Checks on a master is not recommended unless you know with 100% certainty that the data being inserted does not already exist.
+There is a similar mysql system variable 'unique_checks' supported by MyRocks which some users my find useful. Disabling this session variable (`set unique_checks=OFF`) will disable unique checks for the given session. This system variable is also propagated through the replication stream meaning the slave will also skip unique checks which can reduce replication lag on large transactions like bulk loading.
+
+Similar to Read Free Replication, using Skip Unique Checks should be safe on a slave if no other modifications are allowed on the slave.  If changes (other than replication) are allowed on the slave, it would be possible to get incorrect data on the slave. Turning on Skip Unique Checks on a master is not recommended unless you know with 100% certainty that the data being inserted does not already exist.
