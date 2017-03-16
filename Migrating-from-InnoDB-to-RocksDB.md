@@ -20,5 +20,5 @@ To speed the loading process on the destination, it is recommended to use the fo
 * --rocksdb_base_background_compactions=12
 ```
 
-Note the above options are safe in migration scenarios. It is *not* recommended to use them elsewhere, as the options make assumptions such as primary key ordering for bulk loading, and no duplicate data.  See (Data loading)[https://github.com/facebook/mysql-5.6/wiki/data-loading] for more details, and important information on how to drastically improve load speed for Primary Keys using bulk load and Secondary Keys using [fast secondary index creation](https://github.com/facebook/mysql-5.6/commit/5908823ef8ee4d49990dceb54864e88cf11b618f).
+> **IMPORTANT:** The above options are safe in migration scenarios. It is *not* recommended to use them elsewhere, as the options make assumptions such as primary key ordering for bulk loading, and no duplicate data.  See [Data loading](https://github.com/facebook/mysql-5.6/wiki/data-loading) for more details, and important information on how to drastically improve load speed for Primary Keys using bulk load and Secondary Keys using [fast secondary index creation](https://github.com/facebook/mysql-5.6/commit/5908823ef8ee4d49990dceb54864e88cf11b618f).
 
