@@ -1,4 +1,4 @@
-Currently, fb-mysql supports running only one storage engine at a time. There is no online migration framework to move data between storage engines. Users need to dump logical data from source MySQL server with InnoDB engine and load it to destination MySQL server with RocksDB engine. This can be achieved via a utility such as (mysqldump)[https://github.com/facebook/mysql-5.6/wiki/Logical-backup-with-mysqldump].
+Currently, fb-mysql supports running only one storage engine at a time. There is no online migration framework to move data between storage engines. Users need to dump logical data from source MySQL server with InnoDB engine and load it to destination MySQL server with RocksDB engine. This can be achieved via a utility such as [mysqldump](https://github.com/facebook/mysql-5.6/wiki/Logical-backup-with-mysqldump).
 
 The rough outline of the process is:
 * Copy all the database and table schema from source to destination
