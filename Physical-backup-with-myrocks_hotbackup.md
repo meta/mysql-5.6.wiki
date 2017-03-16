@@ -9,9 +9,10 @@ Here is an example usage.
 ```
 
 ## How it works
-* myrocks_hotbackup is a tiny script (~500 lines), written in Python. It's located at scripts/myrocks_hotbackup.
+* myrocks_hotbackup is a tiny script (~700 lines), written in Python. It's located at scripts/myrocks_hotbackup.
 * myrocks_hotbackup supports streaming backup, which is similar to xtrabackup. With streaming backup, you can easily send backups to remote servers via other transfer protocols such as SSH.
-* myrocks_hotbackup instructs MyRocks to create a checkpoint -- consistent snapshot via hard links. Hard links are stored at --checkpoint_dir. Then myrocks_hotbackup starts sending files under --checkpoint_dir. MyRocks must have write access under --checkpoint_dir.
+* myrocks_hotbackup supports tar and WDT (https://github.com/facebook/wdt).
+* myrocks_hotbackup instructs MyRocks to create a checkpoint -- consistent snapshot via hard links. Hard links are stored at --checkpoint_dir, so it is important for --checkpoint_dir to be on the same filesystem as the --rocksdb_datadir directory. Then myrocks_hotbackup starts sending files under --checkpoint_dir. MyRocks must have write access under --checkpoint_dir.
 * myrocks_hotbackup renews checkpoint every --interval seconds. We call it "Rolling Checkpoints". When renewing a checkpoint, myrocks_hotbackup discards old checkpoint then sending files from new checkpoint. myrocks_hotbackup remembers files sent and skips sending same file multiple files. Rolling Checkpoints has the following advantages.
 
 1. Total checkpoint size is limited. If creating a checkpoint at starting backup then keeping it until backup ends, checkpoint size might become huge because old SST files remain after multiple compaction.
