@@ -2,10 +2,11 @@ Currently, fb-mysql supports running only one storage engine at a time. There is
 
 The rough outline of the process is:
 * Copy all the database and table schema from source to destination
-* Dump each table to a file using "SELECT INTO OUTFILE"
-* Send the files to the destination and load them using "LOAD DATA INFILE"
+* Dump each table to a file using "`SELECT INTO OUTFILE`"
+* Send the files to the destination and load them using "`LOAD DATA INFILE`"
 
 To speed the loading process on the destination, it is recommended to use the following options:
+```
 * --sql_log_bin=0
 * --foreign_key_checks=0
 * --unique_checks=0
@@ -17,6 +18,7 @@ To speed the loading process on the destination, it is recommended to use the fo
 * --rocksdb_max_background_flushes=12
 * --rocksdb_max_background_compactions=12
 * --rocksdb_base_background_compactions=12
+```
 
-Note the above options are safe in migration scenarios. It is *not* recommended to use them elsewhere, as the options make assumptions such as primary key ordering for bulk loading, and no duplicate data.  See (Data loading)[https://github.com/facebook/mysql-5.6/wiki/data-loading] for in-depth explanations.
+Note the above options are safe in migration scenarios. It is *not* recommended to use them elsewhere, as the options make assumptions such as primary key ordering for bulk loading, and no duplicate data.  See (Data loading)[https://github.com/facebook/mysql-5.6/wiki/data-loading] for more details, and important information on how to drastically improve load speed for Primary Keys using bulk load and Secondary Keys using [fast secondary index creation](https://github.com/facebook/mysql-5.6/commit/5908823ef8ee4d49990dceb54864e88cf11b618f).
 
