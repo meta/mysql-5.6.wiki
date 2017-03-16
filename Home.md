@@ -5,7 +5,7 @@ Our repository and changes are based on top of [MySQL 5.6](https://github.com/my
 ## MyRocks (MySQL on RocksDB)
 [RocksDB](https://github.com/facebook/rocksdb) is a LSM database optimized for Flash storage.  It uses much less space, and has a much smaller write volume (write amplification) with small read penalty compared to a B+ tree database implementation such as InnoDB. The [MyRocks](https://github.com/facebook/mysql-5.6/wiki/Getting-Started-with-MyRocks) project adds a new storage engine into MySQL backed by RocksDB.
 
-[MyRocks Tutorial slides](http://www.slideshare.net/matsunobu/myrocks-deep-dive) (at Percona Live 2016) are also available.
+More background information can be found in [MyRocks Tutorial slides](http://www.slideshare.net/matsunobu/myrocks-deep-dive) (at Percona Live 2016) and [here](https://github.com/facebook/mysql-5.6/wiki/MyRocks-advantages-over-InnoDB) is a summary of advantages of MyRocks vs InnoDB.
 
 ## DocStore
 DocStore is a JSON-styled document database built using MySQL. At the foundation we are enhancing MySQL to support efficient storage and querying of document data.
