@@ -1,1 +1,3 @@
-MyRocks (RocksDB-based storage engine plugin) code follows the baseline [MySQL Coding Conventions](http://dev.mysql.com/doc/internals/en/coding-guidelines.html), with several refinements (see `/storage/rocksdb/README` file for details).
+The coding conventions for the MyRocks code in `storage/rocksdb/` is based on the default clang format with a few minor changes.  The file `storage/rocksdb/.clang-format` describes conventions and can be integrated with Vim or Emacs as described [here](http://releases.llvm.org/3.6.0/tools/clang/docs/ClangFormat.html#vim-integration).
+
+All code outside of `storage/rocksdb/` should follow the [MySQL Coding Conventions](http://dev.mysql.com/doc/internals/en/coding-guidelines.html).
