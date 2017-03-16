@@ -7,11 +7,13 @@ The subset of platforms we officially support is following:
 
 Compiler toolsets we verify our builds internally are the following:
 
-* gcc 4.8.1
 * gcc 4.9.0
 * gcc 5.4.0
 * gcc 6.1.0
 * Clang 3.9.0
+
+Note: We no longer test against gcc 4.8.1 internally but support its use externally.
+
 
 Best effort is made to support the following OS-s:
 
