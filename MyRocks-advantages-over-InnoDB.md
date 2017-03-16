@@ -1,7 +1,7 @@
 InnoDB is general purpose, very robust, and the most widely used open source relational database in the world. InnoDB works great on most workloads, but there are some use cases where MyRocks can outperform. MyRocks does not intend to beat InnoDB for all workload types.
 In this page, I describe MyRocks advantages compared to InnoDB.
 
-## MyRocks space is much smaller than InnoDB
+## MyRocks requires less storage space than InnoDB
 If you run databases on disks, space doesn’t matter much. But if you run on flash, reducing space is very important because per GB cost is much higher than HDD.
 
 InnoDB has some issues when you try to reduce space. First, InnoDB uses B+Tree index. B+Tree indexes get fragmented if not inserted sequentially. It is not uncommon that fragmentation increases 30~50% additional space.
@@ -59,9 +59,6 @@ Fig 5: Write Amplification in InnoDB
 
 ![Write amplification in RocksDB](https://drive.google.com/uc?id=0B1lu97m8-haWcm01T1k0TGNmeUk)
 Fig 6: Write Amplification in MyRocks
-
-## Fewer random writes than InnoDB
-To be written
 
 ## Linkbench Result
 * 1.5B IDs, 32 query threads, 48 hour run, flash storage
