@@ -4,17 +4,18 @@ A large number of the parameters which can be used to tune RocksDB have been exp
 The following is a list of parameters which MyRocks currently supports.
 
 * **rocksdb** : Enables or disables the MyRocks plugin.
-* **rocksdb-WAL-size-limit-MB** : Sets the limit on the total size of the archived write ahead log (WAL) files.
-* **rocksdb-WAL-ttl-seconds** : Sets a limit on the max time an archived WAL file is retained.
+* **rocksdb-access-hint-on-compaction-start** : Specify the file access pattern once a compaction is started, applied to all input files of a compaction.
 * **rocksdb-advise-random-on-open** : Sets a hint of random access to the filesystem when a data file is opened.
+* **rocksdb_allow_concurrent_memtable_write** : If enabled, allows multi-writers to update memtables in parallel. Details/limitations [here](https://github.com/facebook/rocksdb/blob/master/include/rocksdb/options.h#L749-L757).
 * **rocksdb-allow-mmap-reads** : Allow the OS to mmap a data file for reads.
 * **rocksdb-allow-mmap-writes** : Allow the OS to mmap a data file for writes.
-* **rocksdb-allow-os-buffer** : Allow the OS to perform buffered reads.
+* **rocksdb-base-background-compactions** : Suggested number of concurrent background compaction jobs, submitted to the default LOW priority thread pool in RocksDB.
+* **rocksdb-blind-delete-primary-key** : Deleting rows by primary key lookup, without reading rows.  This only works on tables without secondary keys, as it executes the delete without calling `GetForUpdate()`.
 * **rocksdb-background-sync** : Enables MyRocks to issue fsyncs for the WAL files every second. If WAL files are sync'ed on every commits, then enabling this option is redundant.
 * **rocksdb-block-cache-size** : Size of the LRU block cache in RocksDB. This memory is reserved for the block cache, which is in addition to any filesystem caching that may occur.
 * **rocksdb-block-restart-interval** : Number of keys for each set of delta encoded data.
 * **rocksdb-block-size** : Size of the data block for reading sst files.
-* **rocksdb-block-size-deviation
+* **rocksdb-block-size-deviation** : If the percentage of free space in the current data block (size specified in `rocksdb-block-size`) is less than this amount, close the block (and write record to new block).   
 * **rocksdb-bulk-load** : When set, MyRocks will ignore checking keys for uniqueness or acquiring locks during transactions. This option should only be used when the application is certain there are no row conflicts, such as when setting up a new MyRocks instance from an existing MySQL dump.
 * **rocksdb-bulk-load-size** : Sets the number of keys to accumulate before committing them to the storage engine during bulk loading.
 * **rocksdb-bytes-per-sync** : Enables the OS to sync out file writes as data files are created.
@@ -23,17 +24,19 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-cfstats** : Enables the Information Schema ROCKSDB_CFSTATS for showing column family statistics.
 * **rocksdb-checksums-pct** : Sets the percentage of rows to calculate and set MyRocks checksums.
 * **rocksdb-collect-sst-properties** : Enables collecting statistics of each data file for improving optimizer behavior.
+* **rocksdb-commit-in-the-middle** : Commit rows implicitly every `rocksdb-bulk-load-size`, during bulk load/insert/update/deletes.
 * **rocksdb-compact-cf** : Triggers a manual compaction within RocksDB of a specific column family.
+* **rocksdb-compaction-readahead-size** : When non-zero, bigger reads are performed during compaction.  Useful if running RocksDB on spinning disks, compaction will do sequential instead of random reads.
 * **rocksdb-compaction-sequential-deletes** : Enables triggering of compaction when the number of delete markers in a data file exceeds a certain threshold. Depending on workload patterns, RocksDB can potentially maintain large numbers of delete markers and increase latency of all queries.
+* **rocksdb-compaction-sequential-deletes-count-sd** : If enabled, factor in single deletes as part of `rocksdb-compaction-sequential-deletes`.
 * **rocksdb-compaction-sequential-deletes-file-size** : Threshold to trigger compaction if the number of sequential keys that are all delete markers exceed this value. While this compaction helps reduce request latency by removing delete markers, it can increase write rates of RocksDB.
 * **rocksdb-compaction-sequential-deletes-window** : Threshold to trigger compaction if, within a sliding window of keys, there exists this parameter's number of delete marker.
+* **rocksdb-create-checkpoint** : Creates a RocksDB checkpoint in the specified directory.
 * **rocksdb-create-if-missing** : Allows creating the RocksDB database if it does not exist.
 * **rocksdb-create-missing-column-families** : Allows creating new column families if they did not exist.
 * **rocksdb-datadir** : Directory to store the data files in.
 * **rocksdb-db-write-buffer-size** : Size of the memtable used to store writes within RocksDB. This is the size per column family. Once this size is reached, a flush of the memtable to persistent media occurs.
-* **rocksdb-dbstats** : Enables the Information Schema plugin ROCKSDB_DBSTATS for showing database statistics.
-* **rocksdb-ddl** : Enables the Information Schema plugin ROCKSDB_DDL for showing MyRocks' data dictionary structure.
-* **rocksdb-debug-optimizer-n-rows** : Test only to simulate number of rows returned via table range size approximation.
+* **rocksdb-deadlock-detect** : Enables deadlock detection in RocksDB.
 * **rocksdb-debug-optimizer-no-zero-cardinality** : Test only to prevent MyRocks from calculating cardinality
 * **rocksdb-default-cf-options** : Describes the default set of column family options for RocksDB.
 * **rocksdb-delete-obsolete-files-period-micros** : The periodicity of when obsolete files get deleted, but does not affect files removed through compaction.
