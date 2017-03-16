@@ -39,11 +39,21 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-deadlock-detect** : Enables deadlock detection in RocksDB.
 * **rocksdb-debug-optimizer-no-zero-cardinality** : Test only to prevent MyRocks from calculating cardinality
 * **rocksdb-default-cf-options** : Describes the default set of column family options for RocksDB.
+* **rocksdb_delayed_write_rate** : When RocksDB hits the soft limits/thresholds for writes, such as soft_pending_compaction_bytes_limit being hit, or level0_slowdown_writes_trigger being hit, RocksDB will slow the write rate down to the value of this parameter as bytes/second. If this is set to 16 * 1024 * 1024, then it is treated as 16MB/second.
 * **rocksdb-delete-obsolete-files-period-micros** : The periodicity of when obsolete files get deleted, but does not affect files removed through compaction.
-* **rocksdb-disableDataSync** : Set to disable sync'ing of data for RocksDB's metadata structures, such as the manifest and data files. Good for bulk loading.
+* **rocksdb-enable-2pc** : Enables two phase commit for MyRocks transactions. Otherwise, the prepare phase is skipped.
+* **rocksdb-enable-bulk-load-api** : Enables using the SSTFileWriter feature in RocksDB, which bypasses the memtable, but this requires keys to be inserted into the table in either ascending or descending order. If disabled, bulk loading uses the normal write path via the memtable and does not keys to be inserted in any order.
 * **rocksdb-enable-thread-tracking** : Set to allow RocksDB to track the status of threads accessing the database.
-* **rocksdb-error-if-exists** : If set, reports an error if an existing databae already exists.
+* **rocksdb_enable_write_thread_adaptive_yield** : Set to allow RocksDB write batch group leader to wait up to the max time allowed before blocking on a mutex, allowing an increase in throughput for concurrent workloads.
+* **rocksdb-error-if-exists** : If set, reports an error if an existing database already exists.
+* **rocksdb_flush_log_at_trx_commit** : Sync'ing on transaction commit similar to innodb_flush_log_at_trx_commit.
+    * 0 : never sync
+    * 1 : always sync
+    * 2 : sync based on a timer controlled via rocksdb_background_sync
+* **rocksdb_flush_memtable_on_analyze** : When analyze table is run, determines of the memtable should be flushed so that data in the memtable is also used for calculating stats.
+* **rocksdb_force_compute_memtable_stats** : When enabled, also include data in the memtables for index statistics calculations used by the query optimizer. Greater accuracy, but requires more cpu.
 * **rocksdb-force-flush-memtable-now** : Triggers MyRocks to flush the memtables out to the data files.
+* **rocksdb_force_index_records_in_range** : When force index is used, a non-zero value here will be used as the number of rows to be returned to the query optimizer when trying to determine the estimated number of rows.
 * **rocksdb-global-info** : Enables the Information Schema ROCKSDB_GLOBAL_INFO plugin for reporting data dictionary information.
 * **rocksdb-hash-index-allow-collision** : Enables RocksDB to allow hashes to collide (uses less memory). Otherwise, the full prefix is stored to prevent hash collisions.
 * **rocksdb-index-file-map** : Enables the Information Schema ROCKSDB_INDEX_FILE_MAP plugin for showing the list of sst data files in RocksDB.
@@ -51,9 +61,11 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-info-log-level** : Sets the log level for printing of log messages.
 * **rocksdb-is-fd-close-on-exec** : Disables the child process from inheriting open file handles.
 * **rocksdb-keep-log-file-num** : Sets the maximum number of info LOG files to keep around.
+* **rocksdb-lock-scanned-rows** : If enabled, rows that are scanned during `UPDATE` remain locked even if they have not been updated.
 * **rocksdb-lock-wait-timeout** : Sets the number of seconds MyRocks will wait to acquire a row lock before aborting the request. 
 * **rocksdb-log-file-time-to-roll** : Sets the number of seconds a info LOG file captures before rolling to a new LOG file.
 * **rocksdb-manifest-preallocation-size** : Sets the number of bytes to preallocate for the MANIFEST file in RocksDB and reduce possible random I/O on XFS. MANIFEST files are used to store information about column families, levels, active files, etc.
+* **rocksdb_master_skip_tx_api** : Skips acquiring row locks in a transaction when running on the master. This can significantly improve performance, but only if the application can guarantee the rows are never modified by concurrent transactions. Otherwise, the database can become corrupted and inconsistent.
 * **rocksdb-max-background-compactions** : Sets the number of concurrent background compaction threads.
 * **rocksdb-max-background-flushes** : Sets the number of concurrent background memtable flush threads.
 * **rocksdb-max-log-file-size** : Sets the maximum size on the info LOG files.
