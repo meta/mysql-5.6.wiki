@@ -5,7 +5,7 @@ MyRocks supports both shared and exclusive row locks. MyRocks uses the lock mana
 * `SELECT ... FOR UPDATE`
 * `SELECT ... LOCK IN SHARE MODE`
 
-Once a mysql client acquires a row lock, it can block other mysql clients from modifying the row.
+Once a mysql client acquires an exclusive row lock, it can block other mysql clients from modifying the row.
 
 The locks are held for the duration of the transaction. Once the transaction is committed or rolled back, the locks are all released.
 
