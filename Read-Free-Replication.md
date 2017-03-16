@@ -113,4 +113,4 @@ mysql> select i1 from t where i1=100;
 1 row in set (0.00 sec)
 ```
 
-Similar to Read Free Replication, using Skip Unique Checks should be safe on a slave if no other modifications are allowed on the slave.  If changes (other than replication) are allowed on the slave, it would be possible to get incorrect data on the slave.  Turning on Skip Unique Checks on a master is not recommended unless you know with 100% certainty that the data being inserted does not already exist.
+Similar to Read Free Replication, using Skip Unique Checks (`set unique_checks=OFF`) should be safe on a slave if no other modifications are allowed on the slave.  If changes (other than replication) are allowed on the slave, it would be possible to get incorrect data on the slave.  Turning on Skip Unique Checks on a master is not recommended unless you know with 100% certainty that the data being inserted does not already exist.
