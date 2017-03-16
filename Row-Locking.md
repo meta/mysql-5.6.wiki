@@ -11,7 +11,7 @@ The locks are held for the duration of the transaction. Once the transaction is 
 
 # Skipping Row Locks
 
-Row locking and unique key checking can be disabled via the system variable `rocksdb_skip_unique_check` for a particular client. This can be an increase in performance for clients that are bulk loading a new table and can guarantee there are no conflicts between the data being inserted and the existing data within the database. However, it can result in corrupted tables and indexes if used improperly.
+Row locking and unique key checking can be disabled via the system variable `unique_check=0` for a particular client. This can cause an increase in performance for clients that are bulk loading a new table. Any duplicate keys inserted while unique checks is disabled will result in the conflicting row being updated. Use of this option should be cautions as it can result in corrupted tables and indexes if used improperly.
 
 # Gap Locks
 
