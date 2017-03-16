@@ -24,6 +24,7 @@ MyRocks
     * [[Schema Design | schema-design]]
     * [[Faster Deletes | Faster-Deletes]]
     * [[Read Free Replication | Read-Free-Replication]]
+    * [[Column Families on Partitioned Tables | Column-Families-on-Partitioned-Tables]]
 * Monitoring
     * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
     * [[New server status returned | New-mysqld-server-status]]
