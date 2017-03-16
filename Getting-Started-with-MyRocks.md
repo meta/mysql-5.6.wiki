@@ -63,4 +63,4 @@ The example highlights some important features and limitations in MyRocks. For m
 
 * MyRocks has also a feature called reverse column family. Reverse column family is useful if the index is mainly used for descending scan (`ORDER BY ... DESC`). You can configure reverse column family by setting `rev:` before the column family name. In this example, `id1_type` belongs to a reverse column family.
 
-* For a given table, MyRocks supports storing column families on a per partition basis.  More information on that [[ here | Column Families on Partitioned Tables ]]   
+* For a given table, MyRocks supports storing column families on a per partition basis.  More information on how to specify the column families is in [[ Column Families on Partitioned Tables | Column Families on Partitioned Tables ]]   
