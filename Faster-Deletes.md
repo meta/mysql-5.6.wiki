@@ -21,11 +21,11 @@ With the `rocksdb-blind-delete-primary-key` session variable enabled, MyRocks sk
 
 For example, Blind Delete is not enabled on `DELETE .. WHERE id < 10`. If Blind Delete is not enabled, MyRocks just does traditional deletes instead (looking up rows and issuing deletes if rows exist).
 
-If there are many known primary keys to delete, you can get very high delete throughput by combining rocksdb-blind-delete-primary-key and rocksdb-master-skip-tx-api session variables. Bulk Delete syntax is highly recommended to eliminate query parsing overhead (i.e. DELETE FROM t WHERE id IN (1, 2, 3, 4, 5, 6, ...., 10000)).
+If there are many known primary keys to delete, you can get very high delete throughput by combining `rocksdb-blind-delete-primary-key` and `rocksdb-master-skip-tx-api` session variables. Bulk Delete syntax is highly recommended to eliminate query parsing overhead (i.e. `DELETE FROM t WHERE id IN (1, 2, 3, 4, 5, 6, ...., 10000)`).
 
 With Blind Deletes, you need to be careful not to execute Deletes for the same primary keys multiple times. MyRocks no longer checks if keys exist or not, and just issues Deletes for the given primary keys. If you execute Delete for the same key many times, it will generate many tombstones in RocksDB and it may slow down read performance. On slaves, you will need to configure Read Free Replication so that multiple deletes for the same key don't stop replication.
 
 ### Implicit commits on range deletes
 
-If you want to delete lots of rows and primary keys are not known, rocksdb-commit-in-the-middle session variable is helpful. With this session variable enabled, MyRocks implicitly commits transactions every 1000 (configurable as `rocksdb_bulk_load_size`) rows. In general, modifying too many rows within single transaction causes performance and memory consumption issues. By implicitly committing transactions, bulk modification operations by single query can be a lot easier.
+If you want to delete lots of rows and primary keys are not known, `rocksdb-commit-in-the-middle` session variable is helpful. With this session variable enabled, MyRocks implicitly commits transactions every 1000 (configurable as `rocksdb_bulk_load_size`) rows. In general, modifying too many rows within single transaction causes performance and memory consumption issues. By implicitly committing transactions, bulk modification operations by single query can be a lot easier.
 If statements fail, rows can be partially committed. So you should not enable this variable if you can't safely run statements repeatedly.
