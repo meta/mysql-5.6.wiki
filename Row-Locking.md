@@ -1,11 +1,11 @@
 # Row Locks
 
-Only exclusive row locks are supported by MyRocks. MyRocks uses the lock manager from the RocksDB library to support locking rows during updates within a transaction. `INSERT` and `UPDATE` statements automatically acquire exclusive row locks. These locks can also be acquired via
+MyRocks supports both shared and exclusive row locks. MyRocks uses the lock manager from the RocksDB library to support locking rows during updates within a transaction. `INSERT` and `UPDATE` statements automatically acquire exclusive row locks. These locks can also be acquired via
 
 * `SELECT ... FOR UPDATE`
 * `SELECT ... LOCK IN SHARE MODE`
 
-Once a mysql client acquires a row lock, it can block other mysql clients from modifying the row. However, there are some differences in record locking behavior from other storage engines. Since only exclusive locks are supported, two clients trying to acquire read locks via `SELECT ... LOCK IN SHARE MODE` will result in one client failing to lock the row.
+Once a mysql client acquires a row lock, it can block other mysql clients from modifying the row.
 
 The locks are held for the duration of the transaction. Once the transaction is committed or rolled back, the locks are all released.
 
