@@ -17,4 +17,4 @@ New performance data and statistics information have been added to the InnoDB st
 Support for features such as defragmentation and compression in InnoDB.
 
 ## Reporting bugs and asking for help
-If you will run into any issues then please use [these guidelines] (https://github.com/facebook/mysql-5.6/wiki/Reporting-bugs-and-asking-for-help) to report bugs and ask for help.
+If you will run into any issues then please use [these guidelines](https://github.com/facebook/mysql-5.6/wiki/Reporting-bugs-and-asking-for-help) to report bugs and ask for help.
