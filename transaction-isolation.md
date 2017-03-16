@@ -13,16 +13,16 @@ Due to the way MyRocks implements these transaction isolation levels, there will
 1. MyRocks attempts to delay the point at which it takes a snapshot as long as possible.  The affects of this will show up in _Repeatable read_ mode.  In some database systems the transaction can only see changes that occurred before the transaction started.  In MyRocks we delay the start of the snapshot until the first data is read, which occurs sometime after the transaction starts.  That means that the following scenario may get different results.
 
     ````
-    <client 1>                               |   <client 2>
-    CREATE TABLE t1(pk INT PRIMARY KEY);     |
-    INSERT INTO t1 VALUES(1);                |
-    SET SESSION TRANSACTION ISOLATION LEVEL  |
-        REPEATABLE READ;                     |
-                                             |   SET SESSION TRANSACTION ISOLATION LEVEL
-                                             |       REPEATABLE READ;
-    BEGIN                                    |
-                                             |   INSERT INTO t1 VALUES(2);
-    SELECT COUNT(*) FROM t1                  |
+    <client 1>                              | <client 2>
+    CREATE TABLE t1(pk INT PRIMARY KEY);    |
+    INSERT INTO t1 VALUES(1);               |
+    SET SESSION TRANSACTION ISOLATION LEVEL |
+        REPEATABLE READ;                    |
+                                            | SET SESSION TRANSACTION ISOLATION LEVEL
+                                            |     REPEATABLE READ;
+    BEGIN                                   |
+                                            | INSERT INTO t1 VALUES(2);
+    SELECT COUNT(*) FROM t1                 |
     ```
 
     On MyRocks the result will be 2 while on other systems it may be 1.
