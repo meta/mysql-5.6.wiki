@@ -85,23 +85,31 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-seconds-between-stat-computes** : Sets the number of seconds between recomputation of table statistics for the optimizer.
 * **rocksdb-signal-drop-index-thread** : Test only to signal the MyRocks drop index thread.
 * **rocksdb-skip-fill-cache** : Requests MyRocks to skip caching data on read requests.
-* **rocksdb-snapshot-dir** : Triggers RocksDB to create a snapshot of the database at the given directory path. Management of this directory path is left to the application. MyRocks does not maintain this directory path, which could lead to old data files still residing in the filesystem if it is not removed.
 * **rocksdb-stats-dump-period-sec** : Sets the number of seconds to perform a RocksDB stats dump to the info LOG files.
-* **rocksdb-store-checksums** : Enables MyRocks to store checksums in the row data.
 * **rocksdb-strict-collation-check** : Enables MyRocks to check and verify table indexes have the proper collation settings.
 * **rocksdb-strict-collation-exceptions** : Table names that match this list of regex patterns can skip the collation check settings.
 * **rocksdb-table-cache-numshardbits** : Sets the number of table caches within RocksDB.
 * **rocksdb-use-adaptive-mutex** : Enables adaptive mutexes in RocksDB which spins in user space before resorting to the kernel.
 * **rocksdb-use-fsync** : Requires RocksDB to use fsync instead of fdatasync when requesting a sync of a data file.
 * **rocksdb-validate-tables** : Requires MyRocks to verify all of MySQL's .frm files match tables stored in RocksDB.
-* **rocksdb-verify-checksums** : Enables MyRocks to verify checksums on rows that contain checksums.
 * **rocksdb-wal-bytes-per-sync** : Controls the rate at which RocksDB writes out WAL file data.
 * **rocksdb-wal-dir** : Sets the directory to store RocksDB WAL files.
 * **rocksdb-wal-recovery-mode** : Sets RocksDB's level of tolerance when recovering the WAL files after a system crash.
 * **rocksdb-whole-key-filtering** : Enables the bloomfilter to use the whole key for filtering instead of just the prefix. In order for this to be efficient, lookups should use the whole key for matching.
 * **rocksdb-write-disable-wal** : Disables logging data to the WAL files. Useful for bulk loading.
 * **rocksdb-write-ignore-missing-column-families** : If true, then writes to column families that do not exist is ignored by RocksDB.
-* **rocksdb-write-sync** : Enables RocksDB to issue sync requests when flushing data out.
+* **rocksdb_skip_bloom_filter_on_read** : Don't use bloom filter on reads.
+* **rocksdb_skip_unique_check_tables** : Skip unique constraint checking for the specified tables.
+* **rocksdb_store_row_debug_checksums** : Include checksums when writing index/table records.
+* **Include checksums when writing index/table records** : Percentage of entries to sample when collecting statistics about table properties. Specify either 0 to sample everything or percentage.
+* **rocksdb_tmpdir** : Directory for temporary files during DDL operations.
+* **rocksdb_trace_sst_api** : Generate trace output in the log for each call to the SstFileWriter.
+* **rocksdb_unsafe_for_binlog** : Allowing statement based binary logging which may break consistency.
+* **rocksdb_use_direct_reads** : Enable direct IO when opening a file for read/write. This means that data will not be cached or buffered.
+* **rocksdb_use_direct_writes** : Similar to rocksdb_use_direct_reads.
+* **rocksdb_verify_row_debug_checksums** : Verify checksums when reading index/table records.
+* **rocksdb_wal_size_limit_mb** : Maximum size the RocksDB WAL is allow to grow to. When this size is exceeded rocksdb attempts to flush sufficient memtables to allow for the deletion of the oldest log.
+* **rocksdb_wal_ttl_seconds** : No WAL file older than this value should exist.
 
 # InnoDB Server Variables
 <table><tbody>
