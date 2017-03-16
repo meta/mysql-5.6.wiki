@@ -6,7 +6,6 @@ The settings to control these are the following:
 
 * rocksdb-read-free-rpl-tables=\<list_of_tables\> - Turn on the Read Free Replication for the specified list of tables.  This feature needs Row Based Binary Logging.  The binlog_row_image option must be FULL on master.
 * rocksdb_skip_unique_check=\<list_of_tables\> - This allows the unique key check to be skipped when replication is lagging and is used in conjunction with unique_check_lag_threshold/unique_check_lag_reset_threshold.  When these values are set and the lag on a slave goes high enough the system will stop doing unique key checks on the specified tables.
-* rocksdb_debug_skip_unique_check=\<on/off\> - This turns unique key checking on or off for the entire server.  Can be used from both master and slaves.
 
 The \<list_of_tables\> is a comma separated list that can include regular expressions.  For instance to indicate all tables you can use `.*`, or if you want all tables starting with workdb_ you could use `workdb_.*`.
 
