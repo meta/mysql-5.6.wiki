@@ -2,6 +2,7 @@ MyRocks offers different crash safety configuration templates, depending on your
 
 1) Crash Safe on unplanned host restart
 ```
+[mysqld]
 log-bin
 sync-binlog=1
 binlog-order-commit=1
@@ -13,6 +14,7 @@ This is "fully durable" configuration.  MyRocks flushes to both binary logs (bin
 
 2) Crash Safe on unplanned mysqld restart
 ```
+[mysqld]
 log-bin
 sync-binlog=0
 binlog-order-commit=1
@@ -24,6 +26,7 @@ This is "durable" on mysqld restart (i.e. hitting a Segmentaion Fault and restar
 
 3) Crash Safe if you always discard binary logs before restart
 ```
+[mysqld]
 log-bin
 sync-binlog=0
 binlog-order-commit=1
