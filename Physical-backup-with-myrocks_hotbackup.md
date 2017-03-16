@@ -3,9 +3,9 @@ Facebook's MySQL 5.6 includes MyRocks hot backup (online physical backup) tool "
 ## Usage
 Here is an example usage.
 ```
-[src_host]$ myrocks_hotbackup --user=root --password=pw --port=3306 --stream=tar --checkpoint_dir=/data/mysql/backup | ssh -o NoneEnabled=yes dst_host 'tar -xi -C /data/mysql/backup_from_src'
+[src_host]$ myrocks_hotbackup --user=root --password=pw --port=3306 --stream=tar --checkpoint_dir=$backup_dir | ssh -o NoneEnabled=yes dst_host 'tar -xi -C $dst_host_dir/backup_from_src'
 
-[dst_host]$ myrocks_hotbackup --move_back --datadir=/data/mysql/3306 --rocksdb_datadir=/data/mysql/3306/.rocksdb --rocksdb_waldir=/data/mysql/3306 --backup_dir=/data/mysql/backup_from_src
+[dst_host]$ myrocks_hotbackup --move_back --datadir=$datadir --rocksdb_datadir=$datadir/.rocksdb --rocksdb_waldir=$datadir --backup_dir=$dst_host_dir/backup_from_src
 ```
 
 ## How it works
