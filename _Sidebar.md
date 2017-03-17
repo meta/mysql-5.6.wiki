@@ -49,5 +49,4 @@ DocStore
 
 MySQL/InnoDB Enhancements
 * [[New server variables supported | New-mysqld-server-variables]]
-* [[New server status returned | New-mysqld-server-status]]
 * [[Information Schema | New-information-schema-tables]]
