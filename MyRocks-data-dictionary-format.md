@@ -31,9 +31,9 @@ Here are some concepts to help to understand MyRocks data dictionary.
 
   key: Rdb_key_def::CF_DEFINITION(0x3) + cf_id
 
-  value: version, {is_reverse_cf, is_auto_cf}
+  value: version, {is_reverse_cf, is_auto_cf, is_per_partition_cf}
 
-  A row is inserted when new column family is created. When dropping a column family, matched row is removed. cf_flags is 4 bytes in total. Currently only two bits are used.
+  A row is inserted when new column family is created. When dropping a column family, matched row is removed. cf_flags is 4 bytes in total. Currently only three bits are used.
 
 4. **Binlog entry (updated at commit)**
 
