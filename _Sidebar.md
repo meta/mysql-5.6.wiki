@@ -27,7 +27,7 @@ MyRocks
     * [[Column Families on Partitioned Tables | Column-Families-on-Partitioned-Tables]]
 * Monitoring
     * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
-    * [[New server status returned | New-mysqld-server-status]]
+    * [[New server status returned | New-MySQL-RocksDB-Server-Status]]
     * [[Information Schema | Information-schema]]
 * Migration
     * [[Migrating from InnoDB | Migrating from InnoDB to RocksDB]]
