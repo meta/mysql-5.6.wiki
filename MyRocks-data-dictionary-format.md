@@ -77,4 +77,6 @@ Here are some concepts to help to understand MyRocks data dictionary.
 
   This data dictionary entry was introduced to support "Fast secondary index creation" in MyRocks.  While an index is undergoing creation in MyRocks, this entry is updated, and removed once index creation is complete.  It's primary use is during crash recovery, on startup if any partially created index is found its entries are removed from within RocksDB. 
 
+***
+
 Data dictionary operations are atomic inside RocksDB. For example, when creating a table with two indexes, it is necessary to call Put three times, and MyRocks does it with single WriteBatch.
