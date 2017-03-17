@@ -7,7 +7,7 @@ MyRocks
     * [[How to report bugs and ask for help? | Reporting-bugs-and-asking-for-help]] 
     * [[MyRocks Advantages over InnoDB | MyRocks-advantages-over-InnoDB]]
     * [[MyRocks Limitations | MyRocks-limitations]]
-    * [[New server variables supported | New-mysqld-server-variables]]
+    * [[New server variables supported | New-MySQL-RocksDB-Server-Variables]]
     * [[MyRocks Coding Conventions | MyRocks-Coding-Conventions]]
 * Transaction
     * [[Row locking | row-locking]]
