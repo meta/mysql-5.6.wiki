@@ -125,7 +125,8 @@ mysql> SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_DBSTATS;
 ```
 
 # rocksdb_perf_context
-Contains performance statistics for RocksDB.
+Contains performance statistics for RocksDB. These counters can be enabled through the rocksdb_perf_context_level variable.
+
 > See rocksdb.perf_context test case for more usage examples.
 
 ```
@@ -233,6 +234,8 @@ mysql> SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_PERF_CONTEXT_GLOBAL;
 +---------------------------------+-------+
 ```
 
+    * **INTERNAL_KEY_SKIPPED_COUNT** => tracks the number of keys which needed to be skipped over by an iterator walking an index. Normal range scans can cause this counter to increase. However, if point lookups are causing this to increase or if the number of keys skipped is significantly higher than the number of rows returned by a query, then there may be too many stale keys with the LSM.
+   * **INTERNAL_DELETE_SKIPPED_COUNT** => tracks the number of delete keys which needed to be skipped over during an iterator scan.
 
 # rocksdb_cf_options
 Information about the options set for each column family.
@@ -280,17 +283,23 @@ SELECT * FROM INFORMATION_SCHEMA.ROCKSDB_INDEX_FILE_MAP
 WHERE INDEX_NUMBER =
     (SELECT INDEX_NUMBER FROM INFORMATION_SCHEMA.ROCKSDB_DDL
      WHERE TABLE_NAME = 't1' AND INDEX_NAME = "PRIMARY");
-+---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+
-| COLUMN_FAMILY | INDEX_NUMBER | SST_NAME   | NUM_ROWS | DATA_SIZE | ENTRY_DELETES | ENTRY_SINGLEDELETES | ENTRY_MERGES | ENTRY_OTHERS |
-+---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+
-|             0 |          260 | 000023.sst |        5 |        65 |             0 |                   0 |            0 |            0 |
-+---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+
++---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+----------------------+
+| COLUMN_FAMILY | INDEX_NUMBER | SST_NAME   | NUM_ROWS | DATA_SIZE | ENTRY_DELETES | ENTRY_SINGLEDELETES | ENTRY_MERGES | ENTRY_OTHERS | DISTINCT_KEYS_PREFIX |
++---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+----------------------+
+|             0 |          261 | 000026.sst |        5 |        65 |             0 |                   0 |            0 |            0 | 10                   |
++---------------+--------------+------------+----------+-----------+---------------+---------------------+--------------+--------------+----------------------+
+
 ```
    *   **COLUMN_FAMILY** => the index's column family contained in the SST file
    *   **INDEX_NUMBER** => the index id contained in the SST file
    *   **SST_NAME** => the name of the SST file containing some indexes
    *   **NUM_ROWS** => the number of entries of this index id in this SST file
    *   **DATA_SIZE** => the data size stored in this SST file for this index id
+   *   **ENTRY_DELETES** => the number of delete markers
+   *   **ENTRY_SINGLEDELETES** => the number of [single delete](https://github.com/facebook/rocksdb/wiki/Single-Delete) markers
+   *   **ENTRY_MERGES** => the number of merge operator keys
+   *   **ENTRY_OTHERS** => number of keys that are not the above
+   *   **DISTINCT_KEYS_PREFIX** => used for calculating cardinality of an index
 
 #rocksdb_lock
 
