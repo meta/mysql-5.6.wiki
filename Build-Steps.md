@@ -118,3 +118,6 @@ git clone https://github.com/facebook/linkbench.git
 cd linkbench;
 mvn clean package -P fast-test
 ```
+
+# See also
+[Building MyRocks in MariaDB](https://mariadb.com/kb/en/mariadb/building-myrocks-in-mariadb/)
