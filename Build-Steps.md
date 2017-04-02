@@ -40,6 +40,11 @@ sudo apt-get -y install libgflags-dev libreadline6-dev libncurses5-dev \
 libssl-dev liblz4-dev gdb git
 ```
 
+For some reason, this is still needed on some machines (e.g. on AWS EC2):
+```
+sudo ln -s /usr/lib/x86_64-linux-gnu/libz.so /usr/lib/libz.so
+```
+
 If you intend to run MTR tests, they use python and DBD::MySQL, so you'll need:
 ```
 sudo apt-get install -y python python-mysqldb
