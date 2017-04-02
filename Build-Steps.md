@@ -34,9 +34,9 @@ If you're using any other platform then we would appreciate your help with getti
 On a fresh AWS Ubuntu 14.04.2 LTS instance:
 ```
 sudo apt-get update
-sudo apt-get install g++ cmake libbz2-dev libaio-dev bison \
+sudo apt-get -y install g++ cmake libbz2-dev libaio-dev bison \
 zlib1g-dev libsnappy-dev 
-sudo apt-get install libgflags-dev libreadline6-dev libncurses5-dev \
+sudo apt-get -y install libgflags-dev libreadline6-dev libncurses5-dev \
 libssl-dev liblz4-dev gdb git
 ```
 
