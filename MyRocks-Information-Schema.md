@@ -301,7 +301,7 @@ WHERE INDEX_NUMBER =
    *   **ENTRY_OTHERS** => number of keys that are not the above
    *   **DISTINCT_KEYS_PREFIX** => used for calculating cardinality of an index
 
-#rocksdb_lock
+# rocksdb_lock
 
 > `information_schema.rocksdb_lock` holds information about row locks currently being held by rocksdb. The output below shows a MyRocks server being hit with 20 clients from mysqlslap.
 
@@ -326,7 +326,7 @@ WHERE INDEX_NUMBER =
    *   **TRANSACTION_ID** => the id of the Rocksdb transaction holding the lock.
    *   **KEY** => the key value being locked.
 
-#rocksdb_trx
+# rocksdb_trx
 
 > `information_schema.rocksdb_trx` holds information about outstanding transactions. The output below shows a MyRocks server being hit with 20 clients from mysqlslap.
 
