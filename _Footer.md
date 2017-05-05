@@ -1,0 +1,1 @@
+Documentation license [here](https://github.com/facebook/mysql-5.6/blob/gh-pages/LICENSE).
