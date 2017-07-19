@@ -23,7 +23,7 @@ Best effort is made to support the following OS-s:
 
 ## Known problems
 
-* Compiling with DTrace enabled on Fedora is not supported (works fine with Ubuntu 15.10 though).
+* Compiling with DTRACE enabled on Fedora and Centos 7 is not supported (works fine with Ubuntu 15.10). Use -DWITH_DTRACE=OFF option for cmake for disabling DTRACE.
 
 If you're using any other platform then we would appreciate your help with getting MyRocks compiling and working there!
 
