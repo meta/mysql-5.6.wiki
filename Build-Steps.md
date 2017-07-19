@@ -35,7 +35,7 @@ On a fresh AWS Ubuntu 14.04.2 LTS instance:
 ```
 sudo apt-get update
 sudo apt-get -y install g++ cmake libbz2-dev libaio-dev bison \
-zlib1g-dev libsnappy-dev 
+zlib1g-dev libsnappy-dev libboost-all-dev
 sudo apt-get -y install libgflags-dev libreadline6-dev libncurses5-dev \
 libssl-dev liblz4-dev gdb git
 ```
@@ -52,6 +52,7 @@ sudo apt-get install -y libdbd-mysql libdbi-perl libdbd-mysql-perl
 ```
 
 On Fedora and perhaps Redhat:
+(TODO - update this for new dependency on Boost)
 ```
 sudo yum install cmake gcc-c++ bzip2-devel libaio-devel bison \
 zlib-devel snappy-devel
