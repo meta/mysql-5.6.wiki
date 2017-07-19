@@ -52,10 +52,9 @@ sudo apt-get install -y libdbd-mysql libdbi-perl libdbd-mysql-perl
 ```
 
 On Fedora and perhaps Redhat:
-(TODO - update this for new dependency on Boost)
 ```
 sudo yum install cmake gcc-c++ bzip2-devel libaio-devel bison \
-zlib-devel snappy-devel
+zlib-devel snappy-devel boost-devel
 sudo yum install gflags-devel readline-devel ncurses-devel \
 openssl-devel lz4-devel gdb git
 ```
