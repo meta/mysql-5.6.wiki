@@ -12,7 +12,7 @@ Compiler toolsets we verify our builds internally are the following:
 * gcc 6.1.0
 * Clang 3.9.0
 
-Note: We no longer test against gcc 4.8.1 internally but support its use externally.
+Note: We no longer test against gcc 4.8.1 internally but support it's use externally.
 
 
 Best effort is made to support the following OS-s:
