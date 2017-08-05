@@ -37,7 +37,7 @@ sudo apt-get update
 sudo apt-get -y install g++ cmake libbz2-dev libaio-dev bison \
 zlib1g-dev libsnappy-dev libboost-all-dev
 sudo apt-get -y install libgflags-dev libreadline6-dev libncurses5-dev \
-libssl-dev liblz4-dev gdb git
+libssl-dev liblz4-dev gdb git libzstd-dev libzstd0
 ```
 
 For some reason, this is still needed on some machines (e.g. on AWS EC2):
