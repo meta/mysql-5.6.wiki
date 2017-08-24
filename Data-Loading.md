@@ -14,6 +14,14 @@ SET session sql_log_bin=0;
 SET session rocksdb_bulk_load=1;
 ```
 
+When converting from large MyISAM/InnoDB tables, you can create MyRocks tables as below.
+```
+SET session sql_log_bin=0;
+SET session rocksdb_bulk_load=1;
+ALTER TABLE large_myisam_table ENGINE=RocksDB;
+SET session rocksdb_bulk_load=0;
+```
+
 Using `sql_log_bin=0` avoids writing to binary logs.
 
 With `rocksdb_bulk_load=1`, MyRocks enters special mode to write all inserts into bottommost RocksDB levels, and skips writing data into MemTable and the following compactions.  This is very efficient way to load data.
