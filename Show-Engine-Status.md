@@ -84,7 +84,7 @@ Default Cache Capacity: 0
 4 rows in set (0.00 sec)
 ```
 
-There are 4 distinct parts of the RocksDB engine status.
+There are 5 distinct parts of the RocksDB engine status.
 
 ### DB Stats
 This section provides information on overall statistics of the databases. Most of the fields are self explanatory but are listed here. 
@@ -125,3 +125,13 @@ Followed the levelized output, is general compaction statistics for that column 
 
 * MemTable Unflushed - Size of memtable that has not been flushed to SST files.
 * Cache Total - Size of block cache 
+
+### Latest Deadlocks
+
+* Displays latest the cycle of latest deadlocks and includes the following pieces of information:
+  - Transaction ID
+  - Column Family Name
+  - Waiting Key
+  - Lock Type
+  - Index Name
+  - Table Name
