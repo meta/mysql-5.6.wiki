@@ -126,7 +126,15 @@ Followed the levelized output, is general compaction statistics for that column 
 * MemTable Unflushed - Size of memtable that has not been flushed to SST files.
 * Cache Total - Size of block cache 
 
-### Latest Deadlocks
+### Transaction Information Syntax
+
+SHOW ENGINE ROCKSDB TRANSACTION STATUS;
+
+### Transaction Information Overview
+
+SHOW ENGINE ROCKSDB TRANSACTION STATUS provides useful diagnostics and debugging information related to snapshots and deadlocks of transactions.
+
+### Latest deadlocks
 
 * Displays latest the cycle of latest deadlocks and includes the following pieces of information:
   - Transaction ID
