@@ -1,10 +1,12 @@
 By default, MyRocks configurations are optimized for short transactions, and not for data loading.  MyRocks has a couple of special session variables to speed up data loading dramatically.
 
-* Creating Secondary Indexes
+## Creating Secondary Indexes
 
 When loading data into empty tables, it is highly recommended to drop all secondary indexes first, then loading data, and adding all secondary indexes after finishing loading data. MyRocks has a feature called "Fast Secondary Index Creation". Fast Secondary Index Creation is automatically used when executing CREATE INDEX or ALTER TABLE ... ADD INDEX. With Fast Secondary Index Creation, the secondary index entries are directly written to bottommost RocksDB levels and bypassing compactions. This significantly reduces total write volume and CPU time for decompressing and compressing data on higher levels.
 
-* Loading Data
+## Loading Data
+
+### Bulk Load
 
 As described above, loading data is highly recommended for tables with Primary Key only (No Secondary Indexes), with all secondary indexes added after loading data.
 
@@ -26,13 +28,25 @@ Using `sql_log_bin=0` avoids writing to binary logs.
 
 With `rocksdb_bulk_load=1`, MyRocks enters special mode to write all inserts into bottommost RocksDB levels, and skips writing data into MemTable and the following compactions.  This is very efficient way to load data.
 
-The `rocksdb_bulk_load` mode has a few conditions:
+The `rocksdb_bulk_load` mode operates with a few conditions:
 
-1. All the data must be inserted in primary key order (or the reverse).  Inserting the rows with one or more rows out of order will result in an error and may result in some of the data being inserted in the table and some not.  To resolve the problem, simply fix the data order of the insert, truncate the table, and restart.  If the data is in the reverse order (i.e. the data is descending on a normally ordered primary key or is ascending on a reverse ordered primary key), the rows will be cached in chunks to switch the order to match the expected order.
+1. None of the data being bulk loaded can overlap with existing data in the table.  The easiest way to ensure this is to always bulk load into an empty table, but the mode will allow loading some data into the table, doing other operations, and then returning and bulk loading addition data if there is no overlap between what is being loaded and what already exists.
 
-2. None of the data being bulk loaded can overlap with existing data in the table.  The easiest way to ensure this is to always bulk load into an empty table, but the mode will allow loading some data into the table, doing other operations, and then returning and bulk loading addition data if there is no overlap between what is being loaded and what already exists.
+2. The data may not be visible until bulk load mode is ended (i.e. the `rocksdb_bulk_load` is set to zero again).  The method that is used is building up SST files which will later be added as-is to the database.  Until a particular SST has been added the data will not be visible to the rest of the system, thus issuing a SELECT on the table currently being bulk loaded will only show older data and will likely not show the most recently added rows.  Ending the bulk load mode will cause the most recent SST file to be added.  When bulk loading multiple tables, starting a new table will trigger the code to add the most recent SST file to the system -- as a result, it is inadvisable to interleave INSERT statements to two or more tables during bulk load mode.
 
-3. The data may not be visible until bulk load mode is ended (i.e. the `rocksdb_bulk_load` is set to zero again).  The method that is used is building up SST files which will later be added as-is to the database.  Until a particular SST has been added the data will not be visible to the rest of the system, thus issuing a SELECT on the table currently being bulk loaded will only show older data and will likely not show the most recently added rows.  Ending the bulk load mode will cause the most recent SST file to be added.  When bulk loading multiple tables, starting a new table will trigger the code to add the most recent SST file to the system -- as a result, it is inadvisable to interleave INSERT statements to two or more tables during bulk load mode.
+By default, the `rocksdb_bulk_load` mode expects all data be inserted in primary key order (or reversed order). If the data is in the reverse order (i.e. the data is descending on a normally ordered primary key or is ascending on a reverse ordered primary key), the rows are cached in chunks to switch the order to match the expected order.
+
+Inserting one or more rows out of order will result in an error and may result in some of the data being inserted in the table and some not. To resolve the problem, one can either fix the data order of the insert, truncate the table, and restart; or allow unsorted data by setting
+```
+SET session rocksdb_bulk_load_allow_unsorted=1;
+SET session rocksdb_bulk_load=1;
+...
+SET session rocksdb_bulk_load=0;
+SET session rocksdb_bulk_load_allow_unsorted=0;
+```
+Note that `rocksdb_bulk_load_allow_unsorted` can only be changed with `rocksdb_bulk_load` is disabled (set to 0). In this case, all input data will go through an intermediate step that writes the rows to temporary SST files, sorts them rows in the primary key order, and then writes to final SST files in the correct order.
+
+### Other Approaches
 
 If `rocksdb_bulk_load` does not fit your needs there are two other settings that might help:  `unique_check` and `rocksdb_commit_in_the_middle`.  By default `unique_check` is enabled and `rocksdb_commit_in_the_middle` is disabled.
 
