@@ -1,11 +1,9 @@
 
-### Syntax
-
-SHOW ENGINE ROCKSDB STATUS;
+## SHOW ENGINE ROCKSDB STATUS;
 
 ### Overview
 
-SHOW ENGINE ROCKSDB STATUS provides useful diagnostics and debugging information regarding the RocksDB engine underneath MyRocks. 
+`SHOW ENGINE ROCKSDB STATUS` provides useful diagnostics and debugging information regarding the RocksDB engine underneath MyRocks. 
 
 ### Sample Output
 
@@ -126,20 +124,83 @@ Followed the levelized output, is general compaction statistics for that column 
 * MemTable Unflushed - Size of memtable that has not been flushed to SST files.
 * Cache Total - Size of block cache 
 
-### Transaction Information Syntax
+## SHOW ENGINE ROCKSDB TRANSACTION STATUS;
 
-SHOW ENGINE ROCKSDB TRANSACTION STATUS;
+### Overview
 
-### Transaction Information Overview
+`SHOW ENGINE ROCKSDB TRANSACTION STATUS` provides useful diagnostics and debugging information related to snapshots and deadlocks of transactions.
 
-SHOW ENGINE ROCKSDB TRANSACTION STATUS provides useful diagnostics and debugging information related to snapshots and deadlocks of transactions.
+### Sample Output
+```
+mysql> show engine rocksdb transaction status\G
+*************************** 1. row ***************************
+  Type: rocksdb
+  Name:
+Status:
+============================================================
+2017-09-25 14:19:20 ROCKSDB TRANSACTION MONITOR OUTPUT
+============================================================
+---------
+SNAPSHOTS
+---------
+LIST OF SNAPSHOTS FOR EACH SESSION:
+---SNAPSHOT, ACTIVE 40 sec
+MySQL thread id 17, OS thread handle 0x7fb344ed2700, query id 54 localhost root
+lock count 4, write count 2
+insert count 2, update count 0, delete count 0
+----------LATEST DETECTED DEADLOCKS----------
 
-### Latest deadlocks
+*** DEADLOCK PATH
+=========================================
+TRANSACTIONID: 11
+COLUMN FAMILY NAME: default
+WAITING KEY: 0000010480000002
+LOCK TYPE: EXCLUSIVE
+INDEX NAME: PRIMARY
+TABLE NAME: test.t
+---------------WAITING FOR---------------
+TRANSACTIONID: 12
+COLUMN FAMILY NAME: default
+WAITING KEY: 0000010480000001
+LOCK TYPE: EXCLUSIVE
+INDEX NAME: PRIMARY
+TABLE NAME: test.t
+---------------WAITING FOR---------------
+TRANSACTIONID: 11
+COLUMN FAMILY NAME: default
+WAITING KEY: 0000010480000002
+LOCK TYPE: EXCLUSIVE
+INDEX NAME: PRIMARY
+TABLE NAME: test.t
 
-* Displays latest the cycle of latest deadlocks and includes the following pieces of information:
-  - Transaction ID
-  - Column Family Name
-  - Waiting Key
-  - Lock Type
-  - Index Name
-  - Table Name
+--------TRANSACTIONID: 12 GOT DEADLOCK---------
+-----------------------------------------
+END OF ROCKSDB TRANSACTION MONITOR OUTPUT
+=========================================
+
+1 row in set (0.00 sec)
+
+```
+
+### Snapshots
+Displays the current list of active snapshots open. Includes the following information:
+ - Thread ID
+ - OS handle
+ - Query ID
+ - Host
+ - User
+ - Lock count
+ - Write count
+ - Insert count
+ - Update count
+ - Delete count
+
+### Latest Detected Deadlocks
+
+Displays information about the deadlock cycle formed for the latest detected deadlocks and includes the following pieces of information for each node in the cycle.
+ - Transaction ID
+ - Column Family Name
+ - Waiting Key
+ - Lock Type
+ - Index Name
+ - Table Name
