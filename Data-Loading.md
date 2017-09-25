@@ -1,14 +1,15 @@
 By default, MyRocks configurations are optimized for short transactions, and not for data loading.  MyRocks has a couple of special session variables to speed up data loading dramatically.
 
-## Creating Secondary Indexes
+## Sorted bulk loading
+If your data is guaranteed to be loaded in primary key order, then this method is recommended. This method works by dropping any secondary keys first, loading data into your table in primary key order, and then restoring the secondary keys via Fast Secondary Index Creation.
 
-When loading data into empty tables, it is highly recommended to drop all secondary indexes first, then loading data, and adding all secondary indexes after finishing loading data. MyRocks has a feature called "Fast Secondary Index Creation". Fast Secondary Index Creation is automatically used when executing CREATE INDEX or ALTER TABLE ... ADD INDEX. With Fast Secondary Index Creation, the secondary index entries are directly written to bottommost RocksDB levels and bypassing compactions. This significantly reduces total write volume and CPU time for decompressing and compressing data on higher levels.
+### Creating Secondary Indexes
 
-## Loading Data
+When loading data into empty tables, it is highly recommended to drop all secondary indexes first, then loading data, and adding all secondary indexes after finishing loading data. MyRocks has a feature called "Fast Secondary Index Creation". Fast Secondary Index Creation is automatically used when executing CREATE INDEX or ALTER TABLE ... ADD INDEX. With Fast Secondary Index Creation, the secondary index entries are directly written to bottommost RocksDB levels and bypassing compaction. This significantly reduces total write volume and CPU time for decompressing and compressing data on higher levels.
 
-### Bulk Load
+### Loading Data
 
-As described above, loading data is highly recommended for tables with Primary Key only (No Secondary Indexes), with all secondary indexes added after loading data.
+As described above, loading data is highly recommended for tables with primary key only (no secondary keys), with all secondary indexes added after loading data.
 
 When loading data into MyRocks tables, there are two recommended session variables.
 ```
@@ -36,17 +37,24 @@ The `rocksdb_bulk_load` mode operates with a few conditions:
 
 By default, the `rocksdb_bulk_load` mode expects all data be inserted in primary key order (or reversed order). If the data is in the reverse order (i.e. the data is descending on a normally ordered primary key or is ascending on a reverse ordered primary key), the rows are cached in chunks to switch the order to match the expected order.
 
-Inserting one or more rows out of order will result in an error and may result in some of the data being inserted in the table and some not. To resolve the problem, one can either fix the data order of the insert, truncate the table, and restart; or allow unsorted data by setting
+Inserting one or more rows out of order will result in an error and may result in some of the data being inserted in the table and some not. To resolve the problem, one can either fix the data order of the insert, truncate the table, and restart.
+
+## Unsorted bulk loading
+If your data is not ordered in primary key order, then this method is recommended. With this method, secondary keys do not need to be dropped and restored. However, writing to the primary key no longer goes directly to SST files, and are written to temporary files for sorted first, so there is extra cost to this method.
+
+To allow for loading unsorted data:
 ```
+SET session sql_log_bin=0;
 SET session rocksdb_bulk_load_allow_unsorted=1;
 SET session rocksdb_bulk_load=1;
 ...
 SET session rocksdb_bulk_load=0;
 SET session rocksdb_bulk_load_allow_unsorted=0;
 ```
+
 Note that `rocksdb_bulk_load_allow_unsorted` can only be changed with `rocksdb_bulk_load` is disabled (set to 0). In this case, all input data will go through an intermediate step that writes the rows to temporary SST files, sorts them rows in the primary key order, and then writes to final SST files in the correct order.
 
-### Other Approaches
+## Other Approaches
 
 If `rocksdb_bulk_load` does not fit your needs there are two other settings that might help:  `unique_check` and `rocksdb_commit_in_the_middle`.  By default `unique_check` is enabled and `rocksdb_commit_in_the_middle` is disabled.
 
