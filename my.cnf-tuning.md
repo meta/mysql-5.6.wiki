@@ -10,10 +10,8 @@ collation-server=latin1_bin
 transaction-isolation=READ-COMMITTED
 
 rocksdb_max_open_files=-1
-rocksdb_base_background_compactions=1
-rocksdb_max_background_compactions=8
+rocksdb_max_background_jobs=8
 rocksdb_max_total_wal_size=4G
-rocksdb_max_background_flushes=4
 rocksdb_block_size=16384
 rocksdb_block_cache_size=32G
 rocksdb_table_cache_numshardbits=6
@@ -46,10 +44,8 @@ collation-server=latin1_bin
 transaction-isolation=READ-COMMITTED
 
 rocksdb_max_open_files=-1
-rocksdb_base_background_compactions=1
-rocksdb_max_background_compactions=8
+rocksdb_max_background_jobs=8
 rocksdb_max_total_wal_size=4G
-rocksdb_max_background_flushes=4
 rocksdb_block_size=16384
 rocksdb_block_cache_size=32G
 rocksdb_table_cache_numshardbits=6
@@ -88,8 +84,7 @@ rocksdb_override_cf_options=cf_link_pk={prefix_extractor=capped:20};rev:cf_link_
     * Set level_compaction_dynamic_level_bytes=true
     * Set proper rocksdb_block_size (default 4096). Larger block size will reduce space but increase CPU overhead because MyRocks has to uncompress many more bytes. There is a trade-off between space and CPU usage.
     * Set rocksdb_max_open_files=-1. If setting greater than 0, RocksDB still uses table_cache, which will lock a mutex every time you access the file. I think you'll see much greater benefit with -1 because then you will not need to go through LRUCache to get the table you need.
-    * Set reasonable rocksdb_max_background_compactions
-    * Set reasonable rocksdb_max_background_flushes
+    * Set reasonable rocksdb_max_background_jobs
     * Set not small target_file_size_base (32MB is generally sufficient). Default is 4MB, which is generally too small and creates too many sst files. Too many sst files makes operations more difficult.
     * Set Rate Limiter. Without rate limiter, compaction very often writes 300~500MB/s on pure flash, which may cause short stalls. On 4x MyRocks testing, 40MB/s rate limiter per instance gave pretty stable results (less than 200MB/s peak from iostat).
 * Bloom Filter
