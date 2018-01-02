@@ -1121,15 +1121,6 @@ The following is a list of parameters which MySQL currently support that were ad
 <td>"table1[,table2[...]]"</td>
 </tr>
 <tr>
-<td>SLAVE_USE_IDEMPOTENT_FOR_RECOVERY</td>
-<td>Modes for how replication events should be executed during recovery. Legal values are NO (default) and YES. YES means replication will not stop for operations that are idempotent. Note that binlog format must be ROW and GTIDs should be enabled for this option to have effect.</td>
-<td>GLOBAL</td>
-<td>DYNAMIC</td>
-<td>ENUM</td>
-<td>"NO"</td>
-<td>"NO", "YES"</td>
-</tr>
-<tr>
 <td>READ_ONLY_ERROR_MSG_EXTRA</td>
 <td>Set this variable to print out extra error information, which will be appended to read_only error messages.</td>
 <td>GLOBAL</td>
@@ -1245,6 +1236,15 @@ The following is a list of parameters which MySQL currently support that were ad
 <td>ENUM</td>
 <td>"NO"</td>
 <td>"NO", "YES", "LOGGING"</td>
+</tr>
+<tr>
+<td>SLAVE_USE_IDEMPOTENT_FOR_RECOVERY</td>
+<td>Modes for how replication events should be executed during recovery. Legal values are NO (default) and YES. YES means replication will not stop for operations that are idempotent. Note that binlog format must be ROW and GTIDs should be enabled for this option to have effect.</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>ENUM</td>
+<td>"NO"</td>
+<td>"NO", "YES"</td>
 </tr>
 <tr>
 <td>SLOW_LOG_IF_ROWS_EXAMINED_EXCEED</td>
