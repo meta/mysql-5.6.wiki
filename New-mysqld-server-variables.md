@@ -107,6 +107,7 @@ The following is a list of parameters which MySQL currently support that were ad
 * **mts-dependency-replication** : Use RBR's row events to find out write-write conflicts (dependencies) between transactions and schedule them to the slave workers.
 * **mts-dependency-size** :  Max number of transactions whose dependencies are stored in memory.
 * **mts-dependency-refill-threshold** : Capacity in percentage at which to start refilling the dependency buffer.
+* **mts-dependency-order-commits** : Commit trxs in the same order as the master (per database).
 * **mts-dynamic-rebalance** : Shuffle DB's within workers periodically for load balancing.
 * **mts-imbalance-threshold** : Percent of load on a worker to trigger worker thread rebalancing.
 * **net-compression-level** : Compression level for compressed master/slave protocol (when enabled) and client connections (when requested).
@@ -1070,6 +1071,15 @@ The following is a list of parameters which MySQL currently support that were ad
 <td>DOUBLE</td>
 <td>60</td>
 <td>0 - 100</td>
+</tr>
+<tr>
+<td>MTS_DEPENDENCY_ORDER_COMMITS</td>
+<td>Commit trxs in the same order as the master (per database)</td>
+<td>GLOBAL</td>
+<td>DYNAMIC</td>
+<td>BOOL</td>
+<td>false</td>
+<td></td>
 </tr>
 <tr>
 <td>MTS_DYNAMIC_REBALANCE</td>
