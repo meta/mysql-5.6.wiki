@@ -1047,7 +1047,7 @@ The following is a list of parameters which MySQL currently support that were ad
 </tr>
 <tr>
 <td>MTS_DEPENDENCY_REPLICATION</td>
-<td>Use dependency based replication using RBR's row events to detect write-write conflicts (dependencies)</td>
+<td>Use dependency based replication using RBR's row events to detect write-write conflicts (dependencies).  `slave_use_idempotent_for_recovery` must be enabled for to switch this on.</td>
 <td>GLOBAL</td>
 <td>DYNAMIC</td>
 <td>BOOL</td>
