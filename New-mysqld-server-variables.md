@@ -104,7 +104,7 @@ The following is a list of parameters which MySQL currently support that were ad
 * **max-running-queries** : The maximum number of running queries allowed for a database (0 = no limit).
 * **max-statement-time** : Maximum execution time for a statement.
 * **max-waiting-queries** : Maximum number of waiting queries allowed for a database (0 = no limit).
-* **mts-dependency-replication** : Use RBR's row events to find out write-write conflicts (dependencies) between transactions and schedule them to the slave workers.
+* **mts-dependency-replication** : Use RBR's row events to find out write-write conflicts (dependencies) between transactions and schedule them to the slave workers. `slave_use_idempotent_for_recovery` must be enabled for to switch this on.
 * **mts-dependency-size** :  Max number of transactions whose dependencies are stored in memory.
 * **mts-dependency-refill-threshold** : Capacity in percentage at which to start refilling the dependency buffer.
 * **mts-dependency-order-commits** : Commit trxs in the same order as the master (per database).
