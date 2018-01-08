@@ -30,7 +30,10 @@ MyRocks adopted "Mem Comparable" keys. The mem comparable key is a performance o
 
  Tables that have case insensitive keys can be listed up as follows.
 ```
-select c.table_name as 'tables with case insensitive keys' from information_schema.columns as c, information_schema.statistics as s where c.table_schema=DATABASE() and c.table_schema=s.table_schema and c.table_name=s.table_name and c.column_name=s.column_name and c.collation_name like '%ci' group by c.table_name order by c.table_name;
+select c.table_name as 'tables with case insensitive keys' from information_schema.columns as c, 
+information_schema.statistics as s where c.table_schema=DATABASE() and c.table_schema=s.table_schema and 
+c.table_name=s.table_name and c.column_name=s.column_name and c.collation_name like '%ci' 
+group by c.table_name order by c.table_name;
 ```
 
  If your table is small and rarely accessed, you can just leave the table as case insensitive, since this optimization is just for performance (and space). You can explicitly whitelist such tables in my.cnf like below.
