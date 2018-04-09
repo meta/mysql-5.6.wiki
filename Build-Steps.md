@@ -14,7 +14,6 @@ Compiler toolsets we verify our builds internally are the following:
 
 Note: We no longer test against gcc 4.8.1 internally but support it's use externally.
 
-
 Best effort is made to support the following OS-s:
 
 * Ubuntu 14.04.4 LTS
@@ -71,6 +70,8 @@ cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
 make -j8
 ```
 
+Until [issue 808](https://github.com/facebook/mysql-5.6/issues/808) is fixed you need [this diff](https://gist.github.com/mdcallag/2d6b14a3b41ca11b79399c1b36244966) to make it possible to find compression libraries.
+
 ## Different build types
 
 * If you need a debug build, run CMake as follows.
@@ -101,8 +102,8 @@ RocksDB itself supports multiple compression algorithms. By default, MyRocks onl
 Let's look at an example which assumes that we want to use Snappy. We know that `libsnappy.a` is located under `/usr/lib/x86_64-linux-gnu` and therefore we'll set `WITH_SNAPPY` as follows:
 
 ```
-export WITH_SNAPPY=/usr/lib/x86_64-linux-gnu
-cmake ...
+export 
+cmake ... -DWITH_SNAPPY=/usr/lib/x86_64-linux-gnu
 make ...
 ```
 In a similar manner you can set `WITH_BZ2`, `WITH_LZ4`, and `WITH_ZSTD` to support BZip2, LZ4, and ZSTD.
