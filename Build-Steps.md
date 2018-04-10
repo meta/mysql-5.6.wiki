@@ -70,8 +70,6 @@ cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
 make -j8
 ```
 
-Until [issue 808](https://github.com/facebook/mysql-5.6/issues/808) is fixed you need [this diff](https://gist.github.com/mdcallag/2d6b14a3b41ca11b79399c1b36244966) to make it possible to find compression libraries.
-
 ## Different build types
 
 * If you need a debug build, run CMake as follows.
