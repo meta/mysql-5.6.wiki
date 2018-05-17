@@ -39,6 +39,11 @@ sudo apt-get -y install libgflags-dev libreadline6-dev libncurses5-dev \
 libssl-dev liblz4-dev gdb git libzstd-dev libzstd0
 ```
 
+On Ubuntu Bionic, zstd is in a different package:
+```
+sudo apt-get -y install libzstd1 libzstd1-dev
+```
+
 For some reason, this is still needed on some machines (e.g. on AWS EC2):
 ```
 sudo ln -s /usr/lib/x86_64-linux-gnu/libz.so /usr/lib/libz.so
