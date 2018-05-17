@@ -71,7 +71,8 @@ git submodule init
 git submodule update
 cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
 -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 \
--DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native"
+-DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native" \
+-DWITH_ZSTD=/usr
 make -j8
 ```
 
@@ -80,7 +81,8 @@ make -j8
 * If you need a debug build, run CMake as follows.
 ```
 cmake . -DCMAKE_BUILD_TYPE=Debug -DWITH_SSL=system \
--DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=1 -DENABLE_DTRACE=0
+-DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=1 -DENABLE_DTRACE=0 \
+-DWITH_ZSTD=/usr
 ```
 * If you want to produce a TSan build then now you can do this by adding the following option to CMake command-line:
 
