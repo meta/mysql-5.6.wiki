@@ -69,10 +69,17 @@ git clone https://github.com/facebook/mysql-5.6.git
 cd mysql-5.6
 git submodule init
 git submodule update
+
+Then run cmake. But if you want the best performance then build pure RocksDB first to see which flags it uses. The MyRocks build won't [use build_tools/build_detect_platform](https://github.com/facebook/rocksdb/blob/master/build_tools/build_detect_platform) from RocksDB and might not use the best flags even though [CMakeLists.txt](https://github.com/facebook/mysql-5.6/blob/fb-mysql-5.6.35/storage/rocksdb/CMakeLists.txt) for MyRocks will auto-detect some flags. See [issue 837](https://github.com/facebook/mysql-5.6/issues/837) for details.
+```
 cmake . -DCMAKE_BUILD_TYPE=RelWithDebInfo -DWITH_SSL=system \
 -DWITH_ZLIB=bundled -DMYSQL_MAINTAINER_MODE=0 -DENABLED_LOCAL_INFILE=1 \
 -DENABLE_DTRACE=0 -DCMAKE_CXX_FLAGS="-march=native" \
 -DWITH_ZSTD=/usr
+```
+
+Then compile
+```
 make -j8
 ```
 
