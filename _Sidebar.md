@@ -39,13 +39,13 @@ MyRocks
     * [[MyRocks optimizer stats | MyRocks-optimizer-stats]]
 
 DocStore
-* [[Document column type | Document-column-type]]
+* [[Document column type | Document-column-type-[Deprecated] ]]
 * Document Path: a new way to query JSON data
-    * [[Basic Usage | Document-Path-Basic-Usage]]
-    * [[Secondary Index on JSON keys | Secondary-Index-on-JSON keys]]
-    * [[Wildcards for JSON Arrays | Wildcards-for-JSON-Arrays]]
-    * [[Partial Update Syntax | Partial-Update-Syntax]]
-    * [[Operators for Documents | Operators-for-documents]]
+    * [[Basic Usage | Document-Path-Basic-Usage-[Deprecated] ]]
+    * [[Secondary Index on JSON keys | Secondary-Index-on-JSON keys-[Deprecated] ]]
+    * [[Wildcards for JSON Arrays | Wildcards-for-JSON-Arrays-[Deprecated] ]]
+    * [[Partial Update Syntax | Partial-Update-Syntax-[Deprecated] ]]
+    * [[Operators for Documents | Operators-for-documents-[Deprecated] ]]
 * [[Built-in Functions for JSON documents | Builtin-Functions-for-JSON-documents]]
 
 MySQL/InnoDB Enhancements
