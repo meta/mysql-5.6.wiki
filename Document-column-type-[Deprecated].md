@@ -1,3 +1,5 @@
+## FB DocStore is deprecated, and users will need to find alternative solutions.
+
 To store JSON documents, we introduce a new column type "document". For example, you can create a table with a document column, just like any other column types.
 
 ```sql
