@@ -1,3 +1,5 @@
+## FB DocStore is deprecated, and users will need to find alternative solutions.
+
 Traditionally, to update a column, you will need to provide the new value for the column. Since JSON could be large in a document column, we introduce a new update syntax to allow you provide only the part of a JSON that needs to be updated. We call it partial update syntax.
 
 ## Syntax 
