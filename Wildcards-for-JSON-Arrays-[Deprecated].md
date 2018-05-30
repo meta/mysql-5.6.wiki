@@ -1,3 +1,5 @@
+## FB DocStore is deprecated, and users will need to find alternative solutions.
+
 A common use case for JSON arrays is the ability to match a value to any of the elements in the array. The syntax will leverage the existing document path syntax for arrays. For example, the following query only checks a specific array index in a document:
 
 ```sql
