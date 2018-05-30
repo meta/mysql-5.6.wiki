@@ -1,3 +1,5 @@
+## FB DocStore is deprecated, and users will need to find alternative solutions.
+
 ## Document item type 
 
 A new item type is introduced in MySQL that represents a JSON document, which will be validated during instantiation. With the new document type, we can now introduce new operators that are document specific because we can check that the operands are of document type.
