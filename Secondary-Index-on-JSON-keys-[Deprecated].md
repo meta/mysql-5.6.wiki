@@ -1,3 +1,5 @@
+## FB DocStore is deprecated, and users will need to find alternative solutions.
+
 Secondary indexes can be created on document paths, or combination of document paths and regular columns. Because JSON values are loose types, we cannot infer type information from a JSON key (path) - a key may map to different value types in different rows. Therefore, in defining a secondary index on document path, a type needs to be specified.
 
 ## Syntax
