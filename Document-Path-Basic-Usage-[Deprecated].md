@@ -1,3 +1,5 @@
+## FB DocStore is deprecated, and users will need to find alternative solutions.
+
 Document path is implemented like a virtual column. We use dot-separated key paths as an intuitive way to refer objects in JSON documents. DocStore supports document paths in SQL queries as general expression to refer JSON objects.
 
 The syntax is as follows:
