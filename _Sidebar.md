@@ -26,6 +26,7 @@ MyRocks
     * [[Time to Live (TTL) | Time-to-Live-(TTL) ]]
     * [[Read Free Replication | Read-Free-Replication]]
     * [[Column Families on Partitioned Tables | Column-Families-on-Partitioned-Tables]]
+    * [[Manual Compaction | Manual-Compaction]]
 * Monitoring
     * [[SHOW ENGINE ROCKSDB STATUS | show-engine-status]]
     * [[New server status returned | New-MySQL-RocksDB-Server-Status]]
