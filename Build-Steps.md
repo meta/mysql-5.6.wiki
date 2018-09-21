@@ -61,6 +61,8 @@ sudo yum install cmake gcc-c++ bzip2-devel libaio-devel bison \
 zlib-devel snappy-devel boost-devel
 sudo yum install gflags-devel readline-devel ncurses-devel \
 openssl-devel lz4-devel gdb git
+
+sudo yum install libzstd-devel
 ```
 
 Then setup the git repository:
