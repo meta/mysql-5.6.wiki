@@ -63,6 +63,9 @@ sudo yum install gflags-devel readline-devel ncurses-devel \
 openssl-devel lz4-devel gdb git
 
 sudo yum install libzstd-devel
+
+# For MTR tests:
+sudo yum install perl-Digest-MD5 perl-DBD-MySQL perl-DBI MySQL-python 
 ```
 
 Then setup the git repository:
