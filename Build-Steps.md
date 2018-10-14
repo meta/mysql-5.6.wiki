@@ -49,6 +49,12 @@ For some reason, this is still needed on some machines (e.g. on AWS EC2):
 sudo ln -s /usr/lib/x86_64-linux-gnu/libz.so /usr/lib/libz.so
 ```
 
+On Ubuntu 18.04.1, gcc produces extra warnings so the following is needed:
+```
+export CXXFLAGS='-Wno-implicit-fallthrough -Wno-int-in-bool-context -Wno-shift-negative-value -Wno-misleading-indentation -Wno-aligned-new'
+export CFLAGS='-Wno-implicit-fallthrough -Wno-int-in-bool-context -Wno-shift-negative-value -Wno-misleading-indentation'
+```
+
 If you intend to run MTR tests, they use python and DBD::MySQL, so you'll need:
 ```
 sudo apt-get install -y python python-mysqldb
