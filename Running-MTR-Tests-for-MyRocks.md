@@ -24,3 +24,24 @@ This is the faster option. Known issues are:
 * Some tests require a lot of disk space. The biggest hogs seem to be rocksdb.bulk_load{,_rev_cf,_rev_cf_and_data} each of which will require require about 2.4G of disk space. It's easy to run out of space in /dev/shm and then these (or other) tests will fail with an error and/or assertion failure.
 
 ### Running without --mem
+
+Is slow, even on SSD.
+
+These tests may not not finish within the default 900-seconds time limit:
+```
+rocksdb.rocksdb_deadlock_stress_rr (1249 sec)
+rocksdb.rocksdb_table_stats_sampling_pct_change (write_prepared: 1060 sec)
+rocksdb.blind_delete_without_tx_api (write_preared: 1223 sec)
+rocksdb.rpl_read_free (1592 sec)
+```
+
+These tests may not finish even with 1800 seconds time limit: 
+```
+rocksdb.deadlock 
+rocksdb.drop_table2
+rocksdb.bloomfilter
+rocksdb.drop_table
+rocksdb.optimize_table
+rocksdb.rocksdb_deadlock_stress_rc
+rocksdb.commit_in_the_middle_ddl
+```
