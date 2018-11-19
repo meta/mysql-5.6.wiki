@@ -51,8 +51,14 @@ sudo ln -s /usr/lib/x86_64-linux-gnu/libz.so /usr/lib/libz.so
 
 On Ubuntu 18.04.1, gcc produces extra warnings so the following is needed:
 ```
-export CXXFLAGS='-Wno-implicit-fallthrough -Wno-int-in-bool-context -Wno-shift-negative-value -Wno-misleading-indentation -Wno-aligned-new'
-export CFLAGS='-Wno-implicit-fallthrough -Wno-int-in-bool-context -Wno-shift-negative-value -Wno-misleading-indentation'
+export CFLAGS="-Wno-implicit-fallthrough -Wno-int-in-bool-context \
+  -Wno-shift-negative-value -Wno-misleading-indentation \
+  -Wno-format-overflow -Wno-nonnull -Wno-unused-function"
+
+export CXXFLAGS="-Wno-implicit-fallthrough -Wno-int-in-bool-context \
+  -Wno-shift-negative-value -Wno-misleading-indentation \
+  -Wno-format-overflow -Wno-nonnull -Wno-unused-function \
+  -Wno-aligned-new"
 ```
 
 If you intend to run MTR tests, they use python and DBD::MySQL, so you'll need:
@@ -140,6 +146,7 @@ cd mysql-test
 --mysqld=--default-storage-engine=rocksdb --mysqld=--skip-innodb \
 --mysqld=--default-tmp-storage-engine=MyISAM --suite=rocksdb
 ```
+See also [[Running-MTR-Tests-for-MyRocks]].
 
 # Installing linkbench
 ```
