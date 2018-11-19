@@ -22,7 +22,7 @@ Tests are CPU and memory-heavy.
 This is the faster option. Known issues are:
 * rocksdb.persistent_cache will fail an assertion https://github.com/facebook/mysql-5.6/issues/579
 * Some tests require a lot of disk space. The biggest hogs seem to be rocksdb.bulk_load{,_rev_cf,_rev_cf_and_data} each of which will require require about 2.4G of disk space. It's easy to run out of space in /dev/shm and then these (or other) tests will fail with an error and/or assertion failure.
-
+* Ballpark figures for test runtime: `--parallel=2` takes 60 min, `--parallel=4` takes 30 min.
 ### Running without --mem
 
 Is slow, even on SSD.
@@ -45,3 +45,8 @@ rocksdb.optimize_table
 rocksdb.rocksdb_deadlock_stress_rc
 rocksdb.commit_in_the_middle_ddl
 ```
+
+## Debug build
+
+* With `--mem`, debug build with `--parallel=3` takes ~90 min.
+* Without `--mem` even more tests time out.
