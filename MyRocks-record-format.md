@@ -12,26 +12,27 @@ Since RocksDB is a key-value storage, the MySQL structured information has to be
 
 ## Primary key
     key: index number, M(a)
-    value: NULL-bitmap, b, c, d
-
+    value: timestamp*, NULL-bitmap*, b, c, d
+    * means only store when it is needed
 The primary key stores all the data in the table. The **key**, of the lower level key/value, consists of a 4 byte index number followed by the memcomparable format of the primary key (denoted as 'M(<column>)').  The memcomparable format allows comparison of two values by using the simple memcmp "C" function. This is much more efficient than parsing out individual fields from the key and doing type-specific comparisons. To support memcomparable format, MyRocks restricts collations on indexed columns -- only binary, latin1_bin and utf8_bin collations are supported.
 
-The **value** for the primary key stores the remainder of non-key columns.  In most cases, we do not store the primary key columns in there since we already store them as a part of a key.  However, if any information was lost during conversion to the memcomparable form, we store the 'restore' information (sufficient information to restore the original value from the memcomparable value) or the original column value in there.
+The **value** for the primary key stores extra information(if needed) plus the remainder of non-key columns.  In most cases, we do not store the primary key columns in there since we already store them as a part of a key.  However, if any information was lost during conversion to the memcomparable form, we store the 'restore' information (sufficient information to restore the original value from the memcomparable value) or the original column value in there. timestamp is mainly used for [TTL](https://github.com/facebook/mysql-5.6/wiki/Time-to-Live-%28TTL%29) scenario. Its value is the time when the record is inserted or updated and Its size is 8 bytes.
 
 ## Secondary index (c)
     key: index number, NULL-flag, M(c), M(a)
-    value: empty or restore data
-
+    value: timestamp*, restore data*
+    * means only exists when it is needed
 For non-unique index, we store the memcomparable forms of both the secondary key column and primary key columns as a part of a **key**.  Similar to the primary index, the **key** starts with a 4 byte index number, followed by the memcomparable form of secondary and primary key columns.  If the secondary key column is nullable, it is prepended by a one byte flag. The flag value of 0 means that the field is NULL. In this case, M(c) is empty. The primary key can't be NULL, therefore there is no flag. 
 
-The **value** for the secondary index is either empty or contains restore data or the original key column value, if needed
+The **value** for secondary index stores timestamp during insert/update record if needed, restore data or the original key column values if needed. if neither of these are needed, value will be empty.
 
 ## Multi column, secondary index (c,d)
     key: index number, NULL-flag, M(c), NULL-flag, M(d), M(a)
-    value: empty or restore data
+    value: timestamp*, restore data*
+    * means only exists when it is needed
 Multi-column indexes are encoded by concatenating the memcomparable representations of their constituents one after another. All nullable columns are preceded by NULL bytes. Multi column primary keys also concatenate memcomparable forms one after another. No NULL bytes are needed for primary keys.
 
-The **value** is either empty or contains restore data or the original key column values, if needed.
+The **value** for secondary index stores timestamp during insert/update record if needed, restore data or the original key column values if needed. if neither of these are needed, value will be empty.
 
 ## Memcomparable format
 It is important to be able to compare keys without de-serializing and doing type-specific comparisons. It is possible to represent MySQL data in a memcomparable way. There is a number of subtle details to get things right, including: multi-column keys, case-insensitive collations, even more complex collations, multi-column rows with variable length columns, etc.
