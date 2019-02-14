@@ -35,7 +35,7 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-create-if-missing** : Allows creating the RocksDB database if it does not exist.
 * **rocksdb-create-missing-column-families** : Allows creating new column families if they did not exist.
 * **rocksdb-datadir** : Directory to store the data files in.
-* **rocksdb-db-write-buffer-size** : Size of the memtable used to store writes within RocksDB. This is the size per column family. Once this size is reached, a flush of the memtable to persistent media occurs.
+* **rocksdb-db-write-buffer-size** : Total allowable size of the memtables used to store writes within RocksDB before triggering a flush to disk. This is the size of all memtables across all column families.
 * **rocksdb-deadlock-detect** : Enables deadlock detection in RocksDB.
 * **rocksdb-debug-optimizer-no-zero-cardinality** : Test only to prevent MyRocks from calculating cardinality
 * **rocksdb-default-cf-options** : Describes the default set of column family options for RocksDB.
