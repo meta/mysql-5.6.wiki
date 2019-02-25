@@ -116,5 +116,5 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-use-direct-reads** : Enable direct IO when opening a file for read/write. This means that data will not be cached or buffered.
 * **rocksdb-use-direct-writes** : Similar to rocksdb-use-direct-reads.
 * **rocksdb-verify-row-debug-checksums** : Verify checksums when reading index/table records.
-* **rocksdb-wal-size-limit-mb** : Maximum size the RocksDB WAL is allow to grow to. When this size is exceeded rocksdb attempts to flush sufficient memtables to allow for the deletion of the oldest log.
+* **rocksdb-wal-size-limit-mb** : Maximum size of the RocksDB WAL archive. WAL files whose memtables have been flushed are moved to an archive directory. This variable controls the maximum size of that archive.
 * **rocksdb-wal-ttl-seconds** : No WAL file older than this value should exist.
