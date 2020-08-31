@@ -24,6 +24,7 @@ MyRocks
     * [[Schema Design | schema-design]]
     * [[Faster Deletes | Faster-Deletes]]
     * [[Time to Live (TTL) | Time-to-Live-(TTL) ]]
+    * [[Blind REPLACE | Blind-Replace]]
     * [[Read Free Replication | Read-Free-Replication]]
     * [[Column Families on Partitioned Tables | Column-Families-on-Partitioned-Tables]]
     * [[Manual Compaction | Manual-Compaction]]
