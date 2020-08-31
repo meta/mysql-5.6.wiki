@@ -1,33 +1,63 @@
-By default, MyRocks configurations are optimized for short transactions, and not for data loading.  MyRocks has a couple of special session variables to speed up data loading dramatically.
+One of the most common causes of stalls in LSM-tree databases like RocksDB was burst writes. Several types of data migration jobs, such as online schema changes and data loading, generated massive data writes. For example, the InnoDB to MyRocks migration needed to dump from InnoDB and load into MyRocks. MemTable flush and compaction are unable to keep up with heavy write ingestion rates. Writes, including those from user queries, would then be stalled until flush and compaction has made sufficient progress. Throttling was one way to mitigate, but it increased overall migration time. 
 
-## Sorted bulk loading
-If your data is guaranteed to be loaded in primary key order, then this method is recommended. This method works by dropping any secondary keys first, loading data into your table in primary key order, and then restoring the secondary keys via Fast Secondary Index Creation.
+To optimize burst writes and ensure they do not interfere with user queries, we implemented a bulk loading capability in RocksDB and MyRocks takes advantage of it. With bulk loading, MyRocks used RocksDB File Ingestion API to create SST files. The new SST files are directly ingested into Lmax, automatically and atomically updating the RocksDB Manifest to reflect the data files. Using Bulk Loading allows data migration jobs to bypass the MemTable and compactions through each RocksDB sorted run level, thus eliminating any write stalls from those applications. Bulk loading requires that ingested key ranges never overlap with existing data. For us, massive data writes typically occurred when creating new tables, so bulk loading supports this scenario. Below figure was a benchmark to load our test tables, which had both primary and secondary keys, into InnoDB and MyRocks, with and without bulk loading. X-axis was the number of tables to load in parallel, and Y-axis was rows inserted per second. With MyRocks bulk loading, insert throughput linearly scaled at least up to 20 tables and throughput was higher than InnoDB by 2.2 times (with one table, one concurrency) to 5.7 times (with 20 tables, 20 concurrency). Bulk loading eliminated stalls caused by these migration jobs.
 
-### Creating Secondary Indexes
+![BulkLoadingBench](https://user-images.githubusercontent.com/253614/91687265-2b817880-eb14-11ea-9db6-f67bb3ebc44c.png)
 
-When loading data into empty tables, it is highly recommended to drop all secondary indexes first, then loading data, and adding all secondary indexes after finishing loading data. MyRocks has a feature called "Fast Secondary Index Creation". Fast Secondary Index Creation is automatically used when executing CREATE INDEX or ALTER TABLE ... ADD INDEX. With Fast Secondary Index Creation, the secondary index entries are directly written to bottommost RocksDB levels and bypassing compaction. This significantly reduces total write volume and CPU time for decompressing and compressing data on higher levels.
+In this page, we'll explain how to load data into MyRocks tables with bulk loading.
 
-### Loading Data
+## Sorted bulk loading (recommended)
+If your source data is guaranteed to be loaded in primary key order, then this method is recommended. Sorted bulk loading steps are as follows.
 
-As described above, loading data is highly recommended for tables with primary key only (no secondary keys), with all secondary indexes added after loading data.
+1) Creating a source data ordered by primary key
 
-When loading data into MyRocks tables, there are two recommended session variables.
+For example, if you migrate from a table in a different instance, you can dump a table ordered by primary key by running mysqldump with --order-by-primary.
+
+
+2) Creating empty MyRocks tables
+Bulk loading supports secondary indexes too. However, destination table must be empty if the table has secondary indexes. This is because RocksDB Bulk Loading API expects key ranges don't overlap.
+
+3) Loading into tables with Bulk Loading enabled
+
+First, run the following commands to change session variables.
 ```
-SET session sql_log_bin=0;
-SET session rocksdb_bulk_load=1;
+SET SESSION sql_log_bin=0;
+SET SESSION rocksdb_bulk_load_allow_sk=1;
+SET SESSION rocksdb_bulk_load=1;
+```
+
+Using `sql_log_bin=0` avoids writing to binary logs.
+We recommend using bulk loading without going through binary logging (and replication). If you run bulk loading with binary logging, replicas will hit severe lag. This is because rocksdb_bulk_load* session variables are not written to binary logs, so replica instances run data loading without bulk loading, which will take much longer time.
+
+rocksdb_bulk_load is a session variable to enable bulk loading. 
+With `rocksdb_bulk_load=1`, MyRocks enters special mode to write all inserts into bottommost RocksDB levels, and skips writing data into MemTable and the following compactions.  This is very efficient way to load data.
+
+rocksdb_bulk_load_allow_sk is a session variable to enable bulk loading for secondary keys. Without rocksdb_bulk_load_allow_sk, only primary key is executed under bulk loading, and secondary keys go through regular MemTable/WAL/Flush/Compaction write paths. With rocksdb_bulk_load_allow_sk, MyRocks creates temporary files (under rocksdb_tmpdir) for loading into secondary keys in sorted order, and loading into secondary keys in batch when finishing bulk loading. MyRocks determines bulk loading ends by LOAD DATA into a different table, or when disabling rocksdb_bulk_load_allow_sk.
+
+
+Loading into primary keys can be done by typical bulk loading commands such as bulk INSERTS (e.g. mysqldump output) or LOAD DATA.
+```
+LOAD DATA INFILE ... INTO TABLE t1 ...;
+LOAD DATA INFILE ... INTO TABLE t2 ...;
+LOAD DATA INFILE ... INTO TABLE t3 ...;
+```
+
+After finished loading into tables, disable bulk loading commands.
+```
+SET SESSION rocksdb_bulk_load=0;
+SET SESSION rocksdb_bulk_load_allow_sk=0;
 ```
 
 When converting from large MyISAM/InnoDB tables, you can create MyRocks tables as below.
 ```
 SET session sql_log_bin=0;
+SET SESSION rocksdb_bulk_load_allow_sk=1;
 SET session rocksdb_bulk_load=1;
 ALTER TABLE large_myisam_table ENGINE=RocksDB;
 SET session rocksdb_bulk_load=0;
+SET SESSION rocksdb_bulk_load_allow_sk=0;
 ```
 
-Using `sql_log_bin=0` avoids writing to binary logs.
-
-With `rocksdb_bulk_load=1`, MyRocks enters special mode to write all inserts into bottommost RocksDB levels, and skips writing data into MemTable and the following compactions.  This is very efficient way to load data.
 
 The `rocksdb_bulk_load` mode operates with a few conditions:
 
@@ -45,11 +75,13 @@ If your data is not ordered in primary key order, then this method is recommende
 To allow for loading unsorted data:
 ```
 SET session sql_log_bin=0;
+SET SESSION rocksdb_bulk_load_allow_sk=1;
 SET session rocksdb_bulk_load_allow_unsorted=1;
 SET session rocksdb_bulk_load=1;
 ...
 SET session rocksdb_bulk_load=0;
 SET session rocksdb_bulk_load_allow_unsorted=0;
+SET SESSION rocksdb_bulk_load_allow_sk=0;
 ```
 
 Note that `rocksdb_bulk_load_allow_unsorted` can only be changed with `rocksdb_bulk_load` is disabled (set to 0). In this case, all input data will go through an intermediate step that writes the rows to temporary SST files, sorts them rows in the primary key order, and then writes to final SST files in the correct order.
