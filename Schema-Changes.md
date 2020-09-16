@@ -1,4 +1,4 @@
-At Facebook, we change schemas online by our [Online Schema Change Tool](https://github.com/facebookincubator/OnlineSchemaChange). The Online Schema Change Tool is a recommended way to change MyRocks schemas. It does not block concurrent write requests and replication. It supports MyRocks bulk loading capabilities so that it can change schemas without causing compaction stalls. Usage is like this.
+At Facebook, we change schemas online by our [Online Schema Change Tool](https://github.com/facebookincubator/OnlineSchemaChange). The Online Schema Change Tool is also open source, and a recommended way to change MyRocks schemas. It does not block concurrent write requests and replication. It supports MyRocks bulk loading capabilities so that it can change schemas without causing compaction stalls. Usage is like this.
 
 ```
 osc_cli copy --rocksdb-bulk-load --rocksdb-bulk-load-allow-sk ...
