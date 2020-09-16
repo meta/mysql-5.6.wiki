@@ -33,6 +33,7 @@ MyRocks
     * [[New server status returned | New-MySQL-RocksDB-Server-Status]]
     * [[Information Schema | MyRocks-Information-Schema]]
 * Migration
+    * [[Schema-Changes| Schema Changes]]
     * [[Migrating from InnoDB | Migrating from InnoDB to RocksDB]]
     * [[Replicating from official MySQL 5.6 to Facebook MySQL 5.6 | replicating-from-oracle-5.6]]
 * Internals
