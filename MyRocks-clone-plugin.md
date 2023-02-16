@@ -10,9 +10,9 @@
 
 [[Cross-Engine Synchronization for Clone]]
 
-[[Clone Precopy SST Copy]]
+[[Clone SST Copy]]
 
-[[Clone Precopy and Synchronization Together]]
+[[Clone SST Copy and Synchronization Together]]
 
 [[API for Increasing Clone Data Size Estimates]]
 
