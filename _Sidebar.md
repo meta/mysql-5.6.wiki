@@ -40,6 +40,7 @@ MyRocks
     * [[MyRocks data dictionary format| MyRocks-data-dictionary-format]]
     * [[MyRocks record format | MyRocks-record-format]]
     * [[MyRocks optimizer stats | MyRocks-optimizer-stats]]
+    * [[MyRocks Clone Plugin | MyRocks-clone-plugin]]
 
 DocStore
 * [[Document column type | Document-column-type-[Deprecated] ]]
