@@ -1,10 +1,10 @@
 [User manual](https://dev.mysql.com/doc/refman/8.0/en/clone-plugin.html)
 
 Worklogs:
-- [WL#9209: InnoDB: Clone local replica](https://dev.mysql.com/worklog/task/?id=9209)
-- [WL#9210: InnoDB: Clone remote replica](https://dev.mysql.com/worklog/task/?id=9210)
-- [WL#9211: InnoDB: Clone Replication Coordinates](https://dev.mysql.com/worklog/task/?id=9211)
-- [WL#11636: InnoDB: Clone Remote provisioning](https://dev.mysql.com/worklog/task/?id=11636)
+- [WL#9209](https://dev.mysql.com/worklog/task/?id=9209): InnoDB: Clone local replica
+- [WL#9210](https://dev.mysql.com/worklog/task/?id=9210): InnoDB: Clone remote replica
+- [WL#9211](https://dev.mysql.com/worklog/task/?id=9211): InnoDB: Clone Replication Coordinates
+- [WL#11636](https://dev.mysql.com/worklog/task/?id=11636): InnoDB: Clone Remote provisioning
 
 User-facing terms used throughout the worklogs, code, and this Wiki:
 - **Donor**: the MySQL server instance that is being cloned
@@ -12,6 +12,12 @@ User-facing terms used throughout the worklogs, code, and this Wiki:
 - **Local** clone: both the donor and the client are located on the same machine
 - **Remote** clone: the donor and the client are on different network-connected machines
 - **In-place** clone: the client clone instance is discarding its current data to be replaced by the cloned data
+
+Bugs reported to MySQL:
+- [Bug#109920](https://bugs.mysql.com/bug.php?id=109920): SEs cannot add to clone data size estimates
+- [Bug#109921](https://bugs.mysql.com/bug.php?id=109921): Cannot clone with synchronization across SEs
+- [Bug#109922](https://bugs.mysql.com/bug.php?id=109922): SEs do not coordinate clone rollbacks on instance startup
+- [Bug#109926](https://bugs.mysql.com/bug.php?id=109926): Clone plugin does not support transactional SEs other than InnoDB
 
 # Clone API
 
