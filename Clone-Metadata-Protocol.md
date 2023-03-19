@@ -2,7 +2,7 @@
 
 # Header
 
-All metadata packets share the common headre, which also matches the InnoDB clone metadata header format, coincidentally. There is no technical requirement to have the same format as InnoDB.
+All metadata packets share the common header, which also matches the InnoDB clone metadata header format, coincidentally. There is no technical requirement to have the same format as InnoDB.
 
 - `uint32_t version`: currently constant `1`.
 - `uint32_t payload_len`: the payload length without this header.
