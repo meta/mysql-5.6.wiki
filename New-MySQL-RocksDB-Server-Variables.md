@@ -41,7 +41,7 @@ The following is a list of parameters which MyRocks currently supports.
 * **rocksdb-default-cf-options** : Describes the default set of column family options for RocksDB.
 * **rocksdb-delayed-write-rate** : When RocksDB hits the soft limits/thresholds for writes, such as soft_pending_compaction_bytes_limit being hit, or level0_slowdown_writes_trigger being hit, RocksDB will slow the write rate down to the value of this parameter as bytes/second. If this is set to 16 * 1024 * 1024, then it is treated as 16MB/second.
 * **rocksdb-delete-obsolete-files-period-micros** : The periodicity of when obsolete files get deleted, but does not affect files removed through compaction.
-* **rocksdb-enable-2pc** : Enables two phase commit for MyRocks transactions. Otherwise, the prepare phase is skipped.
+* **rocksdb-enable-2pc** : Enables two phase commit for MyRocks transactions. Otherwise, the prepare phase is skipped. in 8.0.28, this variable is depreciated and it is enabled by default.
 * **rocksdb-enable-bulk-load-api** : Enables using the SSTFileWriter feature in RocksDB, which bypasses the memtable, but this requires keys to be inserted into the table in either ascending or descending order. If disabled, bulk loading uses the normal write path via the memtable and does not keys to be inserted in any order.
 * **rocksdb-enable-thread-tracking** : Set to allow RocksDB to track the status of threads accessing the database.
 * **rocksdb-enable-write-thread-adaptive-yield** : Set to allow RocksDB write batch group leader to wait up to the max time allowed before blocking on a mutex, allowing an increase in throughput for concurrent workloads.
