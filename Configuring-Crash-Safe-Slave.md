@@ -13,7 +13,6 @@ enforce_gtid_consistency=ON
 slave_gtid_mode=[ON | OPTIMIZED]
 sync-binlog=0
 rocksdb-flush-log-at-trx-commit=2
-rocksdb-enable-2pc=0
 rocksdb-wal-recovery-mode=2
 ```
 
@@ -25,7 +24,6 @@ relay_log_recovery=1
 relay_log_info_repository=TABLE
 sync-binlog=0
 rocksdb-flush-log-at-trx-commit=2
-rocksdb-enable-2pc=0
 rocksdb-wal-recovery-mode=2
 ```
 
