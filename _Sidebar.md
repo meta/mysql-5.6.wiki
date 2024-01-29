@@ -41,7 +41,7 @@ MyRocks
     * [[MyRocks record format | MyRocks-record-format]]
     * [[MyRocks optimizer stats | MyRocks-optimizer-stats]]
     * [[MyRocks Clone Plugin | MyRocks-clone-plugin]]
-
+    * [[MySQL Data Dictionary in MyRocks | MySQL-Data-Dictionary-in-MyRocks]]
 DocStore
 * [[Document column type | Document-column-type-[Deprecated] ]]
 * Document Path: a new way to query JSON data
