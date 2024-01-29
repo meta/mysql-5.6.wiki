@@ -1,2 +1,2 @@
 - Design
-- Limitation:
+- Limitation: [Limitations-and-Known-Issues](https://github.com/facebook/mysql-5.6/wiki/MySQL-Data-Dictionary-in-MyRocks:-Limitations-and-Known-Issues)
