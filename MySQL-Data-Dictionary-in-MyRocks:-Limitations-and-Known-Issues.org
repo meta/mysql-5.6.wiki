@@ -24,3 +24,7 @@
   on the DD table that involve temporary tables are not supported. The reason is that
   MyRocks handlerton does not support ~HTON_SUPPORTS_ATOMIC_DDL~, thus does
   intermediate commits, observing inconsistent data dictionary.
+- In debug builds, using the debug-only variable =innodb_purge_stop_now= may result in 
+  deadlocks involving ~LOCK_global_system_variables~. This is caused by ~ha_rocksdb::open~ 
+  accessing server system variables while already being called from the system variable modification path,
+  as stopping InnoDB purge tries to access DD information for the InnoDB tables.
