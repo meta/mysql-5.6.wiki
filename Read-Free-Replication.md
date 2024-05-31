@@ -115,3 +115,5 @@ mysql> select i1 from t where i1=100;
 Read Free Replication has a downside that all real time consistency checks over Replication is not effective. With traditional replication, SQL thread stops if hitting duplicate key error, or row not found error. With Read Free Replication, SQL thread just overwrites them. The behavior is similar to replica_exec_mode=IDEMPOTENT.
 
 In high level, you should not use Read Free Replication if you care about real time consistency checks over replication, and if your write workload is not high so that replicas don't lag often. It is a very effective feature to use Read Free Replication if write workload is so high that replicas lag very often.
+
+Note that Read Free Replication changes behavior on replica, not primary. Primary still checks uniqueness and you hit unique key errors if you try to insert duplicate unique keys.
