@@ -1,3 +1,10 @@
+# Build
+To enable the feature, build with
+
+```
+-DWITH_FB_VECTORDB=1 -DWITH_OPENMP=$WITH_OPENMP -DWITH_OPENBLAS=$WITH_OPENBLAS
+```
+
 # Vector/embedding data types
 
 Vectors/embeddings can be represented as JSON or BLOB data types. BLOB data type is more efficient and is recommended.
