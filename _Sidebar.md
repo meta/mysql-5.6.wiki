@@ -42,6 +42,7 @@ MyRocks
     * [[MyRocks optimizer stats | MyRocks-optimizer-stats]]
     * [[MyRocks Clone Plugin | MyRocks-clone-plugin]]
     * [[MySQL Data Dictionary in MyRocks | MySQL-Data-Dictionary-in-MyRocks]]
+* [[Vector Database]]
 
 DocStore
 * [[Document column type | Document-column-type-[Deprecated] ]]
