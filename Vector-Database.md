@@ -145,6 +145,8 @@ create table VECTORDB_DATA (
 );
 ```
 
+You also need to create a user like [this](https://github.com/facebook/mysql-5.6/blob/fb-mysql-8.0.32/mysql-test/suite/fb_vectordb/include/init_ivf.inc#L15) to read the auxiliary table.
+
 The auxiliary table should be created in the same database as the IVF index. Before creating an IVF index, we need to create the auxiliary table and populate it with the IVF index data.
 
 IVF index data is stored in the auxiliary table as 3 types of records:
